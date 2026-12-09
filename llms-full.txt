@@ -61,7 +61,7 @@ We ship the tools that run the operation, Opstable, our restaurant workforce Saa
 
 - Hey Chef
 
-- FittrAI
+- HourglassAI
 
 - Barrio Pizza
 
@@ -107,7 +107,7 @@ Restaurant workforce SaaS, with an AI gateway operators' assistants can call
 
 Voice AI for the kitchen line, in beta
 
-### FittrAI
+### HourglassAI
 
 AI coaching, built in-house
 
@@ -161,7 +161,7 @@ The Menu · For restaurants that cater
 
 - Full ServiceAll of it, for groups and caterers$2,000/mo
 
-Prices are per location, plus a one-time setup from $750. Full Service covers the whole group. Month to month, with 30 days' notice to leave.
+Each service has a one-time setup (The Pass: $1,500 setup + $500/mo). Front of House, The Close and The Walk-In are priced per location; Full Service covers the whole group. The Pass is live in 14 days or your first month is free. Month to month, with 30 days' notice to leave.
 
 See the full menu
 

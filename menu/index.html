@@ -111,6 +111,8 @@
   .close p{margin-top:1.6rem;max-width:56ch;color:var(--ink-70)}
   .btn{display:inline-block;margin-top:2.4rem;padding:1.05rem 1.9rem;border:1px solid var(--ink);font-family:var(--font-sub);font-size:.85rem;letter-spacing:.3em;text-transform:uppercase;text-decoration:none;transition:background .2s,color .2s}
   .btn:hover{background:var(--ink);color:var(--navy-0)}
+  .btn--quiet{border-color:var(--line-2,rgba(244,241,234,.22));margin-left:.75rem}
+  @media (max-width:640px){.btn--quiet{margin-left:0}}
   .fine{margin-top:1.4rem;font-family:var(--font-sub);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-35)}
 
   footer{padding:2.5rem var(--pad);border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;font-family:var(--font-sub);font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-35)}
@@ -552,13 +554,13 @@
 
 <nav>
   <a class="brand" href="/">Stanzi Studio</a>
-  <a class="cta" href="#order">Request a snapshot &rarr;</a>
+  <a class="cta" href="/#contact">Book a 15-min call &rarr;</a>
 </nav>
 
 <section class="hero">
   <div class="wrap">
     <p class="eyebrow">The Menu &middot; For restaurants that cater</p>
-    <h1 class="display">Seven things on the menu. Every one starts in our own restaurants.</h1>
+    <h1 class="display">Eight things on the menu. Every one starts in our own restaurants.</h1>
     <p>We operate two pizzerias in Miami. The systems below started there. They bring in the catering inquiries, answer the reviews and close out the day's numbers. Nothing on this page was built for a pitch.</p>
     <p class="sub">We don't advise. We operate.</p>
   </div>
@@ -603,6 +605,28 @@
           <div class="dish__idx">01</div>
           <div>
             <div class="dish__line">
+              <h3 class="display dish__name">The Pass</h3>
+              <span class="dish__dots"></span>
+              <p class="dish__price">$1,500 + $500/mo<small>Setup + monthly</small></p>
+            </div>
+            <p class="dish__desc">Catering inbox. Every inquiry answered in minutes and followed up until it books.</p>
+            <p class="dish__body">Most catering leads go to whoever answers first. The Pass replies to every inquiry from your own inbox within minutes, day or night. It asks for the date, the headcount and the budget, then follows up with the ones that go quiet. Quotes and prices never go out on their own. They come to you to approve first, and every booked event lands on your calendar.</p>
+            <ul class="dish__list">
+              <li>A reply in minutes, from your own email address</li>
+              <li>Asks for date, headcount and budget up front</li>
+              <li>Follow-ups on every lead that goes quiet</li>
+              <li>English and Spanish</li>
+              <li>Quotes drafted for you to approve</li>
+              <li>Booked events added to your calendar</li>
+            </ul>
+            <span class="dish__tag">Live in 14 days or your first month is free</span>
+            <span class="dish__tag">With Full House: $3,000 setup for both</span>
+          </div>
+        </article>
+        <article class="dish reveal">
+          <div class="dish__idx">02</div>
+          <div>
+            <div class="dish__line">
               <h3 class="display dish__name">Full House</h3>
               <span class="dish__dots"></span>
               <p class="dish__price">$1,500 + $750/mo<small>Setup + monthly</small></p>
@@ -617,12 +641,11 @@
               <li>An inquiry form that asks the headcount</li>
               <li>2 new pages a month and a monthly search report</li>
             </ul>
-            <span class="dish__tag">Most ordered</span>
           </div>
         </article>
 
         <article class="dish reveal">
-          <div class="dish__idx">02</div>
+          <div class="dish__idx">03</div>
           <div>
             <div class="dish__line">
               <h3 class="display dish__name">The Close</h3>
@@ -643,7 +666,7 @@
         </article>
 
         <article class="dish reveal">
-          <div class="dish__idx">03</div>
+          <div class="dish__idx">04</div>
           <div>
             <div class="dish__line">
               <h3 class="display dish__name">Front of House</h3>
@@ -662,7 +685,7 @@
         </article>
 
         <article class="dish reveal">
-          <div class="dish__idx">04</div>
+          <div class="dish__idx">05</div>
           <div>
             <div class="dish__line">
               <h3 class="display dish__name">Off the Menu</h3>
@@ -674,7 +697,7 @@
           </div>
         </article>
         <article class="dish reveal">
-          <div class="dish__idx">05</div>
+          <div class="dish__idx">06</div>
           <div>
             <div class="dish__line">
               <h3 class="display dish__name">Word of Mouth</h3>
@@ -690,27 +713,6 @@
               <li>A monthly AI answer report: you vs. the competition</li>
             </ul>
             <span class="dish__tag">With Full House: $1,500/mo for both</span>
-          </div>
-        </article>
-        <article class="dish reveal">
-          <div class="dish__idx">06</div>
-          <div>
-            <div class="dish__line">
-              <h3 class="display dish__name">The Pass</h3>
-              <span class="dish__dots"></span>
-              <p class="dish__price">$1,500 + $500/mo<small>Setup + monthly</small></p>
-            </div>
-            <p class="dish__desc">Catering inbox. Every inquiry answered in minutes and followed up until it books.</p>
-            <p class="dish__body">Most catering leads go to whoever answers first. The Pass replies to every inquiry from your own inbox within minutes, day or night. It asks for the date, the headcount and the budget, then follows up with the ones that go quiet. Quotes and prices never go out on their own. They come to you to approve first, and every booked event lands on your calendar.</p>
-            <ul class="dish__list">
-              <li>A reply in minutes, from your own email address</li>
-              <li>Asks for date, headcount and budget up front</li>
-              <li>Follow-ups on every lead that goes quiet</li>
-              <li>English and Spanish</li>
-              <li>Quotes drafted for you to approve</li>
-              <li>Booked events added to your calendar</li>
-            </ul>
-            <span class="dish__tag">With Full House: $3,000 setup for both</span>
           </div>
         </article>
         <article class="dish reveal">
@@ -851,7 +853,8 @@
     <p class="eyebrow">Place an order</p>
     <h2 class="display">One page on where your catering search stands.</h2>
     <p>Send us your restaurant's name. Within two business days you get one page showing where you show up for catering searches near you, who's taking those customers, and the first three fixes. It's yours to keep whether or not we work together.</p>
-    <a class="btn" href="mailto:franco@stanzistudio.com?subject=Catering%20snapshot%20request&amp;body=Restaurant%20name%3A%20%0AWebsite%3A%20%0ANeighborhood%3A%20">Request a snapshot</a>
+    <a class="btn btn--primary" href="/#contact">Book a 15-min call</a>
+    <a class="btn btn--quiet" href="mailto:franco@stanzistudio.com?subject=Catering%20snapshot%20request&amp;body=Restaurant%20name%3A%20%0AWebsite%3A%20%0ANeighborhood%3A%20">Or request the free snapshot</a>
     <p class="fine">Based in Miami. Built on systems.</p>
   </div>
 </section>
