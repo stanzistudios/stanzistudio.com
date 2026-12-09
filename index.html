@@ -1237,7 +1237,7 @@
     // 4. Lead form -> n8n webhook (drafts an email + writes a Notion row; never auto-sends).
     const LEAD_ENDPOINT = 'https://stanzi.app.n8n.cloud/webhook/stanzi-studio-lead';
     // 15-minute booking page. Empty = every "Book" button falls back to the form at #contact.
-    const BOOKING_URL = '';
+    const BOOKING_URL = 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ1xeY5IHHpnrYAuPYi8sseGjZtm2fWXt1eW_sFRNEe6ggTDl6uzyJYk--nE0iyTHRqrcQsY5ClJ';
     if (BOOKING_URL) {
       document.querySelectorAll('.js-book').forEach((a) => { a.href = BOOKING_URL; a.target = '_blank'; a.rel = 'noopener'; });
     }
