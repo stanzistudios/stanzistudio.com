@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<style id="ca-gate-css">
+html.ca-locked,html.ca-locked body{overflow:hidden!important;height:100%!important}
+html.ca-locked body>*:not(#ca-gate){visibility:hidden!important}
+#ca-gate{position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;padding:24px;background:#042E19;color:#EDE1D8;font-family:"Avenir Next","Helvetica Neue",Arial,sans-serif;text-align:center}
+#ca-gate .g-in{width:100%;max-width:360px;display:grid;gap:18px;justify-items:center}
+#ca-gate img{width:180px;height:auto;margin-bottom:6px}
+#ca-gate .g-t{font-family:Didot,"Bodoni 72",Georgia,serif;font-size:28px;line-height:1.15;letter-spacing:.02em;margin:0}
+#ca-gate .g-s{font-size:15px;line-height:1.5;opacity:.85;margin:0}
+#ca-gate form{width:100%;display:grid;gap:12px;margin-top:6px}
+#ca-gate label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#ca-gate input{width:100%;box-sizing:border-box;min-height:48px;padding:12px 16px;border-radius:6px;border:1px solid rgba(237,225,216,.45);background:rgba(237,225,216,.06);color:#EDE1D8;font-size:16px;letter-spacing:.12em;text-align:center}
+#ca-gate input:focus{outline:2px solid #F3C14F;outline-offset:2px}
+#ca-gate button{min-height:48px;border:0;border-radius:6px;background:#F3C14F;color:#042E19;font-size:14px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
+#ca-gate button:focus-visible{outline:2px solid #EDE1D8;outline-offset:3px}
+#ca-gate .g-e{min-height:20px;font-size:14px;color:#F8D27A;margin:0}
+#ca-gate .g-f{font-size:13px;opacity:.6;margin:10px 0 0}
+</style>
+<script>
+(function(){
+  var KEY='ca-preview-ok', H='cc2585df74ecdb8b43e3d9f1f793ee9ccd21d617a49e8e5698cb5e052c453dac';
+  try{ if(localStorage.getItem(KEY)==='1') return; }catch(e){}
+  document.documentElement.classList.add('ca-locked');
+  function hex(buf){return Array.prototype.map.call(new Uint8Array(buf),function(b){return('0'+b.toString(16)).slice(-2)}).join('')}
+  function build(){
+    if(document.getElementById('ca-gate')) return;
+    var g=document.createElement('div'); g.id='ca-gate'; g.setAttribute('role','dialog'); g.setAttribute('aria-modal','true'); g.setAttribute('aria-labelledby','ca-gate-t');
+    g.innerHTML='<div class="g-in"><img src="img/05-club-aveli-logo-stacked-cream.png" alt="Club Aveli">'+
+      '<p class="g-t" id="ca-gate-t">Private preview</p>'+
+      '<p class="g-s">Enter the password to see the new homepage.</p>'+
+      '<form novalidate><label for="ca-pw">Password</label><input id="ca-pw" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Password">'+
+      '<button type="submit">Enter</button><p class="g-e" role="alert" aria-live="assertive"></p></form>'+
+      '<p class="g-f">Prepared for Club Aveli by Stanzi Studio</p></div>';
+    document.body.appendChild(g);
+    var f=g.querySelector('form'), i=g.querySelector('input'), e=g.querySelector('.g-e');
+    setTimeout(function(){ try{i.focus()}catch(x){} },50);
+    f.addEventListener('submit',function(ev){
+      ev.preventDefault();
+      var v=(i.value||'').trim().toLowerCase();
+      var done=function(ok){ if(ok){ try{localStorage.setItem(KEY,'1')}catch(x){} location.reload(); } else { e.textContent='That’s not it. Try again.'; i.select(); } };
+      if(window.crypto&&crypto.subtle&&window.TextEncoder){
+        crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)).then(function(b){done(hex(b)===H)}).catch(function(){done(false)});
+      } else { e.textContent='Please open this page in an up-to-date browser.'; }
+    });
+  }
+  if(document.body) build(); else document.addEventListener('DOMContentLoaded',build);
+})();
+</script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Club Aveli · Two Sisters, One Recipe · Miami</title>
+<meta name="description" content="Club Aveli by Sandriani: The First Sister and The Second Sister, two Star-K kosher liqueurs from two Miami sisters and an Italian family recipe. Four medals in 2026.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<style>
+/* Vacation-luxe: warm sand ground, tall condensed serif used big, cobalt accent, butter actions, aqua-sky blocks.
+   One Art Deco curve (the Aveli curve: two opposite corners swept, two nearly square) on every element. Casa Malka motion. */
+:root{
+  --sand:#EBE6DC; --sand-2:#F3EFE7; --ink:#2B2A26; --green:#042E19; --muted:#55524A;
+  --cobalt:#0B46D8; --butter:#F1D27A; --butter-hover:#F5DD98;
+  --sky:#B7DEF2; --lavender:#C6B5EB; --lemon:#F8F4B7;
+  --display:"Instrument Serif","Didot",Georgia,serif;
+  --body:"Hanken Grotesk","Helvetica Neue",Arial,sans-serif;
+  --mono:"DM Mono",ui-monospace,Menlo,monospace;
+  --pad:clamp(20px,4vw,64px);
+  --bar:34px; --nav:76px; --proof:104px;
+  --curve-s:10px 2px 10px 2px;
+  --curve-m:16px 2px 16px 2px;
+  --curve-l:48px 4px 48px 4px;
+  --curve-xl:80px 6px 80px 6px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--sand);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+::selection{background:var(--butter);color:var(--ink)}
+html{scrollbar-color:var(--cobalt) var(--sand);caret-color:var(--cobalt)}
+:focus-visible{outline:2px solid var(--cobalt);outline-offset:3px;border-radius:var(--curve-s)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--cobalt);outline-offset:3px}
+h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;line-height:.95;letter-spacing:-.015em;text-wrap:balance;color:var(--ink)}
+h2 em,h3 em{color:var(--cobalt)}
+p{margin:0}
+.label{font-family:var(--body);font-weight:600;font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:var(--cobalt)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 30px;border-radius:var(--curve-m);border:0;background:var(--butter);color:var(--ink);font-family:var(--body);font-weight:600;font-size:15px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;white-space:nowrap;cursor:pointer;box-shadow:0 1.5px 1.5px rgba(0,0,0,.55);transition:background .25s,transform .25s,box-shadow .25s}
+.btn:hover{background:var(--butter-hover)}
+.btn:active{box-shadow:0 0 1px rgba(0,0,0,.5)}
+.link{display:inline-flex;align-items:center;min-height:44px;font-family:var(--display);font-style:italic;font-size:26px;color:var(--cobalt);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+.link:hover{text-decoration-thickness:2px}
+
+/* announcement */
+.bar{position:relative;z-index:30;height:var(--bar);background:var(--butter);color:var(--green);overflow:hidden;display:flex;align-items:center}
+.bar__track{display:flex;flex:none;white-space:nowrap;font-family:var(--mono);font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.bar__track span{padding-right:2.4em}
+.js.motion .bar__track{animation:marq 38s linear infinite}
+
+/* header: Vacation "Menu + / Bag" in the serif; the Casa Malka links as the quiet row */
+.nav{position:sticky;top:0;z-index:25;height:var(--nav);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 var(--pad);color:var(--sand);transition:background .35s,color .35s,box-shadow .35s}
+.nav.solid{background:var(--sand);color:var(--ink);box-shadow:0 1px 0 rgba(43,42,38,.14)}
+.nav:not(.solid){text-shadow:0 1px 10px rgba(5,20,40,.55)}
+.nav .side{display:flex;align-items:center;gap:clamp(18px,2vw,32px)}
+.nav .side.r{justify-content:flex-end}
+.nav .big{display:inline-flex;align-items:center;gap:8px;min-height:44px;background:none;border:0;padding:0;color:inherit;font-family:var(--display);font-size:34px;line-height:1;cursor:pointer;text-decoration:none}
+.nav .big .plus{font-size:32px}
+.nav .big .count{display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 6px;border:1px solid currentColor;border-radius:var(--curve-s);font-family:var(--body);font-size:14px}
+.nav .row{display:flex;gap:clamp(14px,1.6vw,26px);list-style:none;margin:0;padding:0}
+.nav .row a{font-size:14px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.nav .row a:hover{text-decoration:underline;text-underline-offset:6px}
+.nav .logo{display:flex;align-items:center;min-height:44px}
+.nav .logo img{height:36px;width:auto}
+.nav .logo .on-light{display:none}
+.nav.solid .logo .on-dark{display:none}
+.nav.solid .logo .on-light{display:block}
+.nav:not(.solid) .logo{opacity:0;pointer-events:none}
+.drawer{position:fixed;inset:12px;z-index:60;background:var(--sand-2);color:var(--ink);border-radius:var(--curve-l);padding:20px var(--pad) 40px;display:flex;flex-direction:column;transform:translateY(-110%);transition:transform .55s cubic-bezier(.7,0,.2,1);visibility:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.35)}
+.drawer.open{transform:none;visibility:visible}
+.drawer .top{display:flex;justify-content:space-between;align-items:center;min-height:60px}
+.drawer button{background:none;border:0;font-family:var(--display);font-size:34px;color:var(--ink);min-height:44px;cursor:pointer;padding:0}
+.drawer nav{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;margin-top:4vh;border-top:1px solid rgba(43,42,38,.2)}
+.drawer nav a{font-family:var(--display);font-size:clamp(40px,6vw,76px);line-height:1.15;text-decoration:none;padding:10px 0;border-bottom:1px solid rgba(43,42,38,.2)}
+.drawer nav a:hover{color:var(--cobalt);font-style:italic}
+
+/* hero: the original store hero (photo, stacked logo on the left) + Vacation proof row */
+.hero{position:relative;margin-top:calc(-1 * var(--nav));height:max(640px,calc(100svh - var(--bar)));display:grid;grid-template-rows:1fr var(--proof);overflow:hidden;background:var(--sand)}
+.hero .ph{position:relative;overflow:hidden;background:#24496f}
+.hero .ph img{position:absolute;top:0;left:0;height:100%;width:122%;max-width:none;object-fit:cover;object-position:0% 40%;transform-origin:70% 45%}
+.hero .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,20,40,.55) 0%,rgba(5,20,40,.3) 30%,rgba(5,20,40,0) 52%),linear-gradient(180deg,rgba(5,20,40,.45) 0%,rgba(5,20,40,0) 22%)}
+.hero .copy{position:absolute;z-index:2;left:var(--pad);top:calc(var(--nav) + 2vh);bottom:calc(var(--proof) + 3vh);width:min(40vw,600px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:clamp(16px,2.6vh,26px);color:var(--sand)}
+.hero .logo-big{width:min(36vw,560px,52vh);height:auto}
+.hero .rule{display:block;width:72px;height:1px;background:var(--sand)}
+.hero .line{font-family:var(--display);font-size:clamp(26px,2.1vw,30px);line-height:1.15;color:var(--sand)}
+.hero .ctas{display:flex;align-items:center;gap:26px;flex-wrap:wrap}
+.hero .ctas .link{color:var(--sand);font-style:normal}
+.proofrow{position:relative;z-index:2;background:var(--sand);display:flex;align-items:center;justify-content:center;gap:clamp(16px,2.4vw,36px);padding:12px var(--pad);border-bottom:1px solid rgba(43,42,38,.14)}
+.proofrow .k{width:56px;height:56px;border-radius:var(--curve-s);background:var(--sand-2);box-shadow:inset 0 0 0 1.5px var(--ink);display:grid;place-items:center;flex:none}
+.proofrow .k img{width:60%}
+.proofrow .t{font-family:var(--display);font-size:clamp(24px,2vw,32px);line-height:1.05;color:var(--ink);white-space:nowrap}
+.proofrow .t em{color:var(--cobalt)}
+.proofrow ul{display:flex;gap:12px;list-style:none;margin:0;padding:0}
+.proofrow li{position:relative}
+.proofrow li img,.press li img{transition:transform .5s cubic-bezier(.2,.7,.2,1),filter .5s}
+.proofrow li:hover img{transform:translateY(-4px) rotate(-6deg);filter:drop-shadow(0 8px 8px rgba(43,42,38,.25)) brightness(1.08)}
+.proofrow li::after{content:attr(data-name);position:absolute;left:50%;bottom:calc(100% + 8px);transform:translate(-50%,6px);white-space:nowrap;background:var(--ink);color:var(--sand);font-size:14px;letter-spacing:.04em;padding:6px 10px;border-radius:var(--curve-s);opacity:0;pointer-events:none;transition:opacity .25s,transform .3s}
+.proofrow li:hover::after{opacity:1;transform:translate(-50%,0)}
+.proofrow li img{width:60px;height:60px;object-fit:contain}
+
+/* quote (Vacation's big centred line) */
+.quote{padding:clamp(140px,22vh,240px) var(--pad);text-align:center}
+.quote p.q{font-family:var(--display);font-size:clamp(56px,6.4vw,112px);line-height:.98;letter-spacing:-.02em;max-width:17ch;margin:0 auto;color:var(--ink)}
+.quote p.q em{color:var(--cobalt)}
+.js.motion .quote p.q .wd{opacity:.16;transition:opacity .25s}
+.js.motion .quote p.q .wd.on{opacity:1}
+.quote .sub{margin-top:28px;font-family:var(--display);font-style:italic;font-size:clamp(24px,2vw,30px);color:var(--muted)}
+
+/* collage (Vacation lifestyle grid, real photos) */
+.collage{background:var(--sky);padding:clamp(120px,16vh,190px) var(--pad)}
+.collage .cap{text-align:center;font-family:var(--display);font-size:clamp(52px,5.6vw,96px);line-height:.95;color:var(--ink);margin:0 auto clamp(44px,7vh,80px);max-width:16ch}
+.collage .cap em{color:var(--cobalt)}
+.collage .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2vw,30px);align-items:start}
+.collage figure{margin:0;border-radius:var(--curve-l);overflow:hidden;aspect-ratio:3/4;box-shadow:0 22px 40px -26px rgba(10,40,70,.5)}
+.collage figure:nth-child(even){margin-top:clamp(40px,7vh,90px)}
+.collage img,.recipes figure img,.shot img,.ticker figure img{transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.collage figure:hover img,.recipes figure:hover img,.shot:hover img{transform:scale(1.03)}
+.collage img{width:100%;height:100%;object-fit:cover}
+
+/* sisters (Casa Malka pinned swap) */
+.sisters{position:relative;background:var(--sand-2)}
+.sister{display:grid;grid-template-columns:1fr minmax(280px,30vw) 1fr;align-items:center;gap:clamp(24px,4.4vw,72px);padding:clamp(48px,9vh,100px) var(--pad);min-height:calc(100svh - var(--nav))}
+.stage{position:relative;height:min(72vh,720px);border-radius:var(--curve-xl);overflow:hidden}
+.s1 .stage{background:var(--sky)}
+.s2 .stage{background:var(--lavender)}
+.stage .bwrap{position:absolute;inset:8% 0 6%;display:flex;justify-content:center;align-items:flex-end}
+.stage .bwrap img{height:100%;width:auto;max-width:none;filter:drop-shadow(0 26px 24px rgba(4,46,25,.22))}
+.copyL{justify-self:end;text-align:right;max-width:32rem;display:flex;flex-direction:column;align-items:flex-end;gap:18px}
+.copyL h2{font-size:clamp(64px,6.6vw,116px)}
+.copyL .pair{font-family:var(--display);font-style:italic;font-size:clamp(30px,2.6vw,42px);line-height:1.1;color:var(--cobalt)}
+.copyL .rule{display:block;width:140px;height:1px;background:var(--ink);transform-origin:right}
+.copyR{max-width:26rem;display:flex;flex-direction:column;gap:20px}
+.spec{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:14px 0;border-top:1px solid rgba(43,42,38,.25);border-bottom:1px solid rgba(43,42,38,.25)}
+.spec span{white-space:nowrap}
+.buy{display:flex;align-items:center;gap:22px}
+.price{font-family:var(--display);font-size:54px;line-height:1;color:var(--ink);font-variant-numeric:lining-nums}
+.rail{display:none}
+.js.motion .sisters{height:320vh}
+.js.motion .sis-pin{position:sticky;top:var(--nav);height:calc(100svh - var(--nav));overflow:hidden}
+.js.motion .sister{position:absolute;inset:0;min-height:0}
+.js.motion .s2 .stage{clip-path:polygon(0 100%,100% 100%,100% 100%,0 100%)}
+.js.motion .sister .copyL>*,.js.motion .sister .copyR>*{transition:opacity .45s cubic-bezier(.2,.7,.2,1),transform .45s cubic-bezier(.2,.7,.2,1)}
+.js.motion .s2 .copyL>*,.js.motion .s2 .copyR>*{opacity:0;transform:translateY(24px)}
+.js.motion .sisters.second .s1 .copyL>*,.js.motion .sisters.second .s1 .copyR>*{opacity:0;transform:translateY(-24px);pointer-events:none}
+.js.motion .sisters.second .s2 .copyL>*,.js.motion .sisters.second .s2 .copyR>*{opacity:1;transform:none}
+.js.motion .sister{pointer-events:none}
+.js.motion .sisters:not(.second) .s1 .copyL,.js.motion .sisters:not(.second) .s1 .copyR,.js.motion .sisters.second .s2 .copyL,.js.motion .sisters.second .s2 .copyR{pointer-events:auto}
+.js.motion .rail{display:flex;position:absolute;left:50%;bottom:clamp(14px,2.6vh,28px);transform:translateX(-50%);align-items:center;gap:14px;font-family:var(--display);font-size:24px;color:var(--ink);z-index:3}
+.rail i{display:block;width:100px;height:1px;background:rgba(43,42,38,.25);position:relative;overflow:hidden}
+.rail i b{position:absolute;inset:0;background:var(--ink);transform-origin:left;transform:scaleX(0)}
+
+/* collection (Vacation lettered table + lettered images) */
+.collection{background:var(--sky);padding:clamp(120px,16vh,190px) var(--pad);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(30px,5vw,80px);align-items:center}
+.panel{background:var(--sand-2);border-radius:var(--curve-l);padding:clamp(30px,3.2vw,48px)}
+.panel h2{font-size:clamp(52px,4.8vw,80px)}
+.panel .sub{font-family:var(--display);font-style:italic;font-size:clamp(30px,2.5vw,40px);color:var(--cobalt);margin:4px 0 22px}
+.panel ol{list-style:none;margin:0 0 28px;padding:0}
+.panel li{border-top:1px solid rgba(43,42,38,.25)}
+.panel li:last-child{border-bottom:1px solid rgba(43,42,38,.25)}
+.panel li a{display:grid;grid-template-columns:46px 1fr auto;gap:12px;align-items:baseline;padding:16px 12px;margin:4px -12px;border-radius:var(--curve-m);text-decoration:none;transition:background .25s}
+.panel li a:hover{background:var(--lemon)}
+.panel .p{display:inline-flex;align-items:center;gap:10px}
+.panel .p svg{display:none}
+.panel .l{font-family:var(--display);font-size:32px;color:var(--cobalt)}
+.panel .n{font-family:var(--display);font-size:clamp(30px,2.5vw,38px);line-height:1.05;color:var(--ink)}
+.panel .n small{display:block;font-family:var(--body);font-size:14px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+.panel .p{font-family:var(--display);font-size:34px;color:var(--ink)}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.8vw,24px);align-items:end}
+.shot{position:relative;margin:0;border-radius:var(--curve-l);overflow:hidden;aspect-ratio:3/5;text-decoration:none;transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s}
+.shot.a{background:var(--lemon)}.shot.b{background:var(--lavender)}
+.shot.c{aspect-ratio:3/4}
+.shot img.cut{position:absolute;left:0;right:0;bottom:7%;margin:auto;height:78%;width:auto;filter:drop-shadow(0 18px 18px rgba(4,46,25,.2))}
+.shot img.ph{width:100%;height:100%;object-fit:cover}
+.shot .tag{position:absolute;top:16px;right:16px;min-width:44px;height:44px;display:grid;place-items:center;border-radius:var(--curve-s);background:var(--sand-2);font-family:var(--display);font-size:30px;line-height:1;color:var(--cobalt)}
+
+/* press strip */
+.press{padding:clamp(90px,13vh,140px) var(--pad);text-align:center}
+.press .label{display:block;margin-bottom:28px}
+.press ul{list-style:none;margin:0 auto;padding:24px 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:24px clamp(20px,3vw,48px);border-top:1px solid rgba(43,42,38,.2);border-bottom:1px solid rgba(43,42,38,.2);max-width:1240px}
+.press li{display:flex;align-items:center;gap:14px;font-family:var(--display);font-size:26px;line-height:1.05;text-align:left}
+.press li img{width:62px;height:62px;object-fit:contain}
+.press .k{width:62px;height:62px;border-radius:var(--curve-s);box-shadow:inset 0 0 0 1.5px var(--ink);display:grid;place-items:center;flex:none}
+.press .k img{width:60%;height:auto}
+
+/* gift ticker (Casa Malka repeated band) */
+.gift{background:var(--cobalt);color:var(--sand);padding:clamp(120px,16vh,180px) 0 clamp(100px,13vh,150px);overflow:hidden}
+.gift .head{text-align:center;padding:0 var(--pad);margin-bottom:clamp(44px,6vh,68px)}
+.gift h2{color:var(--sand);font-size:clamp(64px,7.4vw,126px)}
+.gift h2 em{color:var(--butter)}
+.gift .sub{font-family:var(--display);font-style:italic;font-size:clamp(26px,2.2vw,34px);margin:14px 0 28px}
+.gift .buy{justify-content:center}
+.gift .price{color:var(--sand)}
+.ticker{display:flex;overflow:hidden}
+.ticker__track{display:flex;flex:none;gap:22px;padding-right:22px}
+.js.motion .ticker__track{animation:marq 50s linear infinite}
+.ticker:hover .ticker__track{animation-play-state:paused}
+.ticker figure{margin:0;flex:none;height:clamp(260px,36vh,380px);aspect-ratio:3/4;border-radius:var(--curve-l);overflow:hidden}
+.ticker figure img{width:100%;height:100%;object-fit:cover}
+
+/* recipes */
+.recipes{background:var(--sand-2);padding:clamp(130px,17vh,200px) var(--pad);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(36px,6vw,100px);align-items:center}
+.recipes figure{margin:0;border-radius:var(--curve-l);overflow:hidden;aspect-ratio:4/5}
+.recipes figure img{width:100%;height:100%;object-fit:cover}
+.recipes h2{font-size:clamp(64px,6.2vw,108px);margin:10px 0 18px}
+.recipes .intro{color:var(--muted);max-width:32rem;margin-bottom:34px}
+.rec{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,44px);margin-bottom:30px}
+.rec article{border-top:1px solid rgba(43,42,38,.25);padding-top:18px}
+.rec h3{font-size:clamp(36px,3.1vw,48px);line-height:1}
+.rec .with{font-size:14px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--cobalt);margin:10px 0 8px}
+.more{color:var(--muted);margin-bottom:10px}
+.more b{font-weight:500;color:var(--ink)}
+
+/* story */
+.story{padding:clamp(130px,17vh,200px) var(--pad);display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(36px,6vw,100px);align-items:center}
+.story figure{margin:0;border-radius:var(--curve-xl);overflow:hidden;aspect-ratio:4/5}
+.story figure img{width:100%;height:100%;object-fit:cover}
+.story h2{font-size:clamp(56px,5.2vw,92px);margin:10px 0 22px}
+.story p{max-width:34rem}
+.story .link{margin-top:18px}
+
+/* find us */
+.find{background:var(--lavender);padding:clamp(120px,16vh,180px) 0 clamp(100px,13vh,150px);overflow:hidden;text-align:center}
+.find h2{font-size:clamp(60px,6.2vw,108px);padding:0 var(--pad)}
+.find h2 em,.find .link{color:#0A35A3}
+.find .sub{font-family:var(--display);font-style:italic;font-size:clamp(26px,2.1vw,32px);margin:14px 0 clamp(36px,6vh,56px);padding:0 var(--pad)}
+.venues{display:flex;overflow:hidden;border-top:1px solid rgba(43,42,38,.25);border-bottom:1px solid rgba(43,42,38,.25)}
+.venues__track{display:flex;flex:none;align-items:center;white-space:nowrap;padding:20px 0}
+.js.motion .venues__track{animation:marq 46s linear infinite}
+.venues__track span{font-family:var(--display);font-size:clamp(42px,4.6vw,74px);padding:0 .5em;color:var(--ink)}
+.venues__track i{display:inline-flex;color:var(--cobalt)}
+.venues__track i svg{width:18px;height:18px}
+.find .link{margin-top:30px}
+
+/* footer (Vacation: rolling wry line, ruled box, aqua ground) */
+footer{background:var(--sky);color:var(--ink);padding:0 0 calc(30px + env(safe-area-inset-bottom,0px))}
+.roll{display:flex;overflow:hidden;border-bottom:1px solid rgba(43,42,38,.3)}
+.roll .track{display:flex;flex:none;white-space:nowrap;padding:22px 0;font-family:var(--display);font-size:clamp(26px,2.1vw,32px)}
+.roll{justify-content:center}
+.roll .track{white-space:normal;flex-wrap:wrap;justify-content:center;text-align:center;padding:26px var(--pad);flex:1 1 auto}
+.roll .track[aria-hidden]{display:none}
+.roll .track span::after{content:"•";padding:0 .8em;color:var(--cobalt)}
+.roll .track span:last-child::after{content:none}
+.fbox{margin:clamp(40px,6vh,64px) var(--pad) 0;border:1px solid rgba(43,42,38,.35);border-radius:var(--curve-l);overflow:hidden;display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));background:rgba(243,239,231,.45)}
+.fbox>div{padding:30px 28px 34px;border-right:1px solid rgba(43,42,38,.35)}
+.fbox>div:last-child{border-right:0}
+.fbox h4{margin:0 0 10px;font-family:var(--body);font-weight:600;font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:var(--cobalt)}
+.fbox ul{list-style:none;margin:0;padding:0}
+.fbox li a{display:inline-flex;align-items:center;min-height:44px;font-family:var(--display);font-size:28px;line-height:1.05;text-decoration:none}
+.fbox li a:hover{color:var(--cobalt);font-style:italic}
+.join h3{font-size:clamp(44px,3.8vw,62px)}
+.join p{margin:8px 0 18px;color:var(--muted)}
+.join form{display:flex;flex-direction:column;gap:12px;max-width:540px}
+.join .field{display:flex;gap:10px}
+.join input[type=email]{flex:1;min-width:0;min-height:54px;border-radius:var(--curve-m);border:1px solid rgba(43,42,38,.45);background:var(--sand-2);color:var(--ink);font:17px var(--body);padding:0 18px}
+.join input[type=email]::placeholder{color:#6d6a61}
+.join label.check{display:flex;align-items:center;gap:12px;min-height:44px;font-size:16px;cursor:pointer}
+.join input[type=checkbox]{width:22px;height:22px;accent-color:var(--cobalt);margin:0}
+.join .ok{font-family:var(--display);font-style:italic;font-size:26px;color:var(--cobalt);min-height:1.2em}
+.legal a{display:inline-flex;align-items:center;min-height:44px}
+.legal{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:24px var(--pad) 0;font-size:14px;letter-spacing:.02em;color:var(--muted)}
+.toast{position:fixed;z-index:70;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:14px;background:var(--ink);color:var(--sand);padding:14px 18px;border-radius:var(--curve-m);font-size:16px;box-shadow:0 18px 40px -16px rgba(0,0,0,.5);transform:translateY(140%);opacity:0;transition:transform .5s cubic-bezier(.2,.7,.2,1),opacity .3s;max-width:calc(100vw - 32px)}
+.toast.show{transform:none;opacity:1}
+.toast b{font-family:var(--display);font-weight:400;font-size:22px;font-style:italic;color:var(--butter)}
+.nav .count.bump{animation:bump .5s cubic-bezier(.2,.7,.2,1)}
+@keyframes bump{40%{transform:scale(1.35);background:var(--butter);color:var(--ink)}}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+@keyframes marq{to{transform:translateX(-100%)}}
+
+/* motion initial states (only once the motion runtime is live) */
+.js.motion .hero .rv{opacity:0;transform:translateY(18px)}
+
+/* responsive */
+@media (max-width:1180px){
+  .nav .row{display:none}
+  .collection{grid-template-columns:1fr}
+}
+@media (max-width:900px){
+  :root{--nav:64px;--bar:32px;--proof:118px}
+  body{font-size:16px}
+  .nav .big{font-size:30px}
+  .nav .logo img{height:30px}
+  .hero{height:calc(100svh - var(--bar));grid-template-rows:auto minmax(0,1fr) var(--proof)}
+  .hero .copy{position:relative;grid-row:1;left:auto;right:auto;top:auto;bottom:auto;width:auto;background:var(--cobalt);padding:calc(var(--nav) + 4px) 20px 22px;justify-content:flex-start;align-items:center;text-align:center;gap:10px}
+  .hero .ph{grid-row:2}
+  .proofrow{grid-row:3}
+  .hero .ph img{width:100%;object-position:56% 30%;transform-origin:56% 40%}
+  .hero .ph::after{background:none}
+  .hero .logo-big{width:min(44vw,190px)}
+  .hero .rule{width:48px}
+  .hero .line{font-size:22px}
+  .hero .ctas{justify-content:center;gap:18px;margin-top:4px}
+  .hero .ctas .btn{min-height:48px;padding:0 22px}
+  .hero .ctas .link{font-size:22px}
+  .proofrow{display:grid;grid-template-columns:auto auto;justify-content:center;align-content:center;gap:8px 12px;padding:10px 14px}
+  .proofrow ul{grid-column:1/-1;justify-content:center}
+  .proofrow .t{font-size:20px}
+  .proofrow .k{width:44px;height:44px}
+  .proofrow li img{width:44px;height:44px}
+  .proofrow ul{gap:8px}
+  .quote{padding:90px 20px}
+  .quote p.q{font-size:54px}
+  .collage{padding:70px 20px}
+  .collage .cap{font-size:46px}
+  .collage .grid{grid-template-columns:1fr 1fr;gap:14px}
+  .collage figure{border-radius:var(--curve-m)}
+  .sister{grid-template-columns:1fr;justify-items:center;text-align:center;gap:14px;padding:30px 20px}
+  .stage{height:38svh;width:min(100%,420px);border-radius:var(--curve-l)}
+  .copyL,.copyR{justify-self:center;text-align:center;align-items:center}
+  .copyL{order:1;gap:8px}
+  .copyR{order:2;gap:12px}
+  .copyL .rule{display:none}
+  .copyL h2{font-size:54px}
+  .copyL .pair{font-size:26px}
+  .js.motion .copyR p.desc{display:none}
+  .spec{justify-content:center;font-size:14px;gap:4px 12px}
+  .price{font-size:44px}
+  .js.motion .sister{padding-top:16px;padding-bottom:56px;align-content:start}
+  .collection{padding:70px 20px}
+  .shots{grid-template-columns:1fr 1fr}
+  .shot.c{grid-column:1/-1;aspect-ratio:16/10}
+  .panel li a{grid-template-columns:36px 1fr auto}
+  .press li{font-size:20px}
+  .press ul{gap:18px 26px}
+  .recipes,.story{grid-template-columns:1fr;padding:80px 20px}
+  .rec{grid-template-columns:1fr}
+  .story figure{border-radius:var(--curve-l)}
+  .fbox{grid-template-columns:1fr 1fr}
+  .fbox>div:first-child{grid-column:1/-1;border-right:0;border-bottom:1px solid rgba(43,42,38,.35)}
+  .fbox>div:nth-child(3){border-right:0}
+  .fbox>div:nth-child(4){grid-column:1/-1;border-top:1px solid rgba(43,42,38,.35)}
+  .join .field{flex-direction:column}
+  .drawer nav{grid-template-columns:1fr}
+  .drawer nav a{font-size:40px}
+}
+@media (prefers-reduced-motion:reduce){
+  .js .bar__track,.js .ticker__track,.js .venues__track,.js .roll .track{animation:none!important}
+}
+</style>
+</head>
+<body>
+
+<div class="bar" role="region" aria-label="Announcements">
+  <div class="bar__track" aria-hidden="false">
+    <span>Star-K Kosher</span><span>Four medals in 2026</span><span>Two sisters, one recipe</span><span>Bottled by Sandriani Spirits, Hollywood, FL</span><span>For midday laughs and midnight toasts</span>
+  </div>
+  <div class="bar__track" aria-hidden="true">
+    <span>Star-K Kosher</span><span>Four medals in 2026</span><span>Two sisters, one recipe</span><span>Bottled by Sandriani Spirits, Hollywood, FL</span><span>For midday laughs and midnight toasts</span>
+  </div>
+</div>
+
+<header class="nav" id="nav">
+  <div class="side l">
+    <button class="big menu-btn" type="button" aria-expanded="false" aria-controls="drawer">Menu <span class="plus" aria-hidden="true">+</span></button>
+    <ul class="row">
+      <li><a href="#story">Our Story</a></li>
+      <li><a href="#recipes">Recipes</a></li>
+      <li><a href="#faqs">FAQs</a></li>
+    </ul>
+  </div>
+  <a class="logo" href="#top" aria-label="Club Aveli home">
+    <img class="on-dark" src="img/club-aveli-wordmark-cream.png" alt="" width="1273" height="355">
+    <img class="on-light" src="img/club-aveli-wordmark-green.png" alt="Club Aveli" width="1273" height="355">
+  </a>
+  <div class="side r">
+    <ul class="row">
+      <li><a href="#gift">Gift Sets</a></li>
+      <li><a href="#collection">Shop Liqueurs</a></li>
+      <li><a href="#find">Find Us</a></li>
+    </ul>
+    <a class="big" href="#collection" aria-label="Bag, 0 items">Bag <span class="count">0</span></a>
+  </div>
+</header>
+
+<div class="drawer" id="drawer" role="dialog" aria-label="Menu">
+  <div class="top"><button type="button" class="drawer-close">Close &times;</button><img src="img/club-aveli-wordmark-green.png" alt="" style="height:32px;width:auto"></div>
+  <nav aria-label="Main">
+    <a href="#story">Our Story</a><a href="#gift">Gift Sets</a>
+    <a href="#recipes">Recipes</a><a href="#collection">Shop Liqueurs</a>
+    <a href="#faqs">FAQs</a><a href="#find">Find Us</a>
+  </nav>
+</div>
+
+<main id="top">
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="ph"><img src="img/05-club-aveli-riviera-hero-woman-two-sisters.jpg" alt="A woman in a white linen dress leaning against a sunlit sea cliff, holding The Second Sister and The First Sister bottles, with the open sea and blue sky behind her" fetchpriority="high"></div>
+  <div class="copy">
+    <h1 id="hero-title" class="rv" style="margin:0"><img class="logo-big" src="img/05-club-aveli-logo-stacked-cream.png" alt="Club Aveli" width="662" height="479"></h1>
+    <span class="rule rv" aria-hidden="true"></span>
+    <p class="line rv">Luxury you don't whisper about.</p>
+    <div class="ctas rv">
+      <a class="btn" href="#collection">Shop Now</a>
+      <a class="link" href="#join">Join the Club</a>
+    </div>
+  </div>
+  <div class="proofrow" aria-label="Star-K kosher and four medals in 2026">
+    <span class="k"><img src="img/star-k-kosher.png" alt="Star-K kosher certification symbol"></span>
+    <span class="t">Star-K Kosher · <em>Four medals</em> in 2026</span>
+    <ul>
+      <li data-name="ASCOT Platinum 2026"><img src="img/award-ascot-platinum-2026.png" alt="ASCOT Awards 2026 Platinum Winner"></li>
+      <li data-name="SIP Awards Platinum 2026"><img src="img/award-sip-platinum-2026.png" alt="SIP Awards 2026 Platinum"></li>
+      <li data-name="SIP Awards Gold 2026"><img src="img/award-sip-gold-2026.png" alt="SIP Awards 2026 Gold"></li>
+      <li data-name="NY World Spirits Silver 2026"><img src="img/award-nywsc-silver-2026.png" alt="New York World Spirits Competition 2026 Silver"></li>
+    </ul>
+  </div>
+</section>
+
+<section class="quote" aria-label="Two sisters, one recipe">
+  <p class="q">&ldquo;Two sisters. One recipe. A lifetime of <em>Miami</em> nights poured into every bottle.&rdquo;</p>
+  <p class="sub">Two Italian liqueurs from Miami, $46 each.</p>
+</section>
+
+<section class="collage" aria-label="Club Aveli around Miami">
+  <p class="cap">For midday laughs <em>and midnight toasts.</em></p>
+  <div class="grid">
+    <figure><img src="img/05-club-aveli-first-sister-pool-towels.jpg" alt="The First Sister on rolled white pool towels in bright Miami sun" loading="lazy"></figure>
+    <figure><img src="img/05-club-aveli-sisters-garden-wide.jpg" alt="The Second Sister and The First Sister on a white garden table with candles and palm leaves" loading="lazy"></figure>
+    <figure><img src="img/05-club-aveli-first-sister-miami-skyline.jpg" alt="The First Sister on a wooden ledge with the Miami skyline lit across the water at night" loading="lazy"></figure>
+    <figure><img src="img/05-club-aveli-second-sister-sand.jpg" alt="The Second Sister resting on warm sand" loading="lazy"></figure>
+  </div>
+</section>
+
+<section class="sisters" id="sisters" aria-label="The two sisters">
+  <div class="sis-pin">
+    <article class="sister s1" aria-labelledby="s1-title">
+      <div class="copyL">
+        <h2 id="s1-title">The First <em>Sister</em></h2>
+        <p class="pair">Loud. Zesty.<br>Sunshine you can sip.</p>
+        <span class="rule" aria-hidden="true"></span>
+      </div>
+      <div class="stage"><div class="bwrap"><img src="img/bottle-first-sister.png" alt="Club Aveli The First Sister bottle, golden citrus liqueur with its oval sky-blue and lemon label"></div></div>
+      <div class="copyR">
+        <p class="desc">Bright and golden, best poured ice cold. The bottle that opens the afternoon and is still on the table for the last toast.</p>
+        <div class="spec"><span>Limoncello liqueur</span><span>25% alc./vol.</span><span>750 ml</span><span>Star-K Kosher</span></div>
+        <div class="buy"><span class="price">$46</span><a class="btn" href="#collection" data-add="The First Sister">Shop Now</a></div>
+      </div>
+    </article>
+    <article class="sister s2" aria-labelledby="s2-title">
+      <div class="copyL">
+        <h2 id="s2-title">The Second <em>Sister</em></h2>
+        <p class="pair">Smooth. Floral.<br>Dangerous.</p>
+        <span class="rule" aria-hidden="true"></span>
+      </div>
+      <div class="stage"><div class="bwrap"><img src="img/bottle-second-sister.png" alt="Club Aveli The Second Sister bottle, clear lavender liqueur with its oval lavender and lemon label"></div></div>
+      <div class="copyR">
+        <p class="desc">Clear as glass, soft on the first sip. The sisters' touch, made for long evenings and good company.</p>
+        <div class="spec"><span>Lavender liqueur</span><span>25% alc./vol.</span><span>750 ml</span><span>Star-K Kosher</span></div>
+        <div class="buy"><span class="price">$46</span><a class="btn" href="#collection" data-add="The Second Sister">Shop Now</a></div>
+      </div>
+    </article>
+    <div class="rail" aria-hidden="true"><span>I</span><i><b></b></i><span>II</span></div>
+  </div>
+</section>
+
+<section class="collection" id="collection" aria-labelledby="col-title">
+  <div class="panel">
+    <h2 id="col-title">Club Aveli</h2>
+    <p class="sub">The Collection</p>
+    <ol>
+      <li><a href="#collection"><span class="l">A.</span><span class="n">The First Sister<small>Limoncello liqueur · 750 ml</small></span><span class="p">$46<svg viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M0 6h16M11 1l5 5-5 5"/></svg></span></a></li>
+      <li><a href="#collection"><span class="l">B.</span><span class="n">The Second Sister<small>Lavender liqueur · 750 ml</small></span><span class="p">$46<svg viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M0 6h16M11 1l5 5-5 5"/></svg></span></a></li>
+      <li><a href="#gift"><span class="l">C.</span><span class="n">The Signature Gift Set<small>Both sisters · 2 × 750 ml</small></span><span class="p">$92<svg viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M0 6h16M11 1l5 5-5 5"/></svg></span></a></li>
+    </ol>
+    <a class="btn" href="#collection">Shop Now</a>
+  </div>
+  <div class="shots">
+    <a class="shot a" href="#collection"><img class="cut" src="img/bottle-first-sister.png" alt="The First Sister bottle" loading="lazy"><span class="tag">A</span></a>
+    <a class="shot b" href="#collection"><img class="cut" src="img/bottle-second-sister.png" alt="The Second Sister bottle" loading="lazy"><span class="tag">B</span></a>
+    <a class="shot c" href="#gift"><img class="ph" src="img/05-club-aveli-two-sisters-marble-daylight.jpg" alt="Both sisters side by side on white marble in daylight, the Signature Gift Set" loading="lazy"><span class="tag">C</span></a>
+  </div>
+</section>
+
+<section class="press" aria-label="Certification and awards">
+  <span class="label">Certified and awarded</span>
+  <ul>
+    <li><span class="k"><img src="img/star-k-kosher.png" alt=""></span>Star-K<br>Kosher</li>
+    <li><img src="img/award-ascot-platinum-2026.png" alt="">ASCOT<br>Platinum 2026</li>
+    <li><img src="img/award-sip-platinum-2026.png" alt="">SIP Awards<br>Platinum 2026</li>
+    <li><img src="img/award-sip-gold-2026.png" alt="">SIP Awards<br>Gold 2026</li>
+    <li><img src="img/award-nywsc-silver-2026.png" alt="">NY World Spirits<br>Silver 2026</li>
+  </ul>
+</section>
+
+<section class="gift" id="gift" aria-labelledby="gift-title">
+  <div class="head">
+    <h2 id="gift-title">The Signature <em>Gift Set</em></h2>
+    <p class="sub">The full Aveli experience. No compromises.</p>
+    <div class="buy"><span class="price">$92</span><a class="btn" href="#gift" data-add="The Signature Gift Set">Make It Yours</a></div>
+  </div>
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker__track">
+      <figure><img src="img/05-club-aveli-two-sisters-marble-daylight.jpg" alt=""></figure>
+      <figure><img src="img/05-club-aveli-sisters-garden-wide.jpg" alt="" loading="lazy"></figure>
+      <figure><img src="img/05-club-aveli-first-sister-rooftop.jpg" alt="" loading="lazy"></figure>
+      <figure><img src="img/05-club-aveli-sisters-botanical-garden-candlelight.jpg" alt="" loading="lazy"></figure>
+      <figure><img src="img/05-club-aveli-second-sister-sand.jpg" alt="" loading="lazy"></figure>
+    </div>
+    <div class="ticker__track">
+      <figure><img src="img/05-club-aveli-two-sisters-marble-daylight.jpg" alt=""></figure>
+      <figure><img src="img/05-club-aveli-sisters-garden-wide.jpg" alt="" loading="lazy"></figure>
+      <figure><img src="img/05-club-aveli-first-sister-rooftop.jpg" alt="" loading="lazy"></figure>
+      <figure><img src="img/05-club-aveli-sisters-botanical-garden-candlelight.jpg" alt="" loading="lazy"></figure>
+      <figure><img src="img/05-club-aveli-second-sister-sand.jpg" alt="" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="recipes" id="recipes" aria-labelledby="rec-title">
+  <figure><img src="img/05-club-aveli-cocktails-at-the-bar.jpg" alt="Two cocktails on a Miami bar counter" loading="lazy"></figure>
+  <div>
+    <h2 id="rec-title">Pour it <em>yourself.</em></h2>
+    <p class="intro">Two house pours, one printed on the back of each bottle.</p>
+    <div class="rec">
+      <article><h3>Aveli Spritz</h3><p class="with">The First Sister</p><p>2 oz The First Sister, 3 oz chilled Prosecco, 1 oz soda water, over ice.</p></article>
+      <article><h3>Lavender Mimosa</h3><p class="with">The Second Sister</p><p>½ oz The Second Sister, 3 oz chilled Prosecco, 1 oz orange juice.</p></article>
+    </div>
+    <p class="more">More to try: <b>Lavender Martini</b> · <b>The Basil Club</b> · <b>South of Amalfi</b></p>
+    <a class="link" href="#recipes">All recipes</a>
+  </div>
+</section>
+
+<section class="story" id="story" aria-labelledby="story-title">
+  <div>
+    <h2 id="story-title">An Italian family recipe, <em>poured in Miami.</em></h2>
+    <p>Club Aveli began with two Miami-based sisters and an Italian family recipe. Today the sisters pour on rooftops, at beach clubs and on garden tables across the city.</p>
+    <a class="link" href="#story">Read our story</a>
+  </div>
+  <figure><img src="img/05-club-aveli-sisters-botanical-garden-candlelight.jpg" alt="The Second Sister and The First Sister by candlelight on a garden table at the Miami Beach Botanical Garden" loading="lazy"></figure>
+</section>
+
+<section class="find" id="find" aria-labelledby="find-title">
+  <h2 id="find-title">Poured at Miami's <em>best rooms.</em></h2>
+  <p class="sub">Ask for Club Aveli by name.</p>
+  <div class="venues" aria-label="Venues pouring Club Aveli">
+    <div class="venues__track"><span>G7 Rooftop</span><i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 0c.6 4.2 3.8 7.4 8 8-4.2.6-7.4 3.8-8 8-.6-4.2-3.8-7.4-8-8 4.2-.6 7.4-3.8 8-8z" fill="currentColor"/></svg></i><span>Fuego</span><i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 0c.6 4.2 3.8 7.4 8 8-4.2.6-7.4 3.8-8 8-.6-4.2-3.8-7.4-8-8 4.2-.6 7.4-3.8 8-8z" fill="currentColor"/></svg></i><span>Maison Ostrow</span><i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 0c.6 4.2 3.8 7.4 8 8-4.2.6-7.4 3.8-8 8-.6-4.2-3.8-7.4-8-8 4.2-.6 7.4-3.8 8-8z" fill="currentColor"/></svg></i><span>Osaka Miami</span><i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 0c.6 4.2 3.8 7.4 8 8-4.2.6-7.4 3.8-8 8-.6-4.2-3.8-7.4-8-8 4.2-.6 7.4-3.8 8-8z" fill="currentColor"/></svg></i><span>Joia Beach</span><i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 0c.6 4.2 3.8 7.4 8 8-4.2.6-7.4 3.8-8 8-.6-4.2-3.8-7.4-8-8 4.2-.6 7.4-3.8 8-8z" fill="currentColor"/></svg></i><span>Beybey</span><i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 0c.6 4.2 3.8 7.4 8 8-4.2.6-7.4 3.8-8 8-.6-4.2-3.8-7.4-8-8 4.2-.6 7.4-3.8 8-8z" fill="currentColor"/></svg></i><span>Miami Beach Botanical Garden</span><i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 0c.6 4.2 3.8 7.4 8 8-4.2.6-7.4 3.8-8 8-.6-4.2-3.8-7.4-8-8 4.2-.6 7.4-3.8 8-8z" fill="currentColor"/></svg></i><span>O'Cinema</span><i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 0c.6 4.2 3.8 7.4 8 8-4.2.6-7.4 3.8-8 8-.6-4.2-3.8-7.4-8-8 4.2-.6 7.4-3.8 8-8z" fill="currentColor"/></svg></i></div>
+    <div class="venues__track" aria-hidden="true"><span>G7 Rooftop</span><i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 0c.6 4.2 3.8 7.4 8 8-4.2.6-7.4 3.8-8 8-.6-4.2-3.8-7.4-8-8 4.2-.6 7.4-3.8 8-8z" fill="currentColor"/></svg></i><span>Fuego</span><i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 0c.6 4.2 3.8 7.4 8 8-4.2.6-7.4 3.8-8 8-.6-4.2-3.8-7.4-8-8 4.2-.6 7.4-3.8 8-8z" fill="currentColor"/></svg></i><span>Maison Ostrow</span><i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 0c.6 4.2 3.8 7.4 8 8-4.2.6-7.4 3.8-8 8-.6-4.2-3.8-7.4-8-8 4.2-.6 7.4-3.8 8-8z" fill="currentColor"/></svg></i><span>Osaka Miami</span><i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 0c.6 4.2 3.8 7.4 8 8-4.2.6-7.4 3.8-8 8-.6-4.2-3.8-7.4-8-8 4.2-.6 7.4-3.8 8-8z" fill="currentColor"/></svg></i><span>Joia Beach</span><i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 0c.6 4.2 3.8 7.4 8 8-4.2.6-7.4 3.8-8 8-.6-4.2-3.8-7.4-8-8 4.2-.6 7.4-3.8 8-8z" fill="currentColor"/></svg></i><span>Beybey</span><i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 0c.6 4.2 3.8 7.4 8 8-4.2.6-7.4 3.8-8 8-.6-4.2-3.8-7.4-8-8 4.2-.6 7.4-3.8 8-8z" fill="currentColor"/></svg></i><span>Miami Beach Botanical Garden</span><i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 0c.6 4.2 3.8 7.4 8 8-4.2.6-7.4 3.8-8 8-.6-4.2-3.8-7.4-8-8 4.2-.6 7.4-3.8 8-8z" fill="currentColor"/></svg></i><span>O'Cinema</span><i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 0c.6 4.2 3.8 7.4 8 8-4.2.6-7.4 3.8-8 8-.6-4.2-3.8-7.4-8-8 4.2-.6 7.4-3.8 8-8z" fill="currentColor"/></svg></i></div>
+  </div>
+  <a class="link" href="#find">Every venue</a>
+</section>
+
+</main>
+
+<footer id="faqs">
+  <div class="roll" aria-label="Notes from the Club">
+    <div class="track"><span>Please enjoy responsibly. You must be 21 or older to purchase.</span><span>Bottled by Sandriani Spirits, Hollywood, Florida.</span><span>Star-K certified kosher.</span><span>Two sisters. One recipe.</span><span>Club hours: midday laughs to midnight toasts.</span><span>Questions? Write to us through the contact page below.</span></div>
+    <div class="track" aria-hidden="true"><span>Please enjoy responsibly. You must be 21 or older to purchase.</span><span>Bottled by Sandriani Spirits, Hollywood, Florida.</span><span>Star-K certified kosher.</span><span>Two sisters. One recipe.</span><span>Club hours: midday laughs to midnight toasts.</span><span>Questions? Write to us through the contact page below.</span></div>
+  </div>
+  <div class="fbox">
+    <div class="join" id="join">
+      <h3>Join the <em>Club.</em></h3>
+      <p>Members hear first: new pours, recipes and where the sisters turn up next.</p>
+      <form id="join-form" novalidate>
+        <div class="field">
+          <label for="join-email" class="sr">Email address</label>
+          <input id="join-email" type="email" name="email" placeholder="Your email address" autocomplete="email" required>
+          <button class="btn" type="submit">Join the Club</button>
+        </div>
+        <label class="check" for="join-21"><input id="join-21" type="checkbox" required> I am 21 or older</label>
+        <p class="ok" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+    <div><h4>Shop</h4><ul><li><a href="#collection">The First Sister</a></li><li><a href="#collection">The Second Sister</a></li><li><a href="#gift">The Gift Set</a></li></ul></div>
+    <div><h4>The Club</h4><ul><li><a href="#story">Our Story</a></li><li><a href="#recipes">Recipes</a></li><li><a href="#find">Find Us</a></li></ul></div>
+    <div><h4>Help</h4><ul><li><a href="#faqs">FAQs</a></li><li><a href="#faqs">Contact</a></li><li><a href="https://instagram.com/clubaveli">Instagram</a></li><li><a href="https://www.tiktok.com/@clubaveli">TikTok</a></li></ul></div>
+  </div>
+  <div class="legal"><span>© 2026 Club Aveli by Sandriani · 21+ only · Please enjoy responsibly</span><span><a href="#faqs">Privacy</a> · <a href="#faqs">Terms</a></span></div>
+</footer>
+<div class="toast" role="status" aria-live="polite"></div>
+
+<script>document.documentElement.classList.add('js');</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+(function(){
+  var root=document.documentElement;
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var nav=document.getElementById('nav'), hero=document.querySelector('.hero');
+
+  /* header turns solid once the hero photo is behind it */
+  function solid(){var b=hero.querySelector('.ph').getBoundingClientRect().bottom;nav.classList.toggle('solid',b<nav.offsetHeight+4);}
+  window.addEventListener('scroll',solid,{passive:true});solid();
+
+  /* menu */
+  var mb=document.querySelector('.menu-btn'),dr=document.getElementById('drawer');
+  function setMenu(o){dr.classList.toggle('open',o);mb.setAttribute('aria-expanded',o?'true':'false');}
+  mb.addEventListener('click',function(){setMenu(true);});
+  dr.addEventListener('click',function(e){if(e.target.closest('a')||e.target.closest('.drawer-close'))setMenu(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')setMenu(false);});
+
+  /* add to bag: the bag answers */
+  var bagN=0,toast=document.querySelector('.toast'),tt;
+  var cnt=document.querySelector('.nav .count'),bagLink=document.querySelector('.nav .side.r .big');
+  document.querySelectorAll('[data-add]').forEach(function(b){b.addEventListener('click',function(e){
+    e.preventDefault();bagN++;cnt.textContent=bagN;bagLink.setAttribute('aria-label','Bag, '+bagN+(bagN===1?' item':' items'));
+    cnt.classList.remove('bump');void cnt.offsetWidth;cnt.classList.add('bump');
+    toast.innerHTML='<b>'+b.getAttribute('data-add')+'</b><span>is in your bag.</span>';toast.classList.add('show');
+    clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('show');},2600);});});
+
+  /* join form */
+  var f=document.getElementById('join-form');
+  f.addEventListener('submit',function(e){e.preventDefault();var em=document.getElementById('join-email'),ck=document.getElementById('join-21'),ok=f.querySelector('.ok');
+    if(!em.value||em.validity.typeMismatch){ok.textContent='Please enter a valid email address.';em.focus();return;}
+    if(!ck.checked){ok.textContent='Please confirm you are 21 or older.';ck.focus();return;}
+    ok.textContent='Welcome to the Club.';f.reset();});
+
+  if(reduce||!window.gsap||!window.ScrollTrigger){root.classList.add('static');return;}
+  root.classList.add('motion');
+  gsap.registerPlugin(ScrollTrigger);
+
+  /* smooth scroll, as on Casa Malka */
+  if(window.Lenis){try{
+    var lenis=new Lenis({duration:1.2,easing:function(t){return t===1?1:1-Math.pow(2,-10*t);}});
+    lenis.on('scroll',ScrollTrigger.update);lenis.on('scroll',solid);
+    gsap.ticker.add(function(t){lenis.raf(t*1000);});gsap.ticker.lagSmoothing(0);
+    document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var id=a.getAttribute('href');if(id.length>1){var el=document.querySelector(id);if(el){e.preventDefault();lenis.scrollTo(el,{offset:-nav.offsetHeight});}}});});
+  }catch(err){}}
+
+  /* intro: the photo settles, the logo, rule, line and actions rise in */
+  var intro=gsap.timeline({defaults:{ease:'power3.out'}});
+  intro.fromTo('.hero .ph img',{scale:1.08},{scale:1,duration:1.4,ease:'power2.out'},0)
+       .to('.hero .rv',{opacity:1,y:0,duration:.7,stagger:.09},.1);
+
+  var mm=gsap.matchMedia();
+  mm.add('(min-width: 901px)',function(){
+    /* hero pins while the photo slowly zooms (Casa Malka), the copy lifts and fades at the end */
+    var tl=gsap.timeline({scrollTrigger:{trigger:'.hero',start:'top top',end:'+=85%',pin:true,scrub:.6,anticipatePin:1}});
+    tl.to('.hero .ph img',{scale:1.14,yPercent:2,ease:'none',duration:1},0)
+      .to('.hero .copy',{y:-40,opacity:0,ease:'power2.in',duration:.22},.78);
+  });
+  mm.add('(max-width: 900px)',function(){
+    gsap.to('.hero .ph img',{scale:1.1,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+  });
+
+  /* collage drifts at different speeds */
+
+  /* sisters: pinned stage, the Second Sister wipes up over the First (Casa Malka) */
+  var sis=document.querySelector('.sisters');
+  var st=gsap.timeline({scrollTrigger:{trigger:sis,start:function(){return 'top top+='+nav.offsetHeight;},end:'bottom bottom',scrub:.5,
+    onUpdate:function(self){sis.classList.toggle('second',self.progress>=.5);}}});
+  st.fromTo('.s1 .rule',{scaleX:0},{scaleX:1,ease:'none',duration:.16},0)
+    .to('.s2 .stage',{clipPath:'polygon(0 0%,100% 0%,100% 100%,0 100%)',ease:'none',duration:.24},.36)
+    .fromTo('.s2 .rule',{scaleX:0},{scaleX:1,ease:'none',duration:.14},.52)
+    .to('.rail b',{scaleX:1,ease:'none',duration:1},0);
+
+  /* the quote lights up word by word as it crosses the screen */
+  var q=document.querySelector('.quote p.q');
+  (function split(node){[].slice.call(node.childNodes).forEach(function(n){
+    if(n.nodeType===3){var f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(function(w){if(!w)return;if(/^\s+$/.test(w)){f.appendChild(document.createTextNode(w));}else{var sp=document.createElement('span');sp.className='wd';sp.textContent=w;f.appendChild(sp);}});node.replaceChild(f,n);}
+    else if(n.nodeType===1){split(n);}});})(q);
+  var wds=q.querySelectorAll('.wd');
+  ScrollTrigger.create({trigger:'.quote',start:'top 75%',end:'center 45%',scrub:true,onUpdate:function(self){var k=Math.round(self.progress*wds.length);wds.forEach(function(w,i){w.classList.toggle('on',i<k);});}});
+
+  window.addEventListener('load',function(){ScrollTrigger.refresh();});
+})();
+</script>
+</body>
+</html>
