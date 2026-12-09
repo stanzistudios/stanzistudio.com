@@ -1,6 +1,6 @@
 # Stanzi Studio: full text of every page
 
-Source: https://stanzistudio.com/ . Generated 2026-11-25 from the published HTML. Short summary: https://stanzistudio.com/llms.txt
+Source: https://stanzistudio.com/ . Generated 2026-12-09 from the published HTML. Short summary: https://stanzistudio.com/llms.txt
 
 ---
 
@@ -61,7 +61,7 @@ We ship the tools that run the operation, Opstable, our restaurant workforce Saa
 
 - Hey Chef
 
-- FittrAI
+- HourglassAI
 
 - Barrio Pizza
 
@@ -105,9 +105,9 @@ Restaurant workforce SaaS, with an AI gateway operators' assistants can call
 
 ### Hey Chef
 
-Voice AI for the kitchen line, in beta
+Recipe builder by voice, in beta
 
-### FittrAI
+### HourglassAI
 
 AI coaching, built in-house
 
@@ -161,7 +161,7 @@ The Menu · For restaurants that cater
 
 - Full ServiceAll of it, for groups and caterers$2,000/mo
 
-Prices are per location, plus a one-time setup from $750. Full Service covers the whole group. Month to month, with 30 days' notice to leave.
+Each service has a one-time setup (The Pass: $1,500 setup + $500/mo). Front of House, The Close and The Walk-In are priced per location; Full Service covers the whole group. The Pass is live in 14 days or your first month is free. Month to month, with 30 days' notice to leave.
 
 See the full menu
 
@@ -860,11 +860,13 @@ We built it once, for ourselves. Setting it up for you is mostly configuration, 
 
 Place an order
 
-## One page on where your catering search stands.
+## One 15-minute call, then a fixed price.
 
-Send us your restaurant's name. Within two business days you get one page showing where you show up for catering searches near you, who's taking those customers, and the first three fixes. It's yours to keep whether or not we work together.
+Bring your catering price list and tell us how inquiries reach you today. You leave with a fixed price and a go-live date. Want to look first? Ask for the free one-page snapshot of where you show up for catering searches near you.
 
-Request a snapshot
+Book a 15-min call: https://calendar.google.com/calendar/appointments/schedules/AcZssZ1xeY5IHHpnrYAuPYi8sseGjZtm2fWXt1eW_sFRNEe6ggTDl6uzyJYk--nE0iyTHRqrcQsY5ClJ
+
+The Pass is live in 14 days or your first month is free.
 
 Based in Miami. Built on systems.
 
@@ -951,10 +953,12 @@ What carries over
 
 Your restaurant
 
-## One page on where your catering search stands.
+## One 15-minute call, then a fixed price.
 
-Send us your restaurant's name. Within two business days you'll get one page: where you show up when people near you search for catering, who's getting those customers instead, and the first three fixes. It's yours whether or not we work together. We take on a small number of restaurants at a time, so every engagement starts here.
+Bring your catering price list and tell us how inquiries reach you today. You leave with a fixed price and a go-live date. Want to look first? Ask for the free one-page snapshot of where you show up for catering searches near you.
 
-Request a snapshot
+Book a 15-min call: https://calendar.google.com/calendar/appointments/schedules/AcZssZ1xeY5IHHpnrYAuPYi8sseGjZtm2fWXt1eW_sFRNEe6ggTDl6uzyJYk--nE0iyTHRqrcQsY5ClJ
+
+The Pass is live in 14 days or your first month is free.
 
 See the menu and prices · Based in Miami. Built on systems.

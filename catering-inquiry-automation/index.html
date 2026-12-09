@@ -23,7 +23,7 @@
 <style>
   :root{
     --navy-0:#05070F; --navy-1:#0A0E1C; --ink:#F4F1EA;
-    --ink-70:rgba(244,241,234,.70); --ink-55:rgba(244,241,234,.55); --ink-35:rgba(244,241,234,.35);
+    --ink-70:rgba(244,241,234,.82); --ink-55:rgba(244,241,234,.72); --ink-35:rgba(244,241,234,.62);
     --line:rgba(244,241,234,.10); --line-2:rgba(244,241,234,.22);
     --font-display:"Archivo","Helvetica Neue",Arial,sans-serif;
     --font-sub:"Oswald","Helvetica Neue",sans-serif;
@@ -41,7 +41,7 @@
 
   nav{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.5rem var(--pad);border-bottom:1px solid var(--line)}
   nav .brand{font-family:var(--font-sub);font-weight:500;letter-spacing:.3em;text-transform:uppercase;font-size:.85rem;text-decoration:none}
-  nav .cta{font-family:var(--font-sub);font-size:.78rem;letter-spacing:.25em;text-transform:uppercase;color:var(--ink-55);text-decoration:none;text-align:right}
+  nav .cta{font-family:var(--font-sub);font-size:.78rem;letter-spacing:.25em;text-transform:uppercase;color:var(--ink);text-decoration:underline;text-underline-offset:.35em;text-align:right}
   nav .cta:hover{color:var(--ink)}
 
   section{padding:6.5rem var(--pad);border-top:1px solid var(--line)}
@@ -77,7 +77,7 @@
   .dish__price small{display:block;color:var(--ink-35);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase}
   .dish__desc{margin-top:.5rem;font-family:var(--font-sub);font-weight:300;color:var(--ink-55);font-size:1.02rem;letter-spacing:.03em}
   .dish__body{margin-top:1.1rem;max-width:64ch;color:var(--ink-70)}
-  .dish__tag{display:inline-block;margin-top:1.1rem;font-family:var(--font-sub);font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--ink-55)}
+  .dish__tag{display:block;margin-top:1.1rem;font-family:var(--font-sub);font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--ink-55)}
   a.dish__tag{text-decoration:none;border-bottom:1px solid var(--line-2);padding-bottom:.2rem}
   a.dish__tag:hover{color:var(--ink);border-color:var(--ink)}
 
@@ -159,8 +159,9 @@
     .dish,.faq__item,.step{break-inside:avoid}
     h2,h3{page-break-after:avoid}
     .reveal{opacity:1;transform:none}
-    nav .cta{display:none}
+    nav .cta{font-size:.7rem;letter-spacing:.18em}
   }
+  .hero-fine{margin-top:1rem}
 </style>
 <script type="application/ld+json">
 {
@@ -333,7 +334,7 @@
 
 <nav>
   <a class="brand" href="/">Stanzi Studio</a>
-  <a class="cta" href="#order">Book a 15-min call &rarr;</a>
+  <a class="cta" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ1xeY5IHHpnrYAuPYi8sseGjZtm2fWXt1eW_sFRNEe6ggTDl6uzyJYk--nE0iyTHRqrcQsY5ClJ" target="_blank" rel="noopener">Book a 15-min call &rarr;</a>
 </nav>
 
 <section class="hero">
@@ -341,6 +342,8 @@
     <p class="eyebrow">Catering inquiry automation &middot; For caterers, restaurants and venues</p>
     <h1 class="display">One desk answers every catering inquiry in minutes.</h1>
     <p>Catering inquiry automation is an AI agent that answers every catering lead from your own inbox within minutes. It asks for the date, headcount and budget, drafts the quote from your price list for you to approve, follows up on quiet leads and puts booked events on your calendar. Stanzi Studio sets it up in about ten days.</p>
+    <a class="btn hero-book" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ1xeY5IHHpnrYAuPYi8sseGjZtm2fWXt1eW_sFRNEe6ggTDl6uzyJYk--nE0iyTHRqrcQsY5ClJ" target="_blank" rel="noopener">Book a 15-min call</a>
+    <p class="fine hero-fine">The Pass: $1,500 setup + $500/mo &middot; live in 14 days or your first month is free</p>
     <p class="sub">We don't advise. We operate.</p>
   </div>
 </section>
@@ -482,7 +485,7 @@
     <p class="eyebrow">Become a Client</p>
     <h2 class="display">One 15-minute call, then a fixed price.</h2>
     <p>Bring your catering price list. You'll leave the call with a fixed price and a date the desk goes live. For the rest of what we build for restaurants, see <a href="/ai-agents-for-restaurants/">AI agents for restaurants</a>.</p>
-    <a class="btn" href="/#contact">Become a Client</a>
+    <a class="btn" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ1xeY5IHHpnrYAuPYi8sseGjZtm2fWXt1eW_sFRNEe6ggTDl6uzyJYk--nE0iyTHRqrcQsY5ClJ" target="_blank" rel="noopener">Book a 15-min call</a>
     <p class="fine">Or email <a href="mailto:franco@stanzistudio.com?subject=Catering%20inquiry%20desk">franco@stanzistudio.com</a> &middot; <a href="/menu/">See the menu and prices</a> &middot; Based in Miami. Built on systems.</p>
   </div>
 </section>

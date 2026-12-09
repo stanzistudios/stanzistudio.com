@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Stanzi Studio — Miami Venture Studio &amp; AI Automation</title>
+  <title>Stanzi Studio · Miami Venture Studio &amp; AI Automation</title>
   <meta name="description" content="Miami venture studio. We build businesses, then the AI systems that run them: in-house ventures, plus consulting and automation for operators.">
   <link rel="canonical" href="https://stanzistudio.com/">
   <meta name="robots" content="index, follow, max-image-preview:large">
@@ -14,16 +14,16 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Stanzi Studio">
   <meta property="og:url" content="https://stanzistudio.com/">
-  <meta property="og:title" content="Stanzi Studio — Venture Studio, Systems &amp; AI Automation">
+  <meta property="og:title" content="Stanzi Studio · Venture Studio, Systems &amp; AI Automation">
   <meta property="og:description" content="We build businesses, then build the AI systems that run them. Ventures in-house. Consulting for people who actually operate. Miami.">
   <meta property="og:image" content="https://stanzistudio.com/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Stanzi Studio — building the thing that builds the thing.">
+  <meta property="og:image:alt" content="Stanzi Studio · building the thing that builds the thing.">
   <meta property="og:image:type" content="image/png">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Stanzi Studio — Venture Studio, Systems &amp; AI Automation">
+  <meta name="twitter:title" content="Stanzi Studio · Venture Studio, Systems &amp; AI Automation">
   <meta name="twitter:description" content="We build businesses, then build the AI systems that run them. Miami.">
   <meta name="twitter:image" content="https://stanzistudio.com/og.png">
   <meta name="twitter:creator" content="@mrstanzione">
@@ -220,8 +220,9 @@
       --navy-0: #05070F;                     /* base — the only dark tone on the site */
       --navy-1: #0A0E1C;                     /* lifted panel */
       --ink: #F4F1EA;                        /* warm off-white */
-      --ink-55: rgba(244, 241, 234, 0.55);   /* sublines */
-      --ink-35: rgba(244, 241, 234, 0.35);   /* meta / eyebrows */
+      --ink-70: rgba(244, 241, 234, 0.82);   /* strong sublines */
+      --ink-55: rgba(244, 241, 234, 0.72);   /* sublines */
+      --ink-35: rgba(244, 241, 234, 0.62);   /* meta / eyebrows (>=4.5:1 on navy) */
       --line: rgba(244, 241, 234, 0.10);     /* hairlines */
 
       --font-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
@@ -264,9 +265,9 @@
     /* ===== Scroll reveals ===== */
     .reveal {
       opacity: 0;
-      transform: translateY(2rem);
-      transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1),
-                  transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(1rem);
+      transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .reveal.is-visible { opacity: 1; transform: translateY(0); }
     @media (prefers-reduced-motion: reduce) {
@@ -284,6 +285,12 @@
       justify-content: space-between;
       align-items: baseline;
       padding: 1.5rem var(--pad);
+      background: var(--navy-0);
+      border-bottom: 1px solid var(--line);
+    }
+    @media (max-width: 640px) {
+      .nav { padding: 1rem var(--pad); }
+      .nav__links a:not(.nav__book):not([href="/menu/"]) { display: none; }
     }
     .nav__logo {
       font-family: var(--font-sub);
@@ -365,10 +372,10 @@
     .statement__sub {
       max-width: 34rem;
       margin-top: 3rem;
-      font-family: var(--font-sub);
-      font-weight: 300;
-      font-size: clamp(0.95rem, 1.4vw, 1.15rem);
-      letter-spacing: 0.06em;
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: clamp(1rem, 1.4vw, 1.15rem);
+      letter-spacing: 0;
       line-height: 1.8;
       color: var(--ink-55);
     }
@@ -447,9 +454,10 @@
     .marquee__track {
       display: flex;
       align-items: center;
-      gap: clamp(4rem, 7vw, 7.5rem);
-      width: max-content;
-      animation: marquee 55s linear infinite;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.25rem clamp(2rem, 4vw, 3.5rem);
+      padding: 0 var(--pad, 1.5rem);
     }
     .marquee:hover .marquee__track { animation-play-state: paused; }
     @keyframes marquee {
@@ -826,10 +834,10 @@
       margin-bottom: 0.6rem;
       font-family: var(--font-sub);
       font-weight: 300;
-      font-size: 0.68rem;
-      letter-spacing: 0.3em;
+      font-size: 0.82rem;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
-      color: var(--ink-35);
+      color: var(--ink-55);
     }
     .field input,
     .field select,
@@ -850,7 +858,7 @@
     }
     .field textarea { resize: vertical; min-height: 5.5rem; }
     .field select { cursor: pointer; }
-    .field select option { background: #0B1026; color: #F4F1EA; }
+    .field select option { background: var(--navy-0); color: var(--ink); }
     .field input:focus,
     .field select:focus,
     .field textarea:focus {
@@ -876,7 +884,7 @@
       padding: 1rem 2.25rem;
       transition: background 0.3s, color 0.3s, border-color 0.3s, opacity 0.3s;
     }
-    .form__submit:hover:not(:disabled) { background: var(--ink); color: #0B1026; border-color: var(--ink); }
+    .form__submit:hover:not(:disabled) { background: var(--ink); color: var(--navy-0); border-color: var(--ink); }
     .form__submit:disabled { opacity: 0.45; cursor: default; }
     .form__status {
       font-family: var(--font-sub);
@@ -887,7 +895,7 @@
       color: var(--ink-55);
       min-height: 1.2rem;
     }
-    .form__status[data-state="error"] { color: #E5915F; }
+    .form__status[data-state="error"] { color: var(--ink); text-decoration: underline; text-underline-offset: 0.3em; }
     .contact__fallback {
       margin-top: clamp(2.5rem, 5vh, 3.5rem);
       font-family: var(--font-sub);
@@ -900,20 +908,33 @@
     .contact__fallback a { color: var(--ink-55); text-decoration: none; border-bottom: 1px solid var(--line); }
     .contact__fallback a:hover { color: var(--ink); }
 
-    /* ===== Light panels — navy base alternating with off-white sections ===== */
-    :root { --navy-0: #0B1026; }
+    p { text-wrap: pretty; }
+
+    /* ===== Panels: lifted navy + hairlines (brand: no light sections) ===== */
     .statement--panel, .section--panel, .whatwedo, .talent {
-      background: #F4F1EA;
-      --ink: #0B1026;
-      --ink-55: rgba(11, 16, 38, 0.62);
-      --ink-35: rgba(11, 16, 38, 0.45);
-      --line: rgba(11, 16, 38, 0.15);
-      color: var(--ink);
-      border-color: rgba(11, 16, 38, 0.12);
+      background: var(--navy-1);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
     }
-    /* fixed nav stays legible over both grounds */
-    .nav { mix-blend-mode: difference; }
-    ::selection { background: #0B1026; color: #F4F1EA; }
+
+    /* ===== Hero call to action ===== */
+    .hero__cta { margin-top: clamp(2rem, 5vh, 3.5rem); display: flex; flex-direction: column; align-items: center; gap: 1rem; }
+    .hero__line { max-width: 32rem; font-family: var(--font-body); font-size: clamp(1rem, 1.5vw, 1.2rem); line-height: 1.6; color: var(--ink-70); text-align: center; }
+    .btn-book {
+      display: inline-flex; align-items: center; justify-content: center; min-height: 3.25rem;
+      padding: 0.9rem 2rem; border: 1px solid var(--ink); color: var(--ink); text-decoration: none;
+      font-family: var(--font-sub); font-weight: 500; font-size: 0.9rem; letter-spacing: 0.3em; text-transform: uppercase;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .btn-book:hover, .btn-book:focus-visible { background: var(--ink); color: var(--navy-0); }
+    .hero__guarantee { font-family: var(--font-sub); font-size: 0.85rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink-55); text-align: center; }
+    .nav__links a.nav__book { color: var(--ink); border-bottom: 1px solid var(--ink); }
+    .offer__facts { list-style: none; margin: 2.5rem 0 0; padding: 0; max-width: 40rem; }
+    .offer__facts li { display: grid; grid-template-columns: 8rem 1fr; gap: 1rem; padding: 0.9rem 0; border-top: 1px solid var(--line); }
+    .offer__facts li:last-child { border-bottom: 1px solid var(--line); }
+    .offer__k { font-family: var(--font-sub); font-size: 0.8rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--ink-55); }
+    .offer__v { font-family: var(--font-body); color: var(--ink); }
+    .prices__cta { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem; margin-top: 1.5rem; }
   </style>
 </head>
 <body>
@@ -926,7 +947,7 @@
       <a href="#work">Work</a>
       <a href="/catering/">Case Study</a>
       <a href="/menu/">Menu</a>
-      <a href="#contact">Contact</a>
+      <a class="nav__book js-book" href="#contact">Book a call</a>
     </nav>
   </header>
 
@@ -935,12 +956,30 @@
     <!-- ===== HERO — wordmark, single line ===== -->
     <section class="hero" aria-label="Stanzi Studio">
       <h1 class="hero__title display reveal">Stanzi Studio</h1>
-      <p class="hero__sub reveal">Systems Architecture — Miami</p>
-      <div class="hero__scroll" aria-hidden="true">Scroll</div>
+      <p class="hero__sub reveal">Systems Architecture · Miami</p>
+      <div class="hero__cta reveal">
+        <p class="hero__line">We build the systems that run restaurants and caterers. Every catering inquiry answered in minutes.</p>
+        <a class="btn-book js-book" href="#contact">Book a 15-min call</a>
+        <p class="hero__guarantee">The Pass &middot; live in 14 days or your first month is free</p>
+      </div>
+    </section>
+
+    <!-- ===== THE PASS: the offer, second screen ===== -->
+    <section class="statement statement--panel offer" id="the-pass" aria-label="The Pass">
+      <p class="eyebrow reveal">The Pass &middot; For restaurants that cater</p>
+      <h2 class="statement__line display reveal">One inbox. Every catering inquiry answered in&nbsp;minutes.</h2>
+      <p class="statement__sub reveal">Most catering leads go to whoever answers first. The Pass replies from your own email in minutes, asks for the date, the headcount and the budget, and follows up with the ones that go quiet. Quotes come to you to approve.</p>
+      <ul class="offer__facts reveal">
+        <li><span class="offer__k">Price</span><span class="offer__v">$1,500 setup + $500/mo</span></li>
+        <li><span class="offer__k">Guarantee</span><span class="offer__v">Live in 14 days or your first month is free</span></li>
+        <li><span class="offer__k">Exit</span><span class="offer__v">Month to month, 30 days' notice</span></li>
+      </ul>
+      <div class="prices__cta reveal"><a class="btn-book js-book" href="#contact">Book a 15-min call</a><a class="case__more" href="/catering-inquiry-automation/">How The Pass works</a></div>
     </section>
 
     <!-- ===== TAGLINE STATEMENT ===== -->
     <section class="statement" aria-label="Tagline">
+      <p class="eyebrow reveal">Stanzi Studio</p>
       <h2 class="statement__line display reveal">Building the&nbsp;thing that&nbsp;builds the&nbsp;thing.</h2>
       <p class="statement__sub reveal">
         Ventures built and managed in-house. Consulting for people
@@ -971,7 +1010,7 @@
         </li>
         <li class="discipline reveal">
           <h3 class="discipline__label">Software</h3>
-          <p class="discipline__desc">We ship the tools that run the operation — Opstable, our restaurant workforce SaaS.</p>
+          <p class="discipline__desc">We ship the tools that run the operation: Opstable, our restaurant workforce SaaS.</p>
         </li>
       </ul>
 
@@ -994,7 +1033,7 @@
         <li class="proof__item reveal">
           <span class="proof__num display">14</span>
           <span class="proof__unit">Years</span>
-          <span class="proof__label">Opening, operating and fixing hospitality businesses &mdash; before we automated any of it.</span>
+          <span class="proof__label">Opening, operating and fixing hospitality businesses, before we automated any of it.</span>
         </li>
       </ul>
     </section>
@@ -1008,7 +1047,7 @@
         <span class="logo-slot">Stanzione</span>
         <span class="logo-slot">Opstable</span>
         <span class="logo-slot">Hey&nbsp;Chef</span>
-        <span class="logo-slot">FittrAI</span>
+        <span class="logo-slot">HourglassAI</span>
         <span class="logo-slot">Barrio&nbsp;Pizza</span>
         <span class="logo-slot">Brightline</span>
         <span class="logo-slot">Kiki&nbsp;Hospitality</span>
@@ -1028,7 +1067,7 @@
       <p class="eyebrow reveal">How We Work</p>
       <h2 class="statement__line display reveal">We don't advise. We&nbsp;operate.</h2>
       <p class="statement__sub reveal">
-        We architect the business and the systems that run it — then
+        We architect the business and the systems that run it, then
         stay on the floor until the machine runs without us. Proven
         across hospitality, software, and live events.
       </p>
@@ -1042,7 +1081,7 @@
       <ul class="ventures">
         <li class="venture reveal">
           <h3 class="venture__name display"><a class="venture__link" href="https://stanzionepizza.com" target="_blank" rel="noopener">Stanzione Italian Specialties</a></h3>
-          <p class="venture__desc">Two locations plus catering — named among the top 50 pizzerias in the US</p>
+          <p class="venture__desc">Two locations plus catering, named among the top 50 pizzerias in the US</p>
         </li>
         <li class="venture reveal">
           <h3 class="venture__name display"><a class="venture__link" href="https://opstable.io" target="_blank" rel="noopener">Opstable</a></h3>
@@ -1050,10 +1089,10 @@
         </li>
         <li class="venture reveal">
           <h3 class="venture__name display">Hey&nbsp;Chef</h3>
-          <p class="venture__desc">Voice AI for the kitchen line — in beta</p>
+          <p class="venture__desc">Recipe builder by voice, in beta</p>
         </li>
         <li class="venture reveal">
-          <h3 class="venture__name display">FittrAI</h3>
+          <h3 class="venture__name display">HourglassAI</h3>
           <p class="venture__desc">AI coaching, built in-house</p>
         </li>
       </ul>
@@ -1061,7 +1100,7 @@
       <div class="trackrecord reveal">
         <p class="trackrecord__label">Track Record</p>
         <p class="trackrecord__list">Stanzione&nbsp;&rsquo;87 &middot; Ash&nbsp;Pizza &middot; Thoroughbred&nbsp;Pizza</p>
-        <p class="trackrecord__note">Opened, awarded and operated before Stanzi Studio existed — an award-winning Neapolitan pizzeria run for eleven years, and a concept grown from one location to two in under three years.</p>
+        <p class="trackrecord__note">Opened, awarded and operated before Stanzi Studio existed: an award-winning Neapolitan pizzeria run for eleven years, and a concept grown from one location to two in under three years.</p>
       </div>
     </section>
 
@@ -1073,11 +1112,11 @@
       <ul class="clients">
         <li class="client reveal">
           <span class="client__name"><a class="client__link" href="https://barriopizza.com/" target="_blank" rel="noopener">Barrio Pizza</a></span>
-          <span class="client__scope">Concept, brand and construction through team training and operational systems — scaled to multi-unit, founder exited.</span>
+          <span class="client__scope">Concept, brand and construction through team training and operational systems, scaled to multi-unit, founder exited.</span>
         </li>
         <li class="client reveal">
           <span class="client__name"><a class="client__link" href="https://www.gobrightline.com" target="_blank" rel="noopener">Brightline</a></span>
-          <span class="client__scope">Hospitality operating partnership — venue operations inside a national rail brand.</span>
+          <span class="client__scope">Hospitality operating partnership: venue operations inside a national rail brand.</span>
         </li>
         <li class="client reveal">
           <span class="client__name">The Foundry Miami</span>
@@ -1093,7 +1132,7 @@
         </li>
         <li class="client reveal">
           <span class="client__name">Events &amp; Activations</span>
-          <span class="client__scope">Art Basel &middot; Hong Kong Tourism Board &middot; SCAD &middot; Emilio Pucci &middot; Mutto Furniture &middot; Miami Beach Botanical Garden — event logistics, vendor and equipment management, art direction, and the on-site operation itself.</span>
+          <span class="client__scope">Art Basel &middot; Hong Kong Tourism Board &middot; SCAD &middot; Emilio Pucci &middot; Mutto Furniture &middot; Miami Beach Botanical Garden: event logistics, vendor and equipment management, art direction, and the on-site operation itself.</span>
         </li>
       </ul>
 
@@ -1108,41 +1147,31 @@
         <p class="case__label">The Menu &middot; For restaurants that cater</p>
         <h3 class="case__line display">Eight services, fixed&nbsp;prices.</h3>
         <ul class="prices__list">
-          <li class="prices__row"><span class="prices__name">Full House</span><span class="prices__what">Catering search pages that rank</span><span class="prices__cost">$750/mo</span></li>
-          <li class="prices__row"><span class="prices__name">The Pass</span><span class="prices__what">Every catering inquiry answered in minutes</span><span class="prices__cost">$500/mo</span></li>
-          <li class="prices__row"><span class="prices__name">Front of House</span><span class="prices__what">Every review answered, the bad ones escalated</span><span class="prices__cost">$200/mo</span></li>
-          <li class="prices__row"><span class="prices__name">The Close</span><span class="prices__what">Yesterday's P&amp;L in your inbox by 7am</span><span class="prices__cost">$400/mo</span></li>
-          <li class="prices__row"><span class="prices__name">Word of Mouth</span><span class="prices__what">Recommended by ChatGPT, Gemini and Perplexity</span><span class="prices__cost">$1,000/mo</span></li>
+          <li class="prices__row"><span class="prices__name">The Pass</span><span class="prices__what">Every catering inquiry answered in minutes</span><span class="prices__cost">$1,500 + $500/mo</span></li>
+          <li class="prices__row"><span class="prices__name">Full House</span><span class="prices__what">Catering search pages that rank</span><span class="prices__cost">$1,500 + $750/mo</span></li>
+          <li class="prices__row"><span class="prices__name">Front of House</span><span class="prices__what">Every review answered, the bad ones escalated</span><span class="prices__cost">$750 + $200/mo</span></li>
+          <li class="prices__row"><span class="prices__name">The Close</span><span class="prices__what">Yesterday's P&amp;L in your inbox by 7am</span><span class="prices__cost">$2,500 + $400/mo</span></li>
+          <li class="prices__row"><span class="prices__name">Word of Mouth</span><span class="prices__what">Recommended by ChatGPT, Gemini and Perplexity</span><span class="prices__cost">$2,000 + $1,000/mo</span></li>
+          <li class="prices__row"><span class="prices__name">The Walk-In</span><span class="prices__what">Every vendor invoice, built into one system</span><span class="prices__cost">$5,000 + $500/mo</span></li>
+          <li class="prices__row"><span class="prices__name">Full Service</span><span class="prices__what">All of it, for groups and caterers</span><span class="prices__cost">$7,500 + $2,000/mo</span></li>
           <li class="prices__row"><span class="prices__name">Off the Menu</span><span class="prices__what">One automation, quoted after a 15-min call</span><span class="prices__cost">From $2,500</span></li>
-          <li class="prices__row"><span class="prices__name">The Walk-In</span><span class="prices__what">Every vendor invoice, built into one system</span><span class="prices__cost">$5,000 build</span></li>
-          <li class="prices__row"><span class="prices__name">Full Service</span><span class="prices__what">All of it, for groups and caterers</span><span class="prices__cost">$2,000/mo</span></li>
         </ul>
-        <p class="prices__note">Prices are per location, plus a one-time setup from $750. Full Service covers the whole group. Month to month, with 30 days' notice to leave.</p>
-        <a class="case__more" href="/menu/">See the full menu</a>
+        <p class="prices__note">Setup + monthly. Front of House, The Close and The Walk-In are per location. The Pass is live in 14 days or your first month is free. Month to month, with 30 days' notice to leave.</p>
+        <div class="prices__cta"><a class="btn-book js-book" href="#contact">Book a 15-min call</a><a class="case__more" href="/menu/">See the full menu</a></div>
         <p class="prices__links">For restaurants: <a href="/ai-agents-for-restaurants/">AI agents for restaurants</a> &middot; <a href="/catering-inquiry-automation/">Catering inquiry automation</a></p>
       </div>
     </section>
 
     <!-- ===== ABOUT / LOCATION ===== -->
     <section class="statement statement--panel" aria-label="About">
+      <p class="eyebrow reveal">About</p>
       <h2 class="statement__line display reveal">Based in Miami. Built on&nbsp;systems.</h2>
       <p class="statement__sub reveal">
         Founded by Franco Stanzione. Fourteen years turning messy
-        operations into machines — concepts launched, teams built,
+        operations into machines: concepts launched, teams built,
         systems that outlast the founder. We design the system, open
         the doors, and hand back something that runs itself.
       </p>
-    </section>
-
-    <!-- ===== TALENT POOL ===== -->
-    <section class="talent" aria-label="Join our talent pool">
-      <p class="eyebrow reveal">Join Our Talent Pool</p>
-      <h2 class="talent__line display reveal">We build with interesting people.</h2>
-      <p class="talent__sub reveal">
-        Engineers, designers, operators, marketers, builders — if
-        you make things run, we want to know you.
-      </p>
-      <a class="talent__cta reveal" href="mailto:franco@stanzistudio.com?subject=Talent%20Pool">Introduce yourself&nbsp;&rarr;</a>
     </section>
 
     <!-- ===== CONTACT — the single dominant CTA ===== -->
@@ -1163,38 +1192,48 @@
         </div>
         <div class="form__row">
           <label class="field">
-            <span>Company</span>
+            <span>Restaurant or company</span>
             <input type="text" name="company" autocomplete="organization">
           </label>
           <label class="field">
             <span>What do you need</span>
             <select name="need">
               <option value="">Select one</option>
-              <option>Systems &amp; Operations</option>
-              <option>AI &amp; Automation</option>
-              <option>Brand &amp; Growth</option>
-              <option>Software</option>
-              <option>A new venture</option>
-              <option>Not sure yet</option>
+              <option>Catering inquiries answered (The Pass)</option>
+              <option>Catering search pages (Full House)</option>
+              <option>Reviews answered (Front of House)</option>
+              <option>Daily P&amp;L (The Close)</option>
+              <option>Something else</option>
             </select>
           </label>
         </div>
         <label class="field">
-          <span>What are you trying to build</span>
-          <textarea name="message" rows="4" required></textarea>
+          <span>Anything we should know (optional)</span>
+          <textarea name="message" rows="3"></textarea>
         </label>
 
         <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 
-        <button class="form__submit" type="submit">Send it &rarr;</button>
+        <button class="form__submit" type="submit">Book my 15-min call &rarr;</button>
         <p class="form__status" id="formStatus" role="status" aria-live="polite"></p>
       </form>
 
       <p class="contact__fallback">Or email <a href="mailto:franco@stanzistudio.com">franco@stanzistudio.com</a></p>
     </section>
 
+    <!-- ===== TALENT POOL ===== -->
+    <section class="talent" aria-label="Join our talent pool">
+      <p class="eyebrow reveal">Join Our Talent Pool</p>
+      <h2 class="talent__line display reveal">We build with interesting people.</h2>
+      <p class="talent__sub reveal">
+        Engineers, designers, operators, marketers, builders: if
+        you make things run, we want to know you.
+      </p>
+      <a class="talent__cta reveal" href="mailto:franco@stanzistudio.com?subject=Talent%20Pool">Introduce yourself&nbsp;&rarr;</a>
+    </section>
+
     <footer class="footer">
-      <span class="footer__copy">© <span id="year">2026</span> Stanzi Studio — Miami, FL</span>
+      <span class="footer__copy">© <span id="year">2026</span> Stanzi Studio · Miami, FL</span>
       <span class="footer__founder">Founded by Franco Stanzione</span>
       <nav class="footer__social" aria-label="Social links">
         <a href="https://instagram.com/mrstanzione" rel="me noopener" target="_blank" aria-label="IG (Instagram)">IG</a>
@@ -1205,14 +1244,7 @@
   </main>
 
   <script>
-    // 1. Seamless infinite marquee: duplicate track contents for the -50% loop.
-    const track = document.getElementById('marqueeTrack');
-    if (track) {
-      track.innerHTML += track.innerHTML;
-      Array.from(track.children).forEach((el, i, all) => {
-        if (i >= all.length / 2) el.setAttribute('aria-hidden', 'true');
-      });
-    }
+    // 1. Name list is static now (WCAG 2.2.2): nothing to run.
 
     // 2. Scroll reveals.
     const observer = new IntersectionObserver((entries) => {
@@ -1230,6 +1262,11 @@
 
     // 4. Lead form -> n8n webhook (drafts an email + writes a Notion row; never auto-sends).
     const LEAD_ENDPOINT = 'https://stanzi.app.n8n.cloud/webhook/stanzi-studio-lead';
+    // 15-minute booking page. Empty = every "Book" button falls back to the form at #contact.
+    const BOOKING_URL = 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ1xeY5IHHpnrYAuPYi8sseGjZtm2fWXt1eW_sFRNEe6ggTDl6uzyJYk--nE0iyTHRqrcQsY5ClJ';
+    if (BOOKING_URL) {
+      document.querySelectorAll('.js-book').forEach((a) => { a.href = BOOKING_URL; a.target = '_blank'; a.rel = 'noopener'; });
+    }
     const form = document.getElementById('leadForm');
     const status = document.getElementById('formStatus');
 
@@ -1242,9 +1279,9 @@
         // Honeypot: a real person never fills this.
         if (data.website) { form.reset(); return; }
 
-        if (!data.name || !data.email || !data.message) {
+        if (!form.checkValidity() || !String(data.name || '').trim()) {
           status.dataset.state = 'error';
-          status.textContent = 'Name, email and a note, please.';
+          status.textContent = 'Name and email, please.';
           return;
         }
 
@@ -1265,7 +1302,12 @@
           });
           if (!res.ok) throw new Error(res.status);
           form.reset();
-          status.textContent = 'Got it. Franco will come back to you directly.';
+          if (BOOKING_URL) {
+            status.textContent = 'Got it. Opening the calendar to pick your 15 minutes\u2026';
+            window.location.href = BOOKING_URL;
+          } else {
+            status.textContent = 'Got it. We will reply within one business day to set up a 15-minute call.';
+          }
         } catch (err) {
           status.dataset.state = 'error';
           status.innerHTML = 'That did not send. Email <a href="mailto:franco@stanzistudio.com">franco@stanzistudio.com</a> instead.';
