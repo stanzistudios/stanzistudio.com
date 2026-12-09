@@ -285,6 +285,12 @@
       justify-content: space-between;
       align-items: baseline;
       padding: 1.5rem var(--pad);
+      background: var(--navy-0);
+      border-bottom: 1px solid var(--line);
+    }
+    @media (max-width: 640px) {
+      .nav { padding: 1rem var(--pad); }
+      .nav__links a:not(.nav__book):not([href="/menu/"]) { display: none; }
     }
     .nav__logo {
       font-family: var(--font-sub);
@@ -889,7 +895,7 @@
       color: var(--ink-55);
       min-height: 1.2rem;
     }
-    .form__status[data-state="error"] { color: #E5915F; }
+    .form__status[data-state="error"] { color: var(--ink); text-decoration: underline; text-underline-offset: 0.3em; }
     .contact__fallback {
       margin-top: clamp(2.5rem, 5vh, 3.5rem);
       font-family: var(--font-sub);
@@ -923,6 +929,11 @@
     .btn-book:hover, .btn-book:focus-visible { background: var(--ink); color: var(--navy-0); }
     .hero__guarantee { font-family: var(--font-sub); font-size: 0.85rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink-55); text-align: center; }
     .nav__links a.nav__book { color: var(--ink); border-bottom: 1px solid var(--ink); }
+    .offer__facts { list-style: none; margin: 2.5rem 0 0; padding: 0; max-width: 40rem; }
+    .offer__facts li { display: grid; grid-template-columns: 8rem 1fr; gap: 1rem; padding: 0.9rem 0; border-top: 1px solid var(--line); }
+    .offer__facts li:last-child { border-bottom: 1px solid var(--line); }
+    .offer__k { font-family: var(--font-sub); font-size: 0.8rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--ink-55); }
+    .offer__v { font-family: var(--font-body); color: var(--ink); }
     .prices__cta { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem; margin-top: 1.5rem; }
   </style>
 </head>
@@ -953,8 +964,22 @@
       </div>
     </section>
 
+    <!-- ===== THE PASS: the offer, second screen ===== -->
+    <section class="statement statement--panel offer" id="the-pass" aria-label="The Pass">
+      <p class="eyebrow reveal">The Pass &middot; For restaurants that cater</p>
+      <h2 class="statement__line display reveal">One inbox. Every catering inquiry answered in&nbsp;minutes.</h2>
+      <p class="statement__sub reveal">Most catering leads go to whoever answers first. The Pass replies from your own email in minutes, asks for the date, the headcount and the budget, and follows up with the ones that go quiet. Quotes come to you to approve.</p>
+      <ul class="offer__facts reveal">
+        <li><span class="offer__k">Price</span><span class="offer__v">$1,500 setup + $500/mo</span></li>
+        <li><span class="offer__k">Guarantee</span><span class="offer__v">Live in 14 days or your first month is free</span></li>
+        <li><span class="offer__k">Exit</span><span class="offer__v">Month to month, 30 days' notice</span></li>
+      </ul>
+      <div class="prices__cta reveal"><a class="btn-book js-book" href="#contact">Book a 15-min call</a><a class="case__more" href="/catering-inquiry-automation/">How The Pass works</a></div>
+    </section>
+
     <!-- ===== TAGLINE STATEMENT ===== -->
     <section class="statement" aria-label="Tagline">
+      <p class="eyebrow reveal">Stanzi Studio</p>
       <h2 class="statement__line display reveal">Building the&nbsp;thing that&nbsp;builds the&nbsp;thing.</h2>
       <p class="statement__sub reveal">
         Ventures built and managed in-house. Consulting for people
@@ -1008,7 +1033,7 @@
         <li class="proof__item reveal">
           <span class="proof__num display">14</span>
           <span class="proof__unit">Years</span>
-          <span class="proof__label">Opening, operating and fixing hospitality businesses &mdash; before we automated any of it.</span>
+          <span class="proof__label">Opening, operating and fixing hospitality businesses, before we automated any of it.</span>
         </li>
       </ul>
     </section>
@@ -1122,16 +1147,16 @@
         <p class="case__label">The Menu &middot; For restaurants that cater</p>
         <h3 class="case__line display">Eight services, fixed&nbsp;prices.</h3>
         <ul class="prices__list">
-          <li class="prices__row"><span class="prices__name">Full House</span><span class="prices__what">Catering search pages that rank</span><span class="prices__cost">$750/mo</span></li>
-          <li class="prices__row"><span class="prices__name">The Pass</span><span class="prices__what">Every catering inquiry answered in minutes</span><span class="prices__cost">$500/mo</span></li>
-          <li class="prices__row"><span class="prices__name">Front of House</span><span class="prices__what">Every review answered, the bad ones escalated</span><span class="prices__cost">$200/mo</span></li>
-          <li class="prices__row"><span class="prices__name">The Close</span><span class="prices__what">Yesterday's P&amp;L in your inbox by 7am</span><span class="prices__cost">$400/mo</span></li>
-          <li class="prices__row"><span class="prices__name">Word of Mouth</span><span class="prices__what">Recommended by ChatGPT, Gemini and Perplexity</span><span class="prices__cost">$1,000/mo</span></li>
+          <li class="prices__row"><span class="prices__name">The Pass</span><span class="prices__what">Every catering inquiry answered in minutes</span><span class="prices__cost">$1,500 + $500/mo</span></li>
+          <li class="prices__row"><span class="prices__name">Full House</span><span class="prices__what">Catering search pages that rank</span><span class="prices__cost">$1,500 + $750/mo</span></li>
+          <li class="prices__row"><span class="prices__name">Front of House</span><span class="prices__what">Every review answered, the bad ones escalated</span><span class="prices__cost">$750 + $200/mo</span></li>
+          <li class="prices__row"><span class="prices__name">The Close</span><span class="prices__what">Yesterday's P&amp;L in your inbox by 7am</span><span class="prices__cost">$2,500 + $400/mo</span></li>
+          <li class="prices__row"><span class="prices__name">Word of Mouth</span><span class="prices__what">Recommended by ChatGPT, Gemini and Perplexity</span><span class="prices__cost">$2,000 + $1,000/mo</span></li>
+          <li class="prices__row"><span class="prices__name">The Walk-In</span><span class="prices__what">Every vendor invoice, built into one system</span><span class="prices__cost">$5,000 + $500/mo</span></li>
+          <li class="prices__row"><span class="prices__name">Full Service</span><span class="prices__what">All of it, for groups and caterers</span><span class="prices__cost">$7,500 + $2,000/mo</span></li>
           <li class="prices__row"><span class="prices__name">Off the Menu</span><span class="prices__what">One automation, quoted after a 15-min call</span><span class="prices__cost">From $2,500</span></li>
-          <li class="prices__row"><span class="prices__name">The Walk-In</span><span class="prices__what">Every vendor invoice, built into one system</span><span class="prices__cost">$5,000 build</span></li>
-          <li class="prices__row"><span class="prices__name">Full Service</span><span class="prices__what">All of it, for groups and caterers</span><span class="prices__cost">$2,000/mo</span></li>
         </ul>
-        <p class="prices__note">Each service has a one-time setup, shown on the menu (The Pass: $1,500 setup + $500/mo). The Pass is live in 14 days or your first month is free. Month to month, with 30 days' notice to leave.</p>
+        <p class="prices__note">Setup + monthly. Front of House, The Close and The Walk-In are per location. The Pass is live in 14 days or your first month is free. Month to month, with 30 days' notice to leave.</p>
         <div class="prices__cta"><a class="btn-book js-book" href="#contact">Book a 15-min call</a><a class="case__more" href="/menu/">See the full menu</a></div>
         <p class="prices__links">For restaurants: <a href="/ai-agents-for-restaurants/">AI agents for restaurants</a> &middot; <a href="/catering-inquiry-automation/">Catering inquiry automation</a></p>
       </div>
@@ -1139,6 +1164,7 @@
 
     <!-- ===== ABOUT / LOCATION ===== -->
     <section class="statement statement--panel" aria-label="About">
+      <p class="eyebrow reveal">About</p>
       <h2 class="statement__line display reveal">Based in Miami. Built on&nbsp;systems.</h2>
       <p class="statement__sub reveal">
         Founded by Franco Stanzione. Fourteen years turning messy
@@ -1188,7 +1214,7 @@
 
         <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 
-        <button class="form__submit" type="submit">Send it &rarr;</button>
+        <button class="form__submit" type="submit">Book my 15-min call &rarr;</button>
         <p class="form__status" id="formStatus" role="status" aria-live="polite"></p>
       </form>
 
@@ -1276,9 +1302,12 @@
           });
           if (!res.ok) throw new Error(res.status);
           form.reset();
-          status.innerHTML = BOOKING_URL
-            ? 'Got it. Pick a 15-minute slot now: <a href="' + BOOKING_URL + '" target="_blank" rel="noopener">book the call</a>.'
-            : 'Got it. We will reply within one business day to set up a 15-minute call.';
+          if (BOOKING_URL) {
+            status.textContent = 'Got it. Opening the calendar to pick your 15 minutes\u2026';
+            window.location.href = BOOKING_URL;
+          } else {
+            status.textContent = 'Got it. We will reply within one business day to set up a 15-minute call.';
+          }
         } catch (err) {
           status.dataset.state = 'error';
           status.innerHTML = 'That did not send. Email <a href="mailto:franco@stanzistudio.com">franco@stanzistudio.com</a> instead.';
