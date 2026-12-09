@@ -1,0 +1,906 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<style id="ca-gate-css">
+html.ca-locked,html.ca-locked body{overflow:hidden!important;height:100%!important}
+html.ca-locked body>*:not(#ca-gate){visibility:hidden!important}
+#ca-gate{position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;padding:24px;background:#042E19;color:#EDE1D8;font-family:"Avenir Next","Helvetica Neue",Arial,sans-serif;text-align:center}
+#ca-gate .g-in{width:100%;max-width:360px;display:grid;gap:18px;justify-items:center}
+#ca-gate img{width:180px;height:auto;margin-bottom:6px}
+#ca-gate .g-t{font-family:Didot,"Bodoni 72",Georgia,serif;font-size:28px;line-height:1.15;letter-spacing:.02em;margin:0}
+#ca-gate .g-s{font-size:15px;line-height:1.5;opacity:.85;margin:0}
+#ca-gate form{width:100%;display:grid;gap:12px;margin-top:6px}
+#ca-gate label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#ca-gate input{width:100%;box-sizing:border-box;min-height:48px;padding:12px 16px;border-radius:6px;border:1px solid rgba(237,225,216,.45);background:rgba(237,225,216,.06);color:#EDE1D8;font-size:16px;letter-spacing:.12em;text-align:center}
+#ca-gate input:focus{outline:2px solid #F3C14F;outline-offset:2px}
+#ca-gate button{min-height:48px;border:0;border-radius:6px;background:#F3C14F;color:#042E19;font-size:14px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
+#ca-gate button:focus-visible{outline:2px solid #EDE1D8;outline-offset:3px}
+#ca-gate .g-e{min-height:20px;font-size:14px;color:#F8D27A;margin:0}
+#ca-gate .g-f{font-size:13px;opacity:.6;margin:10px 0 0}
+</style>
+<script>
+(function(){
+  var KEY='ca-preview-ok', H='cc2585df74ecdb8b43e3d9f1f793ee9ccd21d617a49e8e5698cb5e052c453dac';
+  try{ if(localStorage.getItem(KEY)==='1') return; }catch(e){}
+  document.documentElement.classList.add('ca-locked');
+  function hex(buf){return Array.prototype.map.call(new Uint8Array(buf),function(b){return('0'+b.toString(16)).slice(-2)}).join('')}
+  function build(){
+    if(document.getElementById('ca-gate')) return;
+    var g=document.createElement('div'); g.id='ca-gate'; g.setAttribute('role','dialog'); g.setAttribute('aria-modal','true'); g.setAttribute('aria-labelledby','ca-gate-t');
+    g.innerHTML='<div class="g-in"><img src="img/05-club-aveli-logo-stacked-cream.png" alt="Club Aveli">'+
+      '<p class="g-t" id="ca-gate-t">Private preview</p>'+
+      '<p class="g-s">Enter the password to see the new homepage.</p>'+
+      '<form novalidate><label for="ca-pw">Password</label><input id="ca-pw" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Password">'+
+      '<button type="submit">Enter</button><p class="g-e" role="alert" aria-live="assertive"></p></form>'+
+      '<p class="g-f">Prepared for Club Aveli by Stanzi Studio</p></div>';
+    document.body.appendChild(g);
+    var f=g.querySelector('form'), i=g.querySelector('input'), e=g.querySelector('.g-e');
+    setTimeout(function(){ try{i.focus()}catch(x){} },50);
+    f.addEventListener('submit',function(ev){
+      ev.preventDefault();
+      var v=(i.value||'').trim().toLowerCase();
+      var done=function(ok){ if(ok){ try{localStorage.setItem(KEY,'1')}catch(x){} location.reload(); } else { e.textContent='That’s not it. Try again.'; i.select(); } };
+      if(window.crypto&&crypto.subtle&&window.TextEncoder){
+        crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)).then(function(b){done(hex(b)===H)}).catch(function(){done(false)});
+      } else { e.textContent='Please open this page in an up-to-date browser.'; }
+    });
+  }
+  if(document.body) build(); else document.addEventListener('DOMContentLoaded',build);
+})();
+</script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Club Aveli · Palazzo · The First Sister and The Second Sister</title>
+<meta name="description" content="Club Aveli by Sandriani: two Miami sisters, one Italian family recipe. The First Sister and The Second Sister liqueurs, Star-K Kosher, four medals in 2026.">
+<meta name="theme-color" content="#042E19">
+<script>
+  (function () {
+    var d = document.documentElement;
+    d.classList.add('js');
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      d.classList.add('motion');
+      setTimeout(function () { if (!window.gsap) d.classList.add('hero-ready'); }, 1000);
+      setTimeout(function () { if (!window.gsap) d.classList.remove('motion'); }, 5000);
+    }
+  })();
+</script>
+<link rel="icon" href="data:,">
+<link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js">
+<link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400;1,6..96,500&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #042E19;
+    --green-2: #0B3A22;
+    --gold: #F3C14F;
+    --gold-soft: rgba(243, 193, 79, .55);
+    --cream: #EDE1D8;
+    --paper: #F7F1ED;
+    --lemon: #F8F4B7;
+    --sky: #B7DEF2;
+    --lav: #C6B5EB;
+    --riviera: #12355B;
+    --ink: #02120A;
+    --muted: #4D6859;
+    --body2: #2F4A3A;
+    --display: "Bodoni Moda", "Didot", Georgia, serif;
+    --sans: "Jost", "Avenir Next", "Helvetica Neue", Arial, sans-serif;
+    --script: "Pinyon Script", "Snell Roundhand", cursive;
+    --pad: clamp(1.25rem, 4.5vw, 4.5rem);
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-weight: 300; font-size: 17px; line-height: 1.65; overflow-x: hidden; }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+  .label { font-family: var(--sans); font-weight: 500; font-size: .72rem; letter-spacing: .32em; text-transform: uppercase; }
+  .display { font-family: var(--display); font-weight: 500; text-transform: uppercase; letter-spacing: .06em; line-height: .95; }
+  .script { font-family: var(--script); font-weight: 400; text-transform: none; letter-spacing: 0; }
+
+  /* Buttons: softly rounded, Deco double rule */
+  .btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: .6em; min-height: 48px; padding: 1.05em 2.1em; font-family: var(--sans); font-weight: 500; font-size: .74rem; letter-spacing: .3em; text-transform: uppercase; border: 1px solid currentColor; border-radius: 6px; outline: 1px solid currentColor; outline-offset: 3px; transition: background .35s, color .35s; cursor: pointer; background: transparent; }
+  .btn:focus-visible { outline-width: 2px; }
+  .btn--solid { background: var(--green); color: var(--cream); border-color: var(--green); outline-color: var(--green); }
+  .btn--solid:hover { background: var(--green-2); }
+  .btn--ghost { color: var(--green); }
+  .btn--ghost:hover { background: var(--green); color: var(--cream); }
+
+  /* ---------- NAV ---------- */
+  .nav { position: absolute; top: 0; left: 0; right: 0; z-index: 20; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 1.5rem var(--pad); color: var(--green); }
+  .nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 2.2rem; }
+  .nav li a { font-weight: 500; font-size: .7rem; letter-spacing: .3em; text-transform: uppercase; position: relative; }
+  .nav li a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -.45rem; height: 1px; background: currentColor; transform: scaleX(0); transition: transform .35s; }
+  .nav li a:hover::after { transform: scaleX(1); }
+  .nav .right { justify-content: flex-end; align-items: center; }
+  .nav .brand { display: flex; align-items: center; min-height: 44px; }
+  .nav .brand img { width: clamp(130px, 12vw, 176px); }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  .nav .bag { display: inline-flex; align-items: center; gap: .45em; border: 1px solid currentColor; border-radius: 6px; padding: .45rem .8rem; }
+  .nav .menu-btn { display: none; background: none; border: 0; color: inherit; font: inherit; font-weight: 500; font-size: .7rem; letter-spacing: .3em; text-transform: uppercase; cursor: pointer; padding: 0; }
+  .menu { position: fixed; inset: 0; background: var(--green); color: var(--cream); z-index: 50; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 1.4rem; }
+  .menu.open { display: flex; }
+  .menu a { font-family: var(--display); font-size: 1.9rem; text-transform: uppercase; letter-spacing: .08em; }
+  .menu .close { position: absolute; top: 1.5rem; right: var(--pad); background: none; border: 0; color: var(--cream); font: inherit; font-size: .72rem; letter-spacing: .3em; text-transform: uppercase; cursor: pointer; }
+  .menu hr { width: 60px; border: 0; border-top: 1px solid var(--gold); margin: .4rem 0; }
+
+  /* ---------- ARCH (shared) ---------- */
+  .arch { position: relative; width: var(--aw); aspect-ratio: 100 / 150; }
+  .arch-fill { position: absolute; inset: 0; border-radius: 999px 999px 0 0; overflow: hidden; background: linear-gradient(180deg, var(--sky) 0%, #C9D3F0 52%, var(--lav) 100%); }
+  .arch-fill::before { content: ""; position: absolute; left: 50%; top: 100%; width: 260%; aspect-ratio: 1; transform: translate(-50%, -50%); background: repeating-conic-gradient(from 0deg, rgba(243, 193, 79, .55) 0deg 1.6deg, transparent 1.6deg 9deg); animation: spin 140s linear infinite; }
+  .arch-fill::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 100%, rgba(247, 241, 237, .0) 30%, rgba(247, 241, 237, .35) 100%); }
+  .arch-line { position: absolute; left: -14%; top: -9.333%; width: 128%; height: 112%; overflow: visible; pointer-events: none; }
+  .arch-line path { fill: none; stroke: var(--gold); stroke-width: .42; }
+  .arch-line .thin { stroke-width: .28; }
+  .arch .bottle-wrap { position: absolute; left: 0; right: 0; margin: 0 auto; bottom: 2.5%; height: 87%; width: 50.8%; z-index: 2; }
+  .bottle-wrap img { width: 100%; height: 100%; object-fit: contain; }
+  .bottle-wrap .sheen { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(100deg, transparent 38%, rgba(255, 255, 255, .75) 50%, transparent 62%) no-repeat; background-size: 300% 100%; background-position: 140% 0; mix-blend-mode: screen; -webkit-mask: var(--bmask) center / contain no-repeat; mask: var(--bmask) center / contain no-repeat; opacity: .9; }
+  .arch .plinth { position: absolute; left: -18%; right: -18%; bottom: -1px; height: 0; border-top: 1px solid var(--gold); }
+  .arch .plinth::after { content: ""; position: absolute; left: 6%; right: 6%; top: 5px; border-top: 1px solid var(--gold); }
+  @keyframes spin { to { transform: translate(-50%, -50%) rotate(360deg); } }
+
+  /* ---------- HERO ---------- */
+  .hero { position: relative; min-height: calc(100svh - 120px); padding: clamp(5.4rem, 13.4vh, 7.5rem) var(--pad) clamp(2rem, 5.4vh, 3rem); display: flex; flex-direction: column; align-items: center; justify-content: center; background: radial-gradient(ellipse 70% 60% at 50% 55%, #FBF7F0 0%, var(--paper) 60%, #F1E7DF 100%); overflow: hidden; }
+  .hero-grid { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: clamp(1.6rem, 4.4vw, 4.6rem); }
+  .hero .arch { --aw: min(26vw, 41.6vh); }
+  .hero h1, .hero .hero-word { margin: 0; color: var(--green); font-size: clamp(2.6rem, 5.2vw, 6.6rem); }
+  .seal, .minimedals { display: inline-flex; align-items: center; gap: 1rem; margin-top: 2rem; }
+  .seal { flex-direction: row-reverse; text-align: right; }
+  .seal .k { width: 88px; height: 88px; flex: none; border-radius: 50%; background: var(--cream); display: grid; place-items: center; box-shadow: 0 0 0 3px var(--paper), 0 0 0 4px var(--gold), 0 0 0 7px var(--paper), 0 0 0 8px var(--gold); }
+  .seal .k img { width: 64%; }
+  .minimedals { position: relative; flex-direction: column; align-items: flex-start; gap: .8rem; }
+  .minimedals .seal-txt { position: absolute; top: calc(100% + .8rem); left: 0; white-space: nowrap; }
+  .minimedals .mm { display: flex; align-items: center; gap: .55rem; }
+  .minimedals .mm img { height: clamp(64px, 5.6vw, 84px); width: auto; transition: transform .35s; }
+  .minimedals:hover .mm img { transform: translateY(-3px); }
+  .seal-txt { font-size: .72rem; font-weight: 500; letter-spacing: .26em; text-transform: uppercase; line-height: 1.7; color: var(--muted); }
+  .seal-txt b { display: block; color: var(--green); font-weight: 500; }
+  .hero h1 .row { display: block; }
+  .hero h1 .w, .hero .hero-word .w { display: inline-block; overflow: hidden; vertical-align: bottom; padding: .16em .06em .08em; margin: -.16em -.06em 0; }
+  .hero h1 .w > span { display: inline-block; }
+  .hero .left { text-align: right; }
+  .hero .right { text-align: left; }
+  .hero .small { display: block; font-family: var(--sans); font-weight: 500; font-size: .74rem; letter-spacing: .4em; text-transform: uppercase; line-height: 1.2; margin: 0 0 1.2rem; color: var(--muted); }
+  .hero .left .small { margin-right: -.4em; }
+  .hero .sub { margin-top: clamp(1.5rem, 4.62vh, 2.6rem); display: flex; flex-direction: column; align-items: center; gap: clamp(1rem, 2.85vh, 1.6rem); text-align: center; }
+  .hero .sub p { margin: 0; font-family: var(--display); font-style: italic; font-size: clamp(1.15rem, 1.6vw, 1.45rem); color: var(--green); }
+  .hero .ctas { display: flex; gap: 1.2rem; flex-wrap: wrap; justify-content: center; }
+  .hero .what { margin-top: -.9rem; font-weight: 500; font-size: .78rem; letter-spacing: .3em; text-transform: uppercase; color: var(--muted); }
+  .corner { position: absolute; width: 70px; height: 70px; border: 1px solid var(--gold); opacity: .8; }
+  .corner::after { content: ""; position: absolute; inset: 6px; border: 1px solid var(--gold); }
+  .corner.tl { top: 92px; left: var(--pad); border-right: 0; border-bottom: 0; } .corner.tl::after { border-right: 0; border-bottom: 0; }
+  .corner.tr { top: 92px; right: var(--pad); border-left: 0; border-bottom: 0; } .corner.tr::after { border-left: 0; border-bottom: 0; }
+  .corner.bl { bottom: 22px; left: var(--pad); border-right: 0; border-top: 0; } .corner.bl::after { border-right: 0; border-top: 0; }
+  .corner.br { bottom: 22px; right: var(--pad); border-left: 0; border-top: 0; } .corner.br::after { border-left: 0; border-top: 0; }
+
+  /* ---------- MEDALS ---------- */
+  .medals { background: var(--green); color: var(--cream); padding: 3.4rem var(--pad) 3.6rem; text-align: center; position: relative; }
+  .medals::before, .medals::after { content: ""; position: absolute; left: 0; right: 0; height: 9px; border-top: 1px solid var(--gold); border-bottom: 1px solid var(--gold); }
+  .medals::before { top: 10px; } .medals::after { bottom: 10px; }
+  .medals h2 { margin: 0 0 .5rem; color: var(--gold); }
+  .medals .lede { margin: 0 0 2.4rem; font-family: var(--display); font-style: italic; font-size: 1.15rem; color: var(--cream); }
+  .medal-row { list-style: none; margin: 0 auto; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(1rem, 3vw, 3rem); max-width: 1120px; }
+  .medal { display: flex; flex-direction: column; align-items: center; gap: 1rem; }
+  .medal .disc { width: clamp(96px, 9vw, 132px); aspect-ratio: 1; display: grid; place-items: center; }
+  .medal .disc img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 0 0 transparent); }
+  .medal .kosher { border-radius: 50%; background: var(--cream); box-shadow: 0 0 0 4px var(--green), 0 0 0 5px var(--gold), 0 0 0 9px var(--green), 0 0 0 10px var(--gold); }
+  .medal .kosher img { width: 66%; height: 66%; }
+  .medal span { font-size: .78rem; letter-spacing: .26em; text-transform: uppercase; line-height: 1.6; color: var(--cream); }
+  .medal span b { display: block; font-weight: 500; color: var(--gold); }
+
+  /* ---------- DOUBLE-RULE DIVIDER ---------- */
+  .rule-band { position: relative; height: 64px; background: var(--lemon); color: #C9952B; display: grid; place-items: center; }
+  .rule-band::before, .rule-band::after { content: ""; position: absolute; left: var(--pad); right: var(--pad); border-top: 1px solid currentColor; }
+  .rule-band::before { top: 30px; } .rule-band::after { top: 35px; }
+  .rule-band svg { position: relative; z-index: 1; width: 46px; height: 34px; background: var(--lemon); padding: 0 6px; margin-top: -4px; }
+
+  /* ---------- THE TURN ---------- */
+  .turn-head { text-align: center; padding: 5.5rem var(--pad) 3rem; background: var(--paper); }
+  .turn-head h2 { margin: .8rem 0 0; color: var(--green); font-size: clamp(2rem, 4.4vw, 4rem); }
+  .turn-head p { margin: 1rem auto 0; max-width: 34rem; color: var(--body2); }
+  .turn { position: relative; }
+  .turn-sticky { background: var(--sky); }
+  .sister { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: clamp(1.5rem, 4vw, 5rem); padding: 5rem var(--pad); min-height: 100svh; }
+  .sister.s1 { background: var(--sky); }
+  .sister.s2 { background: var(--lav); }
+  .sister .arch { --aw: min(25vw, 41vh); }
+  .sister .arch-fill { background: rgba(247, 241, 237, .38); }
+  .sister .arch-fill::before { background: repeating-conic-gradient(from 0deg, rgba(4, 46, 25, .10) 0deg 1.4deg, transparent 1.4deg 9deg); }
+  .sister .arch-fill::after { display: none; }
+  .sister .arch-line path { stroke: var(--green); }
+  .sister .arch .plinth, .sister .arch .plinth::after { border-color: var(--green); }
+  .copy-l { text-align: right; color: var(--green); }
+  .copy-r { color: var(--ink); max-width: 28rem; }
+  .copy-l .label { color: var(--green); }
+  .copy-l .name { display: block; font-size: clamp(2.4rem, 3.6vw, 3.6rem); line-height: 1.1; margin: 1rem 0 1.2rem; color: var(--green); }
+  .copy-l .pair { margin: 0; font-size: clamp(2rem, 3.8vw, 3.9rem); }
+  .copy-l .pair span { display: block; }
+  .copy-r p { margin: 0 0 1.4rem; }
+  .spec { display: flex; flex-wrap: wrap; gap: .3rem 0; padding: 1rem 0; margin: 0 0 1.6rem; border-top: 1px solid rgba(4, 46, 25, .45); border-bottom: 1px solid rgba(4, 46, 25, .45); font-size: .76rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--green); }
+  .spec span { white-space: nowrap; }
+  .spec span:not(:last-child)::after { content: "·"; margin: 0 .7em; }
+  .buy { display: flex; align-items: center; gap: .9rem 1.2rem; flex-wrap: wrap; }
+  .buy .price { margin-right: .4rem; }
+  .price { font-family: var(--display); font-size: 1.7rem; color: var(--green); }
+
+  /* ---------- GIFT SET ---------- */
+  .gift { background: var(--lemon); padding: 6.5rem var(--pad); text-align: center; position: relative; overflow: hidden; }
+  .gift .fan { position: absolute; left: 50%; bottom: 0; width: min(1300px, 140vw); aspect-ratio: 2 / 1; transform: translateX(-50%); border-radius: 999px 999px 0 0; overflow: hidden; opacity: .9; }
+  .gift .fan::before { content: ""; position: absolute; left: 50%; top: 100%; width: 100%; aspect-ratio: 1; transform: translate(-50%, -50%); background: repeating-conic-gradient(from 0deg, rgba(243, 193, 79, .55) 0deg 1.2deg, transparent 1.2deg 7.5deg); animation: spin 200s linear infinite reverse; }
+  .gift-inner { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: clamp(1.5rem, 4vw, 4rem); max-width: 1240px; margin: 0 auto; }
+  .gift .pairbottles { display: flex; align-items: flex-end; gap: clamp(.6rem, 2vw, 2rem); }
+  .gift .pairbottles img { height: min(52vh, 460px); width: auto; }
+  .gift .txt-l { text-align: right; align-self: center; }
+  .gift .txt-r { text-align: left; align-self: center; }
+  .gift h2 { margin: .9rem 0 0; color: var(--green); font-size: clamp(2rem, 3.6vw, 3.4rem); }
+  .gift .line { font-family: var(--display); font-style: italic; font-size: 1.35rem; color: var(--green); margin: 0 0 1.4rem; }
+  .gift .price { display: block; margin-bottom: 1.4rem; }
+
+  /* ---------- RECIPES ---------- */
+  .recipes { padding: 6.5rem var(--pad); background: var(--paper); }
+  .sec-head { text-align: center; margin-bottom: 3.4rem; }
+  .sec-head h2 { margin: .9rem 0 0; color: var(--green); font-size: clamp(2rem, 4vw, 3.6rem); }
+  .sec-head p { margin: 1rem auto 0; max-width: 32rem; color: var(--body2); }
+  .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1rem, 2.2vw, 2.2rem); max-width: 1300px; margin: 0 auto; }
+  .card .ph { border-radius: 999px 999px 0 0; overflow: hidden; aspect-ratio: 3 / 4.2; position: relative; outline: 1px solid var(--gold); outline-offset: 6px; }
+  .card .ph img { position: absolute; left: 0; top: -8%; width: 100%; height: 116%; object-fit: cover; }
+  .card h3 { margin: 1.6rem 0 .3rem; font-family: var(--display); font-weight: 500; font-size: 1.35rem; text-transform: uppercase; letter-spacing: .06em; color: var(--green); text-align: center; }
+  .card p { margin: 0; text-align: center; font-size: .9rem; color: var(--body2); }
+  .center { text-align: center; margin-top: 3.4rem; }
+
+  /* ---------- STORY ---------- */
+  .story { background: var(--green); color: var(--cream); padding: 6.5rem var(--pad); }
+  .story-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 7rem); align-items: center; max-width: 1200px; margin: 0 auto; }
+  .story .ph { border-radius: 999px 999px 0 0; overflow: hidden; aspect-ratio: 4 / 5; position: relative; outline: 1px solid var(--gold); outline-offset: 10px; max-width: 460px; justify-self: center; width: 100%; }
+  .story .ph img { position: absolute; left: 0; top: -8%; width: 100%; height: 116%; object-fit: cover; }
+  .story .label { color: var(--gold); }
+  .story h2 { margin: 1.1rem 0 1.6rem; font-family: var(--display); font-weight: 400; font-size: clamp(1.9rem, 3.2vw, 3rem); line-height: 1.18; color: var(--cream); }
+  .story p { margin: 0 0 2rem; color: rgba(237, 225, 216, .82); max-width: 30rem; }
+  .btn--ring { border-color: var(--cream); outline-color: rgba(237, 225, 216, .55); }
+  .btn--ring:hover { background: var(--green-2); }
+
+  /* ---------- FIND US ---------- */
+  .find { background: var(--riviera); color: var(--cream); padding: 5.2rem 0 4.6rem; text-align: center; overflow: hidden; }
+  .find .label { color: var(--gold); }
+  .find h2 { margin: .9rem 0 .4rem; font-size: clamp(2rem, 4vw, 3.6rem); color: var(--cream); }
+  .find .lede { margin: 0 0 2.6rem; font-family: var(--display); font-style: italic; font-size: 1.15rem; }
+  .marquee { border-top: 1px solid var(--gold-soft); border-bottom: 1px solid var(--gold-soft); padding: 1.3rem 0; white-space: nowrap; overflow: hidden; }
+  .marquee .track { display: inline-flex; gap: 0; animation: marquee 48s linear infinite; }
+  .marquee span { font-family: var(--display); font-size: clamp(1.4rem, 2.6vw, 2.3rem); text-transform: uppercase; letter-spacing: .08em; padding: 0 1.4rem; }
+  .marquee i { font-style: normal; color: var(--gold); font-size: .9rem; align-self: center; }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+  .find .btn { margin-top: 2.6rem; }
+
+  /* ---------- JOIN ---------- */
+  .join { background: var(--lav); padding: 6.5rem var(--pad); text-align: center; position: relative; }
+  .join .frame { max-width: 760px; margin: 0 auto; padding: clamp(5.4rem, 9vw, 7rem) clamp(1.2rem, 5vw, 4rem) 3.6rem; border: 1px solid var(--green); outline: 1px solid var(--green); outline-offset: 6px; border-radius: 380px 380px 0 0; }
+  .join h2 { margin: .8rem 0 .6rem; color: var(--green); font-size: clamp(2.2rem, 4.4vw, 3.8rem); }
+  .join .line { font-family: var(--display); font-style: italic; font-size: 1.25rem; color: var(--green); margin: 0 0 .6rem; }
+  .join p.small { margin: 0 auto 2rem; max-width: 26rem; color: var(--ink); }
+  .join form { display: flex; flex-direction: column; align-items: center; gap: 1.1rem; }
+  .join .field-label { align-self: center; display: inline-flex; align-items: center; min-height: 44px; margin-bottom: -1.1rem; font-size: .9rem; font-weight: 500; color: var(--green); }
+  .join .field { display: flex; gap: .7rem; width: 100%; max-width: 520px; }
+  .join input[type=email] { flex: 1; min-width: 0; min-height: 52px; border: 1px solid var(--green); border-radius: 6px; background: rgba(247, 241, 237, .7); padding: 1rem 1.1rem; font: inherit; font-size: 1rem; color: var(--ink); }
+  .join input[type=email]::placeholder { color: var(--muted); }
+  .join input[type=email]:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+  .join .field .btn { outline: 0; min-height: 52px; }
+  .join label.age { display: flex; gap: .6rem; align-items: center; font-size: .82rem; color: var(--ink); }
+  .join label.age input { width: 18px; height: 18px; accent-color: var(--green); }
+
+  /* ---------- FOOTER ---------- */
+  footer { background: var(--green); color: var(--cream); padding: 4rem var(--pad) 2.4rem; text-align: center; }
+  .foot-rules { position: relative; max-width: 1180px; height: 7px; margin: 0 auto; border-top: 1px solid var(--gold); border-bottom: 1px solid var(--gold); }
+  .foot-inner { max-width: 1180px; margin: 0 auto; padding: 3.6rem 0 3.2rem; display: flex; flex-direction: column; align-items: center; gap: 1.6rem; }
+  footer .mark { width: 220px; }
+  .foot-line { margin: 0; font-family: var(--display); font-style: italic; font-size: 1.1rem; color: rgba(237, 225, 216, .85); }
+  .foot-nav { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: clamp(1.2rem, 4vw, 3.4rem); margin-top: .6rem; }
+  .foot-nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: clamp(1rem, 2.2vw, 1.8rem); }
+  .foot-nav ul:first-child { justify-content: flex-end; }
+  .foot-nav a, .foot-social a { display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; font-weight: 500; font-size: .76rem; letter-spacing: .2em; text-transform: uppercase; }
+  .foot-nav a:hover, .foot-social a:hover { color: var(--gold); }
+  .foot-arch { color: var(--gold); width: 46px; height: 34px; display: block; }
+  .foot-social { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: .2rem 2rem; }
+  .foot-social a { font-weight: 400; letter-spacing: .2em; color: rgba(237, 225, 216, .78); }
+  .foot-legal { margin: 1.8rem 0 0; font-size: .72rem; letter-spacing: .24em; text-transform: uppercase; color: rgba(237, 225, 216, .72); }
+
+
+  /* ---------- CRAFT: browser surfaces ---------- */
+  html { scrollbar-color: var(--green) var(--paper); caret-color: var(--green); }
+  ::selection { background: var(--gold); color: var(--ink); }
+  a:focus-visible, button:focus-visible, .btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+  .medals a:focus-visible, .story a:focus-visible, .find a:focus-visible, footer a:focus-visible, .menu a:focus-visible, .menu button:focus-visible { outline-color: var(--gold); }
+  .hero .small.spacer { visibility: hidden; }
+  section[id] { scroll-margin-top: 84px; }
+  .btn { transition: background .35s, color .35s, transform .35s cubic-bezier(.16, 1, .3, 1); }
+  .btn:active { transform: scale(.97); }
+
+  /* Sticky nav after the hero */
+  .nav.is-stuck { position: fixed; padding-top: .7rem; padding-bottom: .7rem; background: rgba(247, 241, 237, .97); box-shadow: 0 1px 0 rgba(201, 149, 43, .55), 0 4px 0 -3px rgba(201, 149, 43, .55); animation: navIn .55s cubic-bezier(.16, 1, .3, 1); }
+  .nav.is-stuck .brand img { width: clamp(112px, 9vw, 140px); }
+  @keyframes navIn { from { transform: translateY(-100%); } to { transform: none; } }
+  .bag.bump { animation: bump .7s cubic-bezier(.16, 1, .3, 1); }
+  @keyframes bump { 0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(243, 193, 79, .9); } 35% { transform: scale(1.12); } 100% { transform: scale(1); box-shadow: 0 0 0 14px rgba(243, 193, 79, 0); } }
+
+  /* Add-to-bag toast */
+  .toast { position: fixed; left: 50%; bottom: max(1.4rem, env(safe-area-inset-bottom)); z-index: 60; display: flex; align-items: center; gap: .8rem; max-width: calc(100vw - 2rem); padding: .9rem 1.3rem .9rem .9rem; border-radius: 6px; background: var(--green); color: var(--cream); box-shadow: 0 0 0 1px var(--gold), 0 18px 40px -18px rgba(2, 18, 10, .55); font-size: .95rem; transform: translate(-50%, 160%); transition: transform .6s cubic-bezier(.16, 1, .3, 1); }
+  .toast.show { transform: translate(-50%, 0); }
+  .toast-k { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; color: var(--ink); background: var(--gold); }
+  .toast-k svg { width: 16px; height: 16px; }
+  .btn.add.done { background: var(--green); color: var(--cream); }
+
+  /* Medals: lift and gild on hover */
+  .medal .disc { position: relative; transition: transform .6s cubic-bezier(.16, 1, .3, 1); }
+  .medal .disc::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .85) 50%, transparent 65%) no-repeat; background-size: 300% 100%; background-position: 150% 0; -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; mix-blend-mode: screen; }
+  .medal .kosher::after { -webkit-mask: none; mask: none; border-radius: 50%; }
+  .medal:hover .disc { transform: translateY(-6px); }
+  .medal:hover .disc::after, .medal.gleam .disc::after { animation: gleam 1.1s cubic-bezier(.16, 1, .3, 1) forwards; }
+  @keyframes gleam { from { background-position: 150% 0; } to { background-position: -50% 0; } }
+
+  /* Recipe cards: the whole arch is the link */
+  .card { position: relative; }
+  .card-link { color: inherit; display: inline-flex; align-items: center; min-height: 44px; }
+  .card-link::after { content: ""; position: absolute; inset: 0; }
+  .card h3 .card-link { background: linear-gradient(currentColor, currentColor) 50% 100% / 0 1px no-repeat; padding-bottom: .2em; transition: background-size .5s cubic-bezier(.16, 1, .3, 1); }
+  .card:hover h3 .card-link, .card-link:focus-visible { background-size: 100% 1px; }
+  .card .ph { transition: outline-offset .5s cubic-bezier(.16, 1, .3, 1); }
+  .card .ph img { transition: scale .9s cubic-bezier(.16, 1, .3, 1); }
+  .card:hover .ph { outline-offset: 2px; }
+  .card:hover .ph img { scale: 1.05; }
+
+  /* Gift set: the two sisters meet */
+  .gift .pairbottles { position: relative; }
+  .gift-ctas { display: flex; gap: .8rem; flex-wrap: wrap; }
+  .clink { position: absolute; left: 50%; top: 26%; width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%; border: 1px solid var(--gold); opacity: 0; pointer-events: none; }
+  .clink.ring { animation: ring 1.2s cubic-bezier(.16, 1, .3, 1); }
+  @keyframes ring { 0% { opacity: .9; transform: scale(.2); } 100% { opacity: 0; transform: scale(2.4); } }
+
+  /* Join form states */
+  .join input[aria-invalid=true] { border-width: 2px; border-color: #7A1F1F; }
+  .form-msg { min-height: 1.4em; margin: -.4rem 0 -.2rem; font-size: .9rem; font-weight: 500; color: #6B1A1A; }
+  .joined { padding: 1rem 0 .6rem; }
+  .joined-h { margin: 0 0 .6rem; color: var(--green); font-size: clamp(1.6rem, 3vw, 2.4rem); }
+  .joined p:last-child { margin: 0; }
+
+  /* ---------- MOTION STATES (only when JS + motion allowed) ---------- */
+  .motion .hero .w > span { transform: translateY(125%); }
+  .motion .hero .small, .motion .hero .sub, .motion .seal, .motion .minimedals { opacity: 0; }
+  .motion .turn { height: 330vh; }
+  .motion .turn-sticky { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+  .motion .sister { position: absolute; inset: 0; background: transparent; min-height: 0; height: 100vh; }
+  .motion .s2 .arch-fill, .motion .s2 .arch-line, .motion .s2 .plinth { visibility: hidden; }
+  .motion .s2 .copy-l, .motion .s2 .copy-r { opacity: 0; visibility: hidden; }
+  .motion .s2 .bottle-wrap { visibility: hidden; }
+  .motion .s2 { pointer-events: none; }
+  .hero-ready .hero .w > span { transform: none; }
+  .hero-ready .hero .small, .hero-ready .hero .sub, .hero-ready .seal, .hero-ready .minimedals { opacity: 1; }
+  .turn-progress { display: none; }
+  .motion .turn-progress { display: flex; position: absolute; left: 50%; bottom: 2.2rem; transform: translateX(-50%); gap: .9rem; z-index: 3; align-items: center; }
+  .turn-progress b { display: block; width: 46px; height: 1px; background: rgba(4, 46, 25, .3); position: relative; overflow: hidden; }
+  .turn-progress b i { position: absolute; inset: 0; background: var(--green); transform-origin: left; transform: scaleX(0); }
+  .turn-progress span { font-size: .74rem; letter-spacing: .3em; text-transform: uppercase; color: var(--green); font-weight: 500; }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 1080px) {
+    .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 860px) {
+    .nav { grid-template-columns: auto 1fr auto; padding: 1.1rem var(--pad); }
+    .nav .left, .nav .right li:not(.bag-li) { display: none; }
+    .nav .menu-btn { display: block; min-height: 44px; padding: 0 .6rem 0 0; }
+    .nav .bag { min-height: 44px; display: inline-flex; align-items: center; padding: 0 .9rem; }
+    .menu .close { min-height: 44px; }
+    .nav .brand { justify-self: center; }
+    .nav .brand img { width: 132px; }
+    .corner { display: none; }
+    .hero { padding-top: 6rem; min-height: auto; }
+    .hero-grid { grid-template-columns: 1fr; gap: 1.4rem; text-align: center; }
+    .hero .left, .hero .right { text-align: center; }
+    .hero h1 { font-size: clamp(2.6rem, 13vw, 4.4rem); }
+    .hero .small { margin: 0 0 .5rem; }
+    .hero .left { display: flex; flex-direction: column; align-items: center; }
+    .hero .right { display: flex; flex-direction: column; align-items: center; }
+    .seal, .minimedals { margin-top: 1.2rem; }
+    .seal { flex-direction: row; text-align: left; }
+    .minimedals { align-items: center; text-align: center; }
+    .minimedals .seal-txt { position: static; white-space: normal; }
+    .minimedals .mm img { height: 56px; }
+    .seal .k { width: 52px; height: 52px; }
+    .hero .arch { --aw: min(50vw, 260px); margin: 0 auto; }
+    .medal-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.8rem 1.2rem; }
+    .medal { flex: 0 0 calc(33.333% - .8rem); }
+    .medal .disc { width: 84px; }
+    .sister { grid-template-columns: 1fr; text-align: center; gap: 1.6rem; padding: 4.2rem var(--pad) 4.6rem; align-content: center; }
+    .sister .arch { --aw: min(44vw, 27vh); margin: 0 auto; order: -1; }
+    .copy-l, .copy-r { text-align: center; margin: 0 auto; }
+    .copy-l .name { margin: .4rem 0 .5rem; font-size: 2.3rem; }
+    .copy-l .pair { font-size: 1.5rem; }
+    .copy-r p { margin-bottom: 1rem; font-size: .95rem; }
+    .spec { justify-content: center; margin-bottom: 1.1rem; font-size: .6rem; letter-spacing: .18em; }
+    .buy { justify-content: center; }
+    .motion .turn-progress { bottom: 1rem; }
+    .gift-inner { grid-template-columns: 1fr; align-items: center; }
+    .gift .txt-l, .gift .txt-r { text-align: center; }
+    .gift-ctas { justify-content: center; }
+    .gift .pairbottles { justify-content: center; order: 0; }
+    .gift .pairbottles img { height: 300px; }
+    .story-inner { grid-template-columns: 1fr; }
+    .story .ph { max-width: 320px; }
+    .join .frame { border-radius: 200px 200px 0 0; padding-top: 5.6rem; }
+  }
+  @media (max-width: 520px) {
+    body { font-size: 16px; }
+    .cards { grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .card h3 { font-size: 1rem; margin-top: 1.1rem; }
+    .card p { font-size: .78rem; }
+    .btn { padding: 1em 1.5em; letter-spacing: .24em; }
+    .join .field { flex-direction: column; gap: .7rem; }
+  }
+  /* Phone legibility: nothing under 14px, every tap target at least 44px */
+  @media (max-width: 860px) {
+    .label, .seal-txt, .hero .small, .hero .what, .medal span, .spec, .turn-progress span,
+    .join label.age, .foot-legal, .foot-nav a, .foot-social a, .card p, .menu .close, .nav .menu-btn, .nav .bag, .btn {
+      font-size: 14px; letter-spacing: .12em;
+    }
+    .medals h2.label { letter-spacing: .16em; line-height: 1.5; }
+    .medal span { letter-spacing: .06em; line-height: 1.4; }
+    .spec { display: grid; grid-template-columns: auto auto; justify-content: center; gap: .35rem 1.4rem; letter-spacing: .08em; }
+    .spec span:not(:last-child)::after { content: none; }
+    .hero .what { margin-top: -.4rem; }
+    .join label.age { min-height: 44px; }
+    .foot-nav { grid-template-columns: 1fr; gap: .2rem; }
+    .foot-nav ul { flex-direction: column; align-items: center; gap: 0; }
+    .foot-nav ul:first-child { justify-content: center; }
+    .foot-arch { margin: .6rem auto; }
+    .foot-social { gap: 0 1.4rem; }
+    .foot-legal { line-height: 1.8; }
+    .sister { padding-top: 3.4rem; padding-bottom: 3.6rem; gap: 1.2rem; }
+    .motion .sister { padding-top: 4.6rem; padding-bottom: 2.6rem; }
+    .motion .sister .arch { --aw: min(38vw, 23vh); }
+    .nav.is-stuck { padding-top: .25rem; padding-bottom: .25rem; }
+    .copy-l .pair { font-size: 1.4rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav">
+  <ul class="left">
+    <li><a href="#story">Our Story</a></li>
+    <li><a href="#recipes">Recipes</a></li>
+    <li><a href="#faq">FAQs</a></li>
+  </ul>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <a class="brand" href="#top" aria-label="Club Aveli home"><img src="img/club-aveli-wordmark-green.png" alt="Club Aveli wordmark with palm tree"></a>
+  <ul class="right">
+    <li><a href="#gift">Gift Sets</a></li>
+    <li><a href="#sisters">Shop Liqueurs</a></li>
+    <li><a href="#find">Find Us</a></li>
+    <li class="bag-li"><a class="bag" href="#bag" aria-label="Bag, 0 items">Bag <span class="bag-n">0</span></a></li>
+  </ul>
+</header>
+<nav class="menu" id="menu" aria-label="Main menu">
+  <button class="close" type="button">Close</button>
+  <a href="#sisters">Shop Liqueurs</a>
+  <a href="#gift">Gift Sets</a>
+  <a href="#find">Find Us</a>
+  <hr>
+  <a href="#story">Our Story</a>
+  <a href="#recipes">Recipes</a>
+  <a href="#faq">FAQs</a>
+</nav>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero" aria-labelledby="hero-title">
+  <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+  <div class="hero-grid">
+    <div class="left">
+      <span class="small spacer" aria-hidden="true">&nbsp;</span>
+      <h1 id="hero-title" class="display" aria-label="Welcome to the Club">
+        <span class="row"><span class="w"><span>Welcome</span></span></span>
+      </h1>
+      <div class="seal">
+        <span class="k"><img src="img/star-k-kosher.png" alt="Star-K kosher certification symbol"></span>
+        <span class="seal-txt"><b>Star-K</b>Kosher certified</span>
+      </div>
+    </div>
+    <div class="arch" aria-hidden="false">
+      <div class="arch-fill"></div>
+      <svg class="arch-line" viewBox="-14 -14 128 168" aria-hidden="true">
+        <path class="draw" pathLength="1" d="M -11 150 V 64 H -7.5 V 55 H -4 V 50 A 54 54 0 0 1 104 50 V 55 H 107.5 V 64 H 111 V 150"/>
+        <path class="draw thin" pathLength="1" d="M -1.5 150 V 50 A 51.5 51.5 0 0 1 101.5 50 V 150"/>
+      </svg>
+      <div class="bottle-wrap" style="--bmask:url(img/bottle-first-sister.png)">
+        <img src="img/bottle-first-sister.png" alt="Club Aveli The First Sister citrus liqueur bottle with its oval sky-blue and gold label">
+        <span class="sheen"></span>
+      </div>
+      <span class="plinth"></span>
+    </div>
+    <div class="right">
+      <p class="display hero-word" aria-hidden="true">
+        <span class="small">To the</span>
+        <span class="row"><span class="w"><span>Club</span></span></span>
+      </p>
+      <a class="minimedals" href="#medals-title">
+        <span class="mm">
+          <img src="img/award-ascot-platinum-2026.png" alt="ASCOT Awards 2026 Platinum">
+          <img src="img/award-sip-platinum-2026.png" alt="SIP Awards 2026 Platinum">
+          <img src="img/award-sip-gold-2026.png" alt="SIP Awards 2026 Gold">
+          <img src="img/award-nywsc-silver-2026.png" alt="New York World Spirits Competition 2026 Silver">
+        </span>
+        <span class="seal-txt"><b>Four medals</b>Awarded in 2026</span>
+      </a>
+    </div>
+  </div>
+  <div class="sub">
+    <p>Luxury you don't whisper about.</p>
+    <span class="what">Two Italian liqueurs · $46</span>
+    <div class="ctas">
+      <a class="btn btn--solid" href="#sisters">Shop Now</a>
+      <a class="btn btn--ghost" href="#join">Join the Club</a>
+    </div>
+  </div>
+</section>
+
+<!-- MEDALS + KOSHER -->
+<section class="medals" aria-labelledby="medals-title">
+  <h2 id="medals-title" class="label">Four medals in 2026 · Star-K Kosher</h2>
+  <p class="lede">Judged, decorated and certified.</p>
+  <ul class="medal-row">
+    <li class="medal" data-rise>
+      <div class="disc kosher"><img src="img/star-k-kosher.png" alt="Star-K kosher certification symbol"></div>
+      <span><b>Star-K</b>Kosher certified</span>
+    </li>
+    <li class="medal" data-rise>
+      <div class="disc"><img src="img/award-ascot-platinum-2026.png" alt="ASCOT Awards 2026 Platinum Winner medal"></div>
+      <span><b>ASCOT Awards</b>Platinum</span>
+    </li>
+    <li class="medal" data-rise>
+      <div class="disc"><img src="img/award-sip-platinum-2026.png" alt="SIP Awards 2026 Platinum medal"></div>
+      <span><b>SIP Awards</b>Platinum</span>
+    </li>
+    <li class="medal" data-rise>
+      <div class="disc"><img src="img/award-sip-gold-2026.png" alt="SIP Awards 2026 Gold medal for international consumer tasting"></div>
+      <span><b>SIP Awards</b>Gold</span>
+    </li>
+    <li class="medal" data-rise>
+      <div class="disc"><img src="img/award-nywsc-silver-2026.png" alt="New York World Spirits Competition 2026 Silver medal"></div>
+      <span><b>NY World Spirits</b>Silver</span>
+    </li>
+  </ul>
+</section>
+
+<!-- THE SISTERS -->
+<section id="sisters" aria-label="The two sisters">
+  <div class="turn-head">
+    <h2 class="display">Meet the sisters</h2>
+    <p>Your top shelf just got jealous.</p>
+  </div>
+  <div class="turn">
+    <div class="turn-sticky">
+
+      <article class="sister s1" aria-labelledby="s1-name">
+        <div class="copy-l">
+          <span class="label">No. 1 · Limoncello Liqueur</span>
+          <h3 id="s1-name" class="script name">The First Sister</h3>
+          <p class="display pair"><span>Loud. Zesty.</span><span>Sunshine you can sip.</span></p>
+        </div>
+        <div class="arch">
+          <div class="arch-fill"></div>
+          <svg class="arch-line" viewBox="-14 -14 128 168" aria-hidden="true">
+            <path class="draw" pathLength="1" d="M -11 150 V 64 H -7.5 V 55 H -4 V 50 A 54 54 0 0 1 104 50 V 55 H 107.5 V 64 H 111 V 150"/>
+            <path class="draw thin" pathLength="1" d="M -1.5 150 V 50 A 51.5 51.5 0 0 1 101.5 50 V 150"/>
+          </svg>
+          <div class="bottle-wrap" style="--bmask:url(img/bottle-first-sister.png)">
+            <img src="img/bottle-first-sister.png" alt="The First Sister liqueur, 750 ml bottle with sky-blue palm label">
+            <span class="sheen"></span>
+          </div>
+          <span class="plinth"></span>
+        </div>
+        <div class="copy-r">
+          <p>Bright, golden and poured ice cold. The bottle that starts the evening on the terrace and is still on the table at the last toast.</p>
+          <div class="spec"><span>25% alc./vol.</span><span>50 proof</span><span>750 ml</span><span>Star-K Kosher</span></div>
+          <div class="buy"><span class="price">$46</span><a class="btn btn--solid" href="#shop-first" aria-label="Shop Now: The First Sister">Shop Now</a><button class="btn btn--ghost add" type="button" data-add="The First Sister">Add to Bag</button></div>
+        </div>
+      </article>
+
+      <article class="sister s2" aria-labelledby="s2-name">
+        <div class="copy-l">
+          <span class="label">No. 2 · Lavanda Liqueur</span>
+          <h3 id="s2-name" class="script name">The Second Sister</h3>
+          <p class="display pair"><span>Smooth. Floral.</span><span>Dangerous.</span></p>
+        </div>
+        <div class="arch">
+          <div class="arch-fill"></div>
+          <svg class="arch-line" viewBox="-14 -14 128 168" aria-hidden="true">
+            <path class="draw" pathLength="1" d="M -11 150 V 64 H -7.5 V 55 H -4 V 50 A 54 54 0 0 1 104 50 V 55 H 107.5 V 64 H 111 V 150"/>
+            <path class="draw thin" pathLength="1" d="M -1.5 150 V 50 A 51.5 51.5 0 0 1 101.5 50 V 150"/>
+          </svg>
+          <div class="bottle-wrap" style="--bmask:url(img/bottle-second-sister.png)">
+            <img src="img/bottle-second-sister.png" alt="The Second Sister lavender liqueur, 750 ml clear bottle with lavender palm label">
+            <span class="sheen"></span>
+          </div>
+          <span class="plinth"></span>
+        </div>
+        <div class="copy-r">
+          <p>Lavender, clear as glass. The sisters' touch: soft on the first sip, unforgettable by the second.</p>
+          <div class="spec"><span>25% alc./vol.</span><span>50 proof</span><span>750 ml</span><span>Star-K Kosher</span></div>
+          <div class="buy"><span class="price">$46</span><a class="btn btn--solid" href="#shop-second" aria-label="Shop Now: The Second Sister">Shop Now</a><button class="btn btn--ghost add" type="button" data-add="The Second Sister">Add to Bag</button></div>
+        </div>
+      </article>
+
+      <div class="turn-progress" aria-hidden="true"><span>I</span><b><i></i></b><span>II</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="rule-band" aria-hidden="true"><svg viewBox="0 0 40 30"><path d="M4 29 V14 A16 16 0 0 1 36 14 V29" fill="none" stroke="currentColor" stroke-width="1"/><path d="M10 29 V15 A10 10 0 0 1 30 15 V29" fill="none" stroke="currentColor" stroke-width="1"/></svg></div>
+
+<!-- GIFT SET -->
+<section class="gift" id="gift" aria-labelledby="gift-title">
+  <div class="fan" aria-hidden="true"></div>
+  <div class="gift-inner">
+    <div class="txt-l">
+      <h2 id="gift-title" class="display">Signature<br>Gift Set</h2>
+    </div>
+    <div class="pairbottles">
+      <img class="gb1" src="img/bottle-first-sister.png" alt="The First Sister bottle, part of the Club Aveli Signature Gift Set">
+      <span class="clink" aria-hidden="true"></span>
+      <img class="gb2" src="img/bottle-second-sister.png" alt="The Second Sister bottle, part of the Club Aveli Signature Gift Set">
+    </div>
+    <div class="txt-r">
+      <p class="line">The full Aveli experience. No compromises.</p>
+      <span class="price">$92</span>
+      <div class="gift-ctas"><a class="btn btn--solid" href="#shop-gift">Make It Yours</a><button class="btn btn--ghost add" type="button" data-add="The Signature Gift Set">Add to Bag</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- RECIPES -->
+<section class="recipes" id="recipes" aria-labelledby="recipes-title">
+  <div class="sec-head" data-rise>
+    <h2 id="recipes-title" class="display">Pour it like a member</h2>
+    <p>Four ways to pour the sisters, from a long spritz to a Sunday mimosa.</p>
+  </div>
+  <div class="cards">
+    <article class="card" data-rise>
+      <div class="ph"><img src="img/club-aveli-limoncello-cocktail-marble.jpg" alt="Aveli Spritz cocktail on a marble bar top" loading="lazy"></div>
+      <h3><a class="card-link" href="#recipe-spritz">Aveli Spritz</a></h3>
+      <p>2 oz First Sister · 3 oz Prosecco · 1 oz soda, over ice</p>
+    </article>
+    <article class="card" data-rise>
+      <div class="ph"><img src="img/club-aveli-lavanda-at-sea.jpg" alt="Lavender Mimosa served on a boat at sea" loading="lazy"></div>
+      <h3><a class="card-link" href="#recipe-mimosa">Lavender Mimosa</a></h3>
+      <p>½ oz Second Sister · 3 oz Prosecco · 1 oz orange juice</p>
+    </article>
+    <article class="card" data-rise>
+      <div class="ph"><img src="img/club-aveli-riviera-cliff-hero.jpg" alt="Woman holding both Club Aveli sisters on a sunlit sea cliff" loading="lazy" style="object-position:57% 50%"></div>
+      <h3><a class="card-link" href="#recipe-basil">The Basil Club</a></h3>
+      <p>A Club Aveli serve</p>
+    </article>
+    <article class="card" data-rise>
+      <div class="ph"><img src="img/club-aveli-boat-pour.jpg" alt="South of Amalfi cocktail poured on a classic wooden speedboat" loading="lazy"></div>
+      <h3><a class="card-link" href="#recipe-amalfi">South of Amalfi</a></h3>
+      <p>A Club Aveli serve</p>
+    </article>
+  </div>
+  <div class="center"><a class="btn btn--ghost" href="#recipes-all">All Recipes</a></div>
+</section>
+
+<!-- STORY -->
+<section class="story" id="story" aria-labelledby="story-title">
+  <div class="story-inner">
+    <div class="ph" data-rise><img src="img/club-aveli-two-sisters-sea.jpg" alt="The Club Aveli sisters with their two liqueurs by the sea" loading="lazy"></div>
+    <div data-rise>
+      <h2 id="story-title">Two sisters. One recipe. A lifetime of Miami nights poured into every bottle.</h2>
+      <p>Club Aveli began with two Miami-based sisters and an Italian family recipe. Bottled by Sandriani Spirits in Hollywood, Florida, for midday laughs and midnight toasts.</p>
+      <a class="btn btn--solid btn--ring" href="#story-full">Read Our Story</a>
+    </div>
+  </div>
+</section>
+
+<!-- FIND US -->
+<section class="find" id="find" aria-labelledby="find-title">
+  <h2 id="find-title" class="display">Poured at Miami's best rooms</h2>
+  <p class="lede">Ask for Club Aveli by name.</p>
+  <div class="marquee" aria-label="Venues pouring Club Aveli: G7 Rooftop, Fuego, Maison Ostrow, Osaka Miami, Joia Beach, Beybey, Miami Beach Botanical Garden, O'Cinema">
+    <div class="track" aria-hidden="true">
+      <span>G7 Rooftop</span><i>◆</i><span>Fuego</span><i>◆</i><span>Maison Ostrow</span><i>◆</i><span>Osaka Miami</span><i>◆</i><span>Joia Beach</span><i>◆</i><span>Beybey</span><i>◆</i><span>Miami Beach Botanical Garden</span><i>◆</i><span>O'Cinema</span><i>◆</i>
+      <span>G7 Rooftop</span><i>◆</i><span>Fuego</span><i>◆</i><span>Maison Ostrow</span><i>◆</i><span>Osaka Miami</span><i>◆</i><span>Joia Beach</span><i>◆</i><span>Beybey</span><i>◆</i><span>Miami Beach Botanical Garden</span><i>◆</i><span>O'Cinema</span><i>◆</i>
+    </div>
+  </div>
+  <a class="btn btn--solid btn--ring" href="#find-all">See Every Venue</a>
+</section>
+
+<!-- JOIN -->
+<section class="join" id="join" aria-labelledby="join-title">
+  <div class="frame" data-rise>
+    <h2 id="join-title" class="display">Join the Club</h2>
+    <p class="line">Luxury you don't whisper about.</p>
+    <p class="small">Recipes and first word on what the sisters pour next.</p>
+    <form class="join-form" novalidate>
+      <label class="field-label" for="email">Email address</label>
+      <div class="field">
+        <input id="email" type="email" placeholder="Your email address" autocomplete="email" required>
+        <button class="btn btn--solid" type="submit">Join the Club</button>
+      </div>
+      <p class="form-msg" id="form-msg" role="alert"></p>
+      <label class="age"><input id="age" type="checkbox" required> I confirm I am 21 or older</label>
+    </form>
+    <div class="joined" hidden><p class="joined-h display">Welcome to the Club</p><p>You are on the list. Watch your inbox for the sisters.</p></div>
+  </div>
+</section>
+
+</main>
+
+<div class="toast" role="status" aria-live="polite"><span class="toast-k"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span><span class="toast-t"></span></div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-rules" aria-hidden="true"></div>
+  <div class="foot-inner">
+    <img class="mark" src="img/club-aveli-wordmark-cream.png" alt="Club Aveli">
+    <p class="foot-line">Two sisters. One recipe. Bottled by Sandriani Spirits, Hollywood, FL.</p>
+    <nav class="foot-nav" aria-label="Footer">
+      <ul>
+        <li><a href="#shop-first">The First Sister</a></li>
+        <li><a href="#shop-second">The Second Sister</a></li>
+        <li><a href="#gift">Signature Gift Set</a></li>
+      </ul>
+      <span class="foot-arch" aria-hidden="true"><svg viewBox="0 0 40 30"><path d="M4 29 V14 A16 16 0 0 1 36 14 V29" fill="none" stroke="currentColor" stroke-width="1"/><path d="M10 29 V15 A10 10 0 0 1 30 15 V29" fill="none" stroke="currentColor" stroke-width="1"/></svg></span>
+      <ul>
+        <li><a href="#story">Our Story</a></li>
+        <li><a href="#recipes">Recipes</a></li>
+        <li><a href="#find">Find Us</a></li>
+        <li><a href="#faq">FAQs</a></li>
+      </ul>
+    </nav>
+    <ul class="foot-social">
+      <li><a href="https://instagram.com/clubaveli">Instagram</a></li>
+      <li><a href="https://tiktok.com/@clubaveli">TikTok</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#join">Join the Club</a></li>
+    </ul>
+  </div>
+  <div class="foot-rules" aria-hidden="true"></div>
+  <p class="foot-legal">21+ only · Please enjoy responsibly · © 2026 Club Aveli by Sandriani</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script>
+(function () {
+  var html = document.documentElement;
+
+  // Mobile menu
+  var menu = document.getElementById('menu');
+  var openBtn = document.querySelector('.menu-btn');
+  openBtn.addEventListener('click', function () { menu.classList.add('open'); openBtn.setAttribute('aria-expanded', 'true'); });
+  menu.querySelector('.close').addEventListener('click', function () { menu.classList.remove('open'); openBtn.setAttribute('aria-expanded', 'false'); });
+  menu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { menu.classList.remove('open'); }); });
+
+
+  // Sticky nav once the hero has gone
+  var nav = document.querySelector('.nav');
+  var hero = document.querySelector('.hero');
+  function stick() { nav.classList.toggle('is-stuck', window.scrollY > hero.offsetHeight * .85); }
+  window.addEventListener('scroll', stick, { passive: true }); stick();
+
+  // Add to bag: count, pulse, toast
+  var bag = document.querySelector('.bag'), bagN = document.querySelector('.bag-n'), toast = document.querySelector('.toast'), toastT = document.querySelector('.toast-t'), count = 0, tHide;
+  document.querySelectorAll('[data-add]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      count++; bagN.textContent = count; bag.setAttribute('aria-label', 'Bag, ' + count + (count === 1 ? ' item' : ' items'));
+      bag.classList.remove('bump'); void bag.offsetWidth; bag.classList.add('bump');
+      toastT.textContent = b.getAttribute('data-add') + ' is in your bag';
+      toast.classList.add('show'); clearTimeout(tHide); tHide = setTimeout(function () { toast.classList.remove('show'); }, 2800);
+      b.classList.add('done'); b.textContent = 'In Your Bag';
+      setTimeout(function () { b.classList.remove('done'); b.textContent = 'Add to Bag'; }, 2200);
+    });
+  });
+
+  // Medal gleam masks follow each medal's own shape
+  document.querySelectorAll('.medal .disc').forEach(function (d) { var i = d.querySelector('img'); if (i) d.style.setProperty('--m', 'url(' + i.getAttribute('src') + ')'); });
+
+  // Join the Club: inline validation and a success state
+  var form = document.querySelector('.join-form'), email = document.getElementById('email'), age = document.getElementById('age'), msg = document.getElementById('form-msg');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    email.removeAttribute('aria-invalid');
+    if (!email.value.trim() || !email.checkValidity()) { email.setAttribute('aria-invalid', 'true'); msg.textContent = 'Enter an email address like name@example.com.'; email.focus(); return; }
+    if (!age.checked) { msg.textContent = 'Confirm you are 21 or older to join.'; age.focus(); return; }
+    msg.textContent = ''; form.hidden = true; form.parentNode.querySelector('.joined').hidden = false;
+  });
+
+  if (!html.classList.contains('motion')) return;
+  if (!window.gsap || !window.ScrollTrigger) { html.classList.remove('motion'); return; }
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Hero: words rise, arch draws, bottle settles
+  var heroDraw = document.querySelectorAll('.hero .arch-line .draw');
+  if (html.classList.contains('hero-ready')) {
+    // Scripts arrived late: the hero is already shown, so only add the sheen.
+    gsap.fromTo('.hero .sheen', { backgroundPosition: '140% 0' }, { backgroundPosition: '-40% 0', duration: 1.4, ease: 'power2.inOut' });
+  } else {
+  gsap.set(heroDraw, { strokeDasharray: 1, strokeDashoffset: 1 });
+  var intro = gsap.timeline({ defaults: { ease: 'power3.out' } });
+  intro
+    .from('.hero .arch-fill', { clipPath: 'inset(100% 0 0 0)', duration: .75, ease: 'power3.inOut' }, 0)
+    .to(heroDraw, { strokeDashoffset: 0, duration: 1.1, stagger: .12, ease: 'power2.inOut' }, .05)
+    .from('.hero .bottle-wrap', { yPercent: 12, autoAlpha: 0, duration: .7 }, .12)
+    .to('.hero .w > span', { y: 0, duration: .65, stagger: .08 }, .18)
+    .to('.hero .small', { opacity: 1, duration: .45 }, .3)
+    .fromTo('.hero .seal, .hero .minimedals', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .5, stagger: .08 }, .35)
+    .fromTo('.hero .sub', { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: .5 }, .42)
+    .fromTo('.hero .sheen', { backgroundPosition: '140% 0' }, { backgroundPosition: '-40% 0', duration: 1.4, ease: 'power2.inOut' }, .9);
+  }
+
+  // Hero parallax as it leaves
+  gsap.to('.hero .arch', { yPercent: -8, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  gsap.to('.hero .left, .hero .right', { yPercent: -30, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+
+  // Generic rise-in
+  gsap.utils.toArray('[data-rise]').forEach(function (el, i) {
+    gsap.from(el, { y: 36, autoAlpha: 0, duration: 1, ease: 'power3.out', delay: (el.classList.contains('medal') ? (Array.prototype.indexOf.call(el.parentNode.children, el) * .09) : 0),
+      scrollTrigger: { trigger: el, start: 'top 90%', once: true } });
+  });
+
+  // The turn: First Sister turns edge-on and opens as the Second Sister
+  var s1 = '.s1', s2 = '.s2';
+  var turnDraw = document.querySelectorAll('.s1 .arch-line .draw');
+  gsap.set(turnDraw, { strokeDasharray: 1, strokeDashoffset: 1 });
+  gsap.to(turnDraw, { strokeDashoffset: 0, duration: 1.8, stagger: .2, ease: 'power2.inOut', scrollTrigger: { trigger: '.turn', start: 'top 70%', once: true } });
+  gsap.from('.s1 .copy-l > *, .s1 .copy-r > *', { y: 30, autoAlpha: 0, stagger: .08, duration: .9, ease: 'power3.out', scrollTrigger: { trigger: '.turn', start: 'top 60%', once: true } });
+
+  var tl = gsap.timeline({ scrollTrigger: { trigger: '.turn', start: 'top top', end: 'bottom bottom', scrub: .7 } });
+  tl.to({}, { duration: .9 })
+    .to(s1 + ' .bottle-wrap', { scaleX: .04, skewY: -4, duration: .55, ease: 'power2.in' }, .9)
+    .fromTo(s1 + ' .sheen', { backgroundPosition: '140% 0' }, { backgroundPosition: '-40% 0', duration: .55, ease: 'none' }, .9)
+    .to(s1 + ' .copy-l, ' + s1 + ' .copy-r', { y: -14, duration: .4, ease: 'power1.in' }, 1.05)
+    .set(s1 + ' .copy-l, ' + s1 + ' .copy-r', { autoAlpha: 0 }, 1.45)
+    .set(s1, { pointerEvents: 'none' }, 1.45)
+    .set(s2, { pointerEvents: 'auto' }, 1.45)
+    .to('.turn-sticky', { backgroundColor: '#C6B5EB', duration: 1.1, ease: 'none' }, .8)
+    .set(s1 + ' .bottle-wrap', { autoAlpha: 0 }, 1.45)
+    .set(s2 + ' .bottle-wrap', { visibility: 'visible', autoAlpha: 1, scaleX: .04, skewY: 4 }, 1.45)
+    .to(s2 + ' .bottle-wrap', { scaleX: 1, skewY: 0, duration: .55, ease: 'power2.out' }, 1.45)
+    .fromTo(s2 + ' .sheen', { backgroundPosition: '140% 0' }, { backgroundPosition: '-40% 0', duration: .6, ease: 'none' }, 1.45)
+    .set(s2 + ' .copy-l, ' + s2 + ' .copy-r', { autoAlpha: 1, y: 14 }, 1.45)
+    .to(s2 + ' .copy-l, ' + s2 + ' .copy-r', { y: 0, duration: .4, ease: 'power1.out' }, 1.45)
+    .to('.turn-progress i', { scaleX: 1, duration: 2.2, ease: 'none' }, 0)
+    .to({}, { duration: .9 }, 2.2);
+
+  // Gift set: bottles slide together
+  var clink = document.querySelector('.clink'), clinked = false;
+  gsap.timeline({ scrollTrigger: { trigger: '.gift', start: 'top 85%', end: 'center 55%', scrub: .6,
+      onUpdate: function (st) { if (st.progress > .97 && !clinked) { clinked = true; clink.classList.add('ring'); } if (st.progress < .5) { clinked = false; clink.classList.remove('ring'); } } } })
+    .fromTo('.gift .fan', { scale: .55, autoAlpha: .2 }, { scale: 1, autoAlpha: .9, ease: 'none' }, 0)
+    .fromTo('.gift .gb1', { xPercent: -70, rotate: -10 }, { xPercent: 4, rotate: 0, ease: 'power2.out' }, 0)
+    .fromTo('.gift .gb2', { xPercent: 70, rotate: 10 }, { xPercent: -4, rotate: 0, ease: 'power2.out' }, 0);
+  gsap.from('.gift .txt-l, .gift .txt-r', { y: 30, autoAlpha: 0, stagger: .15, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: '.gift', start: 'top 70%', once: true } });
+
+  // Story: the arch opens on the photograph
+  gsap.fromTo('.story .ph', { clipPath: 'inset(100% 0% 0% 0% round 999px 999px 0 0)' }, { clipPath: 'inset(0% 0% 0% 0% round 999px 999px 0 0)', ease: 'none', scrollTrigger: { trigger: '.story', start: 'top 85%', end: 'top 30%', scrub: .5 } });
+
+  // Medals gleam once as the band arrives
+  ScrollTrigger.create({ trigger: '.medal-row', start: 'top 80%', once: true, onEnter: function () {
+    document.querySelectorAll('.medal').forEach(function (m, i) { setTimeout(function () { m.classList.add('gleam'); }, 250 + i * 160); });
+  } });
+
+  // Parallax inside arched photos
+  gsap.utils.toArray('.card .ph img, .story .ph img').forEach(function (img) {
+    gsap.fromTo(img, { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: img.parentNode, start: 'top bottom', end: 'bottom top', scrub: true } });
+  });
+})();
+</script>
+</body>
+</html>
