@@ -105,7 +105,7 @@ Restaurant workforce SaaS, with an AI gateway operators' assistants can call
 
 ### Hey Chef
 
-Voice AI for the kitchen line, in beta
+Recipe builder by voice, in beta
 
 ### HourglassAI
 
