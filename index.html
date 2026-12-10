@@ -496,6 +496,8 @@
     .client:last-child { border-bottom: 1px solid var(--line); }
     .client__name { font-family: var(--font-sub); font-weight: 500; font-size: clamp(1.1rem, 1.9vw, 1.5rem); letter-spacing: 0.08em; text-transform: uppercase; }
     .client__link { text-decoration: none; }
+    .client__scope a { color: inherit; text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 0.2em; }
+    .client__scope a:hover, .client__scope a:focus-visible { text-decoration-color: currentColor; }
     .client__scope { font-size: 0.92rem; line-height: 1.7; color: var(--ink-55); }
     @media (max-width: 640px) { .client { grid-template-columns: 1fr; gap: 0.4rem; } }
 
@@ -722,7 +724,7 @@
     </section>
 
     <ul class="names" aria-label="Ventures and clients">
-      <li>Stanzione&nbsp;87</li><li>Ash&nbsp;Pizza</li><li>Thoroughbred</li><li>Stanzione</li><li>Opstable</li><li>Hey&nbsp;Chef</li><li>HourglassAI</li><li>Barrio&nbsp;Pizza</li><li>Brightline</li><li>Kiki&nbsp;Hospitality</li><li>Emilio&nbsp;Pucci</li><li>SCAD</li><li>Art&nbsp;Basel</li><li>Hong Kong Tourism Board</li><li>The&nbsp;Foundry&nbsp;Miami</li><li>Sunshine&nbsp;Coffee</li><li>Mutto</li><li>Miami Beach Botanical Garden</li>
+      <li>Stanzione&nbsp;87</li><li>Ash&nbsp;Pizza</li><li>Thoroughbred</li><li>Stanzione</li><li>Opstable</li><li>Hey&nbsp;Chef</li><li>HourglassAI</li><li>Barrio&nbsp;Pizza</li><li>Brightline</li><li>Kiki&nbsp;Hospitality</li><li>Emilio&nbsp;Pucci</li><li>SCAD</li><li>Art&nbsp;Basel</li><li>NADA&nbsp;Miami</li><li>Hong Kong Tourism Board</li><li>The&nbsp;Foundry&nbsp;Miami</li><li>Sunshine&nbsp;Coffee</li><li>Mutto</li><li>Miami Beach Botanical Garden</li>
     </ul>
 
     <section class="sec" aria-labelledby="how-h">
@@ -768,7 +770,7 @@
         <li class="client"><span class="client__name">The Foundry Miami</span><span class="client__scope">Menu and recipe development, vendor procurement, and the training that made it repeatable.</span></li>
         <li class="client"><span class="client__name"><a class="client__link" href="https://www.kikiontheriver.com/" target="_blank" rel="noopener">Kiki Hospitality<span class="ext" aria-hidden="true"></span></a></span><span class="client__scope">Concept creation.</span></li>
         <li class="client"><span class="client__name">Sunshine Coffee</span><span class="client__scope">Staffing, logistics and permitting.</span></li>
-        <li class="client"><span class="client__name">Events &amp; Activations</span><span class="client__scope">Art Basel &middot; Hong Kong Tourism Board &middot; SCAD &middot; Emilio Pucci &middot; Mutto Furniture &middot; Miami Beach Botanical Garden. Event logistics, vendor and equipment management, art direction and the on-site operation.</span></li>
+        <li class="client"><span class="client__name">Events &amp; Activations</span><span class="client__scope"><a href="https://www.newartdealers.org/" target="_blank" rel="noopener">NADA Miami</a> &middot; <a href="https://www.artbasel.com/" target="_blank" rel="noopener">Art Basel</a> &middot; <a href="https://www.discoverhongkong.com/" target="_blank" rel="noopener">Hong Kong Tourism Board</a> &middot; <a href="https://www.scad.edu/" target="_blank" rel="noopener">SCAD</a> &middot; <a href="https://www.pucci.com/" target="_blank" rel="noopener">Emilio Pucci</a> &middot; Mutto Furniture &middot; <a href="https://www.mbgarden.org/" target="_blank" rel="noopener">Miami Beach Botanical Garden</a>. Event logistics, vendor and equipment management, art direction and the on-site operation.</span></li>
       </ul>
     </section>
 
