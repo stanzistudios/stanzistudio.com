@@ -45,6 +45,13 @@
     }
     li a:hover { color: var(--ink); }
     li a span { font-family: "Inter", sans-serif; letter-spacing: 0; text-transform: none; font-size: .92rem; color: var(--ink-55); }
+    li a { gap: 1rem; padding: 0.6rem 0; }
+    li a span { text-align: right; }
+    /* Phones: the label sits over its description instead of wrapping into it. */
+    @media (max-width: 480px) {
+      li a { flex-direction: column; align-items: flex-start; justify-content: center; gap: 0.15rem; padding: 0.8rem 0; }
+      li a span { text-align: left; }
+    }
     footer { padding: 1.75rem var(--pad); border-top: 1px solid var(--line); font-family: "Oswald", "Helvetica Neue", sans-serif; font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: var(--ink-55); }
   </style>
 </head>

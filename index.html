@@ -541,6 +541,27 @@
     .footer nav { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
     .footer a { display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; min-width: 2.75rem; text-decoration: none; color: var(--ink-55); transition: color 0.3s; }
     .footer a:hover { color: var(--ink); }
+
+    /* ===== Small phones (320 to 430) ===== */
+    /* One column must never grow past the screen: a long unbreakable line used to widen it. */
+    @media (max-width: 1100px) { .split, #the-pass .split { grid-template-columns: minmax(0, 1fr); } }
+    /* The demo window bleeds to the screen edge wherever it shows its two-column inbox. */
+    @media (min-width: 600px) and (max-width: 1100px) {
+      #the-pass .pd-wrap { margin-right: calc(-1 * var(--pad)); }
+      #the-pass .pd__pause { margin-right: var(--pad); }
+    }
+    /* Archivo 900 at 112 width runs wide: the longest phrase in a heading has to fit at 320. */
+    .h-lg { font-size: clamp(min(2rem, 8.8vw), 4.6vw, 4.6rem); }
+    .split .h-lg { font-size: clamp(min(2rem, 8.8vw), 3.8vw, 4rem); }
+    /* Inline links that sit alone on a line get a 44px tap height without moving the text. */
+    .client__link, .venture__link { padding: 0.6rem 0; }
+    .contact__fallback a { display: inline-block; padding: 0.85rem 0; margin: -0.85rem 0; }
+    .btn-book { text-align: center; }
+    @media (max-width: 380px) {
+      .nav { gap: 1rem; }
+      .btn-book { padding-left: 1.25rem; padding-right: 1.25rem; letter-spacing: 0.22em; }
+      .btn-book--sm { padding: 0.55rem 0.85rem; letter-spacing: 0.18em; white-space: nowrap; }
+    }
   </style>
 </head>
 <body>
@@ -764,11 +785,11 @@
 
       <form class="form" id="leadForm" novalidate>
         <div class="form__row">
-          <label class="field"><span>Name</span><input type="text" name="name" required autocomplete="name"></label>
-          <label class="field"><span>Email</span><input type="email" name="email" required autocomplete="email"></label>
+          <label class="field"><span>Name</span><input type="text" name="name" required autocomplete="name" autocapitalize="words" enterkeyhint="next"></label>
+          <label class="field"><span>Email</span><input type="email" name="email" required autocomplete="email" autocapitalize="off" spellcheck="false" enterkeyhint="next"></label>
         </div>
         <div class="form__row">
-          <label class="field"><span>Restaurant or company</span><input type="text" name="company" autocomplete="organization"></label>
+          <label class="field"><span>Restaurant or company</span><input type="text" name="company" autocomplete="organization" autocapitalize="words" enterkeyhint="next"></label>
           <label class="field">
             <span>What do you need</span>
             <select name="need">
