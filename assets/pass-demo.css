@@ -225,7 +225,7 @@
 
 /* ---------- compact: a second design for the phone column ---------- */
 @container (max-width: 470px) {
-  .pd__stage { aspect-ratio: 358 / 510; font-size: clamp(11px, 3.4cqw, 13px); }
+  .pd__stage { aspect-ratio: auto; height: max(510px, 145cqw); font-size: clamp(12px, 3.5cqw, 13.5px); }
   .pd__win { left: 5cqw; top: 5cqw; width: 90cqw; height: 115%; border-radius: 10px 10px 0 0; }
   .pd__pane { padding-right: 1.2em; }
   .pd__idle { right: 1.2em; }
@@ -233,6 +233,14 @@
   .pd__list { display: none; }
   .pd__quote { left: 5cqw; right: auto; bottom: 5cqw; width: 90cqw; }
   .pd__chip { display: none; }
+  /* Phone legibility: nothing in the demo drops below 11px. */
+  .pd__addr, .pd__time, .pd__badge, .pd__av { font-size: 0.92em; }
+  .pd__av { width: 2.6em; height: 2.6em; }
+}
+/* The narrowest phones (320 to 340): a little more room for each line of the reply. */
+@container (max-width: 300px) {
+  .pd__pane { padding-left: 1.1em; padding-right: 1em; }
+  .pd__idle { left: 1.1em; right: 1em; }
 }
 
 @media (prefers-reduced-motion: reduce) {
