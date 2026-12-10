@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Stanzi Studio · Miami Venture Studio &amp; AI Automation</title>
-  <meta name="description" content="Miami venture studio. We build businesses, then the AI systems that run them: in-house ventures, plus consulting and automation for operators.">
+  <title>AI Systems for Restaurants &amp; Caterers, Miami | Stanzi Studio</title>
+  <meta name="description" content="AI systems for restaurants and caterers, built in Miami. The Pass answers every catering inquiry in minutes. Live in 14 days or your first month is free.">
   <link rel="canonical" href="https://stanzistudio.com/">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#0B1026">
@@ -14,8 +14,8 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Stanzi Studio">
   <meta property="og:url" content="https://stanzistudio.com/">
-  <meta property="og:title" content="Stanzi Studio · Venture Studio, Systems &amp; AI Automation">
-  <meta property="og:description" content="We build businesses, then build the AI systems that run them. Ventures in-house. Consulting for people who actually operate. Miami.">
+  <meta property="og:title" content="Stanzi Studio · AI Systems for Restaurants and Caterers, Miami">
+  <meta property="og:description" content="The Pass answers every catering inquiry from your own inbox in minutes, and every quote waits for your OK. Live in 14 days or your first month is free.">
   <meta property="og:image" content="https://stanzistudio.com/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -23,8 +23,8 @@
   <meta property="og:image:type" content="image/png">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Stanzi Studio · Venture Studio, Systems &amp; AI Automation">
-  <meta name="twitter:description" content="We build businesses, then build the AI systems that run them. Miami.">
+  <meta name="twitter:title" content="Stanzi Studio · AI Systems for Restaurants and Caterers, Miami">
+  <meta name="twitter:description" content="The Pass answers every catering inquiry in minutes. Live in 14 days or your first month is free. Miami.">
   <meta name="twitter:image" content="https://stanzistudio.com/og.png">
   <meta name="twitter:creator" content="@StanziFranco">
 
@@ -50,7 +50,14 @@
    "@type": "Person",
    "@id": "https://stanzistudio.com/#franco",
    "name": "Franco Stanzione",
-   "jobTitle": "Founder",
+   "jobTitle": "Founder & Systems Architect",
+   "description": "Systems and operations architect for restaurants that cater. Founder of Stanzi Studio, a Miami AI automation agency, after fourteen years opening, operating and fixing hospitality businesses.",
+   "knowsAbout": [
+    "Systems architecture",
+    "Restaurant operations",
+    "AI automation for restaurants",
+    "Catering inquiry automation"
+   ],
    "worksFor": {
     "@id": "https://stanzistudio.com/#org"
    },
@@ -70,7 +77,7 @@
    "@id": "https://stanzistudio.com/#org",
    "name": "Stanzi Studio",
    "url": "https://stanzistudio.com/",
-   "description": "Miami venture studio. Ventures built and managed in-house, plus consulting, systems architecture and AI automation for operators.",
+   "description": "Miami AI automation agency for restaurants, caterers and event venues. Its lead service, The Pass, is an AI catering inquiry desk that answers every lead from the owner's own inbox in minutes and drafts each quote for the owner to approve. It goes live in 14 days or the first month is free. Stanzi Studio also builds and runs its own ventures.",
    "slogan": "Building the thing that builds the thing.",
    "email": "franco@stanzistudio.com",
    "logo": "https://stanzistudio.com/icon-512.png",
@@ -78,7 +85,8 @@
    "sameAs": [
     "https://www.linkedin.com/company/stanzi-studio",
     "https://instagram.com/mrstanzione",
-    "https://x.com/StanziFranco"
+    "https://x.com/StanziFranco",
+    "https://www.youtube.com/@francostanzi"
    ],
    "founder": {
     "@id": "https://stanzistudio.com/#franco"
@@ -116,20 +124,32 @@
     }
    ],
    "knowsAbout": [
-    "Venture studio",
-    "Restaurant operations",
-    "Systems architecture",
-    "AI automation",
-    "AI agents",
     "AI agents for restaurants",
     "Catering inquiry automation",
+    "AI automation",
+    "AI agents",
+    "Restaurant operations",
+    "Systems architecture",
     "Workflow automation",
     "Hospitality consulting",
     "Brand and growth",
     "Restaurant catering marketing",
-    "Restaurant SEO"
+    "Restaurant SEO",
+    "Venture studio"
    ],
    "makesOffer": [
+    {
+     "@type": "Offer",
+     "price": 1500,
+     "priceCurrency": "USD",
+     "description": "$1,500 setup plus $500 a month. Live in 14 days or the first month is free.",
+     "itemOffered": {
+      "@type": "Service",
+      "@id": "https://stanzistudio.com/catering-inquiry-automation/#service",
+      "name": "The Pass: AI catering inquiry desk",
+      "url": "https://stanzistudio.com/catering-inquiry-automation/"
+     }
+    },
     {
      "@type": "Offer",
      "itemOffered": {
@@ -385,6 +405,7 @@
     .hero__line {
       max-width: 40rem; margin-top: clamp(1.75rem, 4vh, 3rem);
       font-size: clamp(1.1rem, 1.7vw, 1.4rem); line-height: 1.5; color: var(--ink-70);
+      font-family: var(--font-body); font-weight: 400; letter-spacing: normal; text-wrap: pretty;
     }
     .hero .actions { justify-content: center; margin-top: 2.25rem; }
     .hero .fine { margin-top: 1.5rem; color: var(--ink-70); }
@@ -447,6 +468,8 @@
     .prices__what em { font-style: normal; color: var(--ink); }
     .prices__cost { font-family: var(--font-sub); font-weight: 400; font-size: 1rem; letter-spacing: 0.04em; color: var(--ink-70); white-space: nowrap; text-align: right; font-variant-numeric: tabular-nums; }
     .prices__note { margin-top: 1.5rem; max-width: 44rem; font-size: 0.92rem; color: var(--ink-55); }
+    .prices__note a { color: var(--ink-70); text-underline-offset: 0.25em; text-decoration-color: var(--line-2); transition: color 0.3s, text-decoration-color 0.3s; }
+    .prices__note a:hover { color: var(--ink); text-decoration-color: var(--ink); }
     @media (max-width: 680px) {
       .prices__row { grid-template-columns: 1fr auto; gap: 0.35rem 1rem; }
       .prices__what { grid-column: 1 / -1; grid-row: 2; }
@@ -593,8 +616,8 @@
     <section class="hero" id="top" aria-label="Stanzi Studio" data-enter>
       <div class="hero__main">
         <p class="eyebrow">Systems Architecture &middot; Miami</p>
-        <h1 class="hero__title display">Stanzi Studio</h1>
-        <p class="hero__line">We build the systems that run restaurants and caterers. The first one answers every catering inquiry from your own inbox, in minutes.</p>
+        <p class="hero__title display">Stanzi Studio</p>
+        <h1 class="hero__line">We build the systems that run restaurants and caterers. The first one answers every catering inquiry from your own inbox, in minutes.</h1>
         <div class="actions">
           <a class="btn-book js-book" href="#contact">Book a 15-min call</a>
           <a class="link-u" href="#the-pass">Watch it answer one</a>
@@ -703,7 +726,7 @@
         <li class="prices__row"><span class="prices__name">Full Service</span><span class="prices__what">All of it, for groups and caterers</span><span class="prices__cost">$7,500 + $2,000/mo</span></li>
         <li class="prices__row"><span class="prices__name">Off the Menu</span><span class="prices__what">One automation, quoted after a 15-min call</span><span class="prices__cost">From $2,500</span></li>
       </ul>
-      <p class="prices__note">Setup, then monthly. Front of House, The Close and The Walk-In are per location. Month to month after setup, with 30 days' notice to leave.</p>
+      <p class="prices__note">Setup, then monthly. Front of House, The Close and The Walk-In are per location. Month to month after setup, with 30 days' notice to leave. Comparing options? Here's <a href="/ai-receptionist-for-restaurants-cost/">what an AI receptionist for a restaurant costs</a>, three ways.</p>
       <div class="actions">
         <a class="btn-book js-book" href="#contact">Book a 15-min call</a>
         <a class="link-u" href="/menu/">What's in each one</a>
@@ -836,6 +859,8 @@
       <a href="/menu/">Menu</a>
       <a href="/catering/">Case study</a>
       <a href="/ai-agents-for-restaurants/">AI agents</a>
+      <a href="/how-to-answer-catering-inquiries-faster/">Reply faster</a>
+      <a href="/ai-receptionist-for-restaurants-cost/">AI receptionist cost</a>
       <a href="https://instagram.com/mrstanzione" rel="me noopener" target="_blank">Instagram</a>
       <a href="https://x.com/StanziFranco" rel="me noopener" target="_blank">X</a>
       <a href="https://www.linkedin.com/company/stanzi-studio" rel="me noopener" target="_blank">LinkedIn</a>

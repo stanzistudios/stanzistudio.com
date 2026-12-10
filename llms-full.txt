@@ -1,17 +1,17 @@
 # Stanzi Studio: full text of every page
 
-Source: https://stanzistudio.com/ . Generated 2026-12-09 from the published HTML. Short summary: https://stanzistudio.com/llms.txt
+Source: https://stanzistudio.com/ . Generated 2026-12-10 from the published HTML. Short summary: https://stanzistudio.com/llms.txt
 
 ---
 
 URL: https://stanzistudio.com/
-Title: Stanzi Studio · Miami Venture Studio & AI Automation
+Title: AI Systems for Restaurants & Caterers, Miami | Stanzi Studio
 
 Systems Architecture · Miami
 
-# Stanzi Studio
+Stanzi Studio
 
-We build the systems that run restaurants and caterers. The first one answers every catering inquiry from your own inbox, in minutes.
+# We build the systems that run restaurants and caterers. The first one answers every catering inquiry from your own inbox, in minutes.
 
 Book a 15-min call: https://calendar.google.com/calendar/appointments/schedules/AcZssZ1xeY5IHHpnrYAuPYi8sseGjZtm2fWXt1eW_sFRNEe6ggTDl6uzyJYk--nE0iyTHRqrcQsY5ClJ
 
@@ -77,7 +77,7 @@ The Menu · For restaurants that cater
 
 - Off the Menu One automation, quoted after a 15-min call From $2,500
 
-Setup, then monthly. Front of House, The Close and The Walk-In are per location. Month to month after setup, with 30 days' notice to leave.
+Setup, then monthly. Front of House, The Close and The Walk-In are per location. Month to month after setup, with 30 days' notice to leave. Comparing options? Here's what an AI receptionist for a restaurant costs, three ways.
 
 Book a 15-min call: https://calendar.google.com/calendar/appointments/schedules/AcZssZ1xeY5IHHpnrYAuPYi8sseGjZtm2fWXt1eW_sFRNEe6ggTDl6uzyJYk--nE0iyTHRqrcQsY5ClJ
 
@@ -252,7 +252,7 @@ They started as fixes for restaurants we run ourselves. Order one, or stack a fe
 
 ### Catering inquiry desk
 
-$1,500 + $500/moThe Pass · setup + monthly
+$1,500 + $500/mo The Pass · setup + monthly
 
 Every catering inquiry answered in minutes, and followed up until it books.
 
@@ -264,7 +264,7 @@ Watch the catering desk answer an inquiry
 
 ### Review desk
 
-$750 + $200/moFront of House · per location
+$750 + $200/mo Front of House · per location
 
 Every review answered. The bad ones go to a person.
 
@@ -274,7 +274,7 @@ Four- and five-star reviews get a reply in your voice and in the guest's languag
 
 ### Morning numbers
 
-$2,500 + $400/moThe Close · per location
+$2,500 + $400/mo The Close · per location
 
 Yesterday's P&L in your inbox by 7am.
 
@@ -284,7 +284,7 @@ It pulls sales from Square or Toast every night, reads vendor invoices from a ph
 
 ### Invoice desk
 
-$5,000 + $500/moThe Walk-In · build + per location
+$5,000 + $500/mo The Walk-In · build + per location
 
 Every vendor invoice, read line by line.
 
@@ -294,7 +294,7 @@ Vendors email one address, and your team texts a photo of anything on paper. Eve
 
 ### Built to order
 
-From $2,500Off the Menu · quoted after a 15-min call
+From $2,500 Off the Menu · quoted after a 15-min call
 
 One agent for the job that eats your week.
 
@@ -334,19 +334,19 @@ What it costs
 
 ## Six prices, fixed and published.
 
-Agent Setup Monthly
+Agent | Setup | Monthly
 
-Catering inquiry deskThe Pass $1,500 $500
+Catering inquiry desk The Pass | $1,500 | $500
 
-Review deskFront of House · per location $750 $200
+Review desk Front of House · per location | $750 | $200
 
-Morning numbersThe Close · per location $2,500 $400
+Morning numbers The Close · per location | $2,500 | $400
 
-Invoice deskThe Walk-In · per location $5,000 $500
+Invoice desk The Walk-In · per location | $5,000 | $500
 
-Built to orderOff the Menu · quoted after a 15-min call From $2,500 Quoted
+Built to order Off the Menu · quoted after a 15-min call | From $2,500 | Quoted
 
-Full ServiceEvery location in the group $7,500 $2,000
+Full Service Every location in the group | $7,500 | $2,000
 
 After setup it's month to month, with 30 days' notice to leave. The full list, with what's inside each service, is on the menu page.
 
@@ -485,7 +485,7 @@ Or email franco@stanzistudio.com · See the menu and prices · Based in Miami. B
 URL: https://stanzistudio.com/catering-inquiry-automation/
 Title: Catering Inquiry Automation for Caterers | Stanzi Studio
 
-Catering inquiry automation · For caterers, restaurants and venues
+Catering inquiry automation · Caterers and venues
 
 # One desk answers every catering inquiry in minutes.
 
@@ -513,7 +513,7 @@ The problem
 
 Someone planning an office lunch or a rehearsal dinner sends the same request to several places. They book whoever comes back first with real answers. At our own restaurant, the leads we closed were the ones that got a real reply the same day.
 
-A form that sits in a shared inbox over the weekend is a job handed to someone else.
+A form that sits in a shared inbox over the weekend is a job handed to someone else. If you'd rather fix it by hand first, here's how to answer catering inquiries faster, in seven steps.
 
 How it works
 
@@ -692,7 +692,7 @@ House plates
 
 ### The Pass
 
-$1,500 + $500/moSetup + monthly
+$1,500 + $500/mo Setup + monthly
 
 Catering inbox. Every inquiry answered in minutes and followed up until it books.
 
@@ -716,7 +716,7 @@ Live in 14 days or your first month is free With Full House: $3,000 setup for bo
 
 ### Full House
 
-$1,500 + $750/moSetup + monthly
+$1,500 + $750/mo Setup + monthly
 
 Catering search. When someone near you searches "catering", you show up.
 
@@ -738,7 +738,7 @@ Most restaurants have one catering page with a PDF on it, and Google can't read 
 
 ### The Close
 
-$2,500 + $400/moPer location
+$2,500 + $400/mo Per location
 
 Daily P&L. Yesterday's numbers in your inbox by 7am.
 
@@ -760,7 +760,7 @@ Most owners see food and labor cost once a month, when it's too late to fix. The
 
 ### Front of House
 
-$750 + $200/moPer location
+$750 + $200/mo Per location
 
 Review replies. Every review answered, and the bad ones escalated.
 
@@ -778,7 +778,7 @@ Good reviews get a reply in your voice and in the guest's language, posted autom
 
 ### Off the Menu
 
-From $2,500Quoted after a 15-min call
+From $2,500 Quoted after a 15-min call
 
 One automation, built to order. The task you hate doing every week.
 
@@ -788,7 +788,7 @@ Catering follow-ups, a weekly sales report, invoice filing, prep lists from your
 
 ### Word of Mouth
 
-$2,000 + $1,000/moSetup + monthly
+$2,000 + $1,000/mo Setup + monthly
 
 AI search. When someone asks ChatGPT or Google "best Cuban in Miami," your name comes up.
 
@@ -808,7 +808,7 @@ With Full House: $1,500/mo for both
 
 ### The Walk-In
 
-$5,000 + $500/moBuild + per location
+$5,000 + $500/mo Build + per location
 
 Your vendor invoices, built into one system. Every delivery, every line, every price.
 
@@ -834,7 +834,7 @@ Tasting menu · For groups and caterers
 
 ### Full Service
 
-$7,500 + $2,000/moSetup + monthly
+$7,500 + $2,000/mo Setup + monthly
 
 Our core plates across every location, with the catering pipeline run for you.
 
@@ -1038,3 +1038,261 @@ Bring your catering price list and tell us how inquiries reach you today. You le
 Book a 15-min call: https://calendar.google.com/calendar/appointments/schedules/AcZssZ1xeY5IHHpnrYAuPYi8sseGjZtm2fWXt1eW_sFRNEe6ggTDl6uzyJYk--nE0iyTHRqrcQsY5ClJ
 
 The Pass is live in 14 days or your first month is free · Or just send us the snapshot request · See the menu and prices · Based in Miami. Built on systems.
+
+---
+
+URL: https://stanzistudio.com/how-to-answer-catering-inquiries-faster/
+Title: How to Answer Catering Inquiries Faster | Stanzi Studio
+
+Guide · How to answer catering inquiries faster
+
+# Seven steps to answer every catering inquiry faster.
+
+To answer catering inquiries faster, decide the answers before the inquiry arrives. Write your price list down once, send every lead to one inbox, reply within minutes with the four questions a quote needs, quote from the list the same day and follow up on a fixed schedule. Most of the delay is deciding. You only have to decide once.
+
+Read the seven steps Copy the first reply
+
+Updated December 10, 2026 · By Franco Stanzione, Stanzi Studio
+
+The short answer
+
+## How fast should you answer a catering inquiry?
+
+Within the hour while you're open, and the same day at the latest. Someone planning an office lunch or a rehearsal dinner usually sends the same request to several caterers. They book whoever comes back first with real answers: a date, a price and a next step.
+
+At our own restaurant, the catering leads we closed were the ones that got a real reply the same day. An auto-reply that says “we got your message” doesn't count. It only tells them to keep waiting.
+
+The method
+
+## Seven steps, in the order that saves the most time.
+
+Steps 1 and 2 you do once. After that, every inquiry runs through steps 3 to 7.
+
+- 01 Write the price list down once. Packages, per-person prices, minimums, delivery zones and fees, and how much notice you need. If the prices only live in your head, every quote gets typed from scratch, and that's where the evenings go.
+
+- 02 Send every inquiry to one inbox. The website form, the catering email, Instagram DMs and Google messages all land in one place, and one person owns it. A lead split across three apps is the one nobody answers.
+
+- 03 Reply within minutes, with the four questions. Date and time, headcount, budget per person, and the delivery address or pickup. Ask all four in the first reply so the second message can be the quote.
+
+- 04 Quote from the list the same day. Match the request to a package, add delivery and send it. If the order fits the list, it doesn't need a meeting.
+
+- 05 Decide what always comes to you. Custom menus, events over your size limit, deposits, discounts, complaints and contracts. Write that list down too. Everything else follows the price list.
+
+- 06 Follow up on a schedule. Quiet leads are usually busy people. A schedule to start with: one nudge the next day, one three days later and one a week later. Then close it politely.
+
+- 07 Book it the moment the deposit lands. Date, time, headcount, address and menu go in one calendar entry, so whoever preps and whoever delivers read the same thing.
+
+The first reply
+
+## One first reply that gets you to a quote.
+
+Copy it, change the words until it sounds like you, and send it to every new inquiry. It answers what they asked and asks for the four things you need.
+
+Hi [name], thanks for reaching out about [the event]. [Date] is open for us.
+
+To put a quote together, I need four things:
+
+- The time you'd like to eat
+
+- How many people
+
+- A budget per person, if you have one
+
+- The delivery address, or whether you'd like to pick up
+
+You'll have a quote from us [today / first thing tomorrow].
+
+[Your name]
+
+If the date is taken, say so in the first line and offer the nearest open one. A no with an alternative still gets a reply back.
+
+Where the time goes
+
+## Four things that slow a reply down.
+
+- A price list nobody wrote down. Every quote becomes math from memory.
+
+- Inquiries in four places. The DM nobody checks is the lead you lose.
+
+- Questions asked one at a time. Three rounds of back-and-forth before a price can take three days.
+
+- Every quote waiting for a free hour. Approving a draft takes a minute. Writing one from scratch takes the evening.
+
+Questions
+
+## Six things caterers ask about replying faster.
+
+### What should the first reply to a catering inquiry say?
+
+Confirm you can do the date, or offer the closest one you can. Then ask for what the quote needs: the time, the headcount, a budget per person and the delivery address or pickup. Say when they'll have the quote. Keep it under 100 words.
+
+### What do you need to know to quote a catering order?
+
+The date and time, the headcount, a budget per person, and delivery or pickup with the address. Dietary needs and service style come next, if your prices change with them.
+
+### How do I answer catering inquiries after hours?
+
+Someone checks the inbox at night, or a system replies for you with the four questions, so the lead has a real answer before the next caterer opens. An auto-reply that only says “we got your message” doesn't move the lead forward.
+
+### How often should I follow up on a catering lead that goes quiet?
+
+Three times is a good start: the next day, three days later and a week later. After that, close it out with a short, friendly note. Planners get busy, and a nudge is often all it takes.
+
+### Should I put catering prices on my website?
+
+Yes, at least starting prices and minimums. Published prices answer the first question before anyone asks it, and they filter out the requests that were never going to fit.
+
+### Can AI answer catering inquiries for me?
+
+Yes, if it works from your price list and your rules. The Pass, which Stanzi Studio builds, replies from your own inbox in minutes, asks the four questions, drafts the quote from your price list and holds it for your approval. Nothing with a price goes out until you approve it.
+
+The Pass
+
+## One desk runs steps 3 to 7 for you.
+
+If you'd rather not run this by hand, The Pass does the replying, the asking, the drafting and the chasing from your own inbox, in English or Spanish. We write step 1 with you during setup. Every quote waits for your OK. It's $1,500 to set up and $500 a month, and it's live in 14 days or your first month is free.
+
+Book a 15-min call: https://calendar.google.com/calendar/appointments/schedules/AcZssZ1xeY5IHHpnrYAuPYi8sseGjZtm2fWXt1eW_sFRNEe6ggTDl6uzyJYk--nE0iyTHRqrcQsY5ClJ
+
+How The Pass works
+
+Comparing costs first? Read what an AI receptionist for a restaurant costs · Based in Miami. Built on systems.
+
+---
+
+URL: https://stanzistudio.com/ai-receptionist-for-restaurants-cost/
+Title: AI Receptionist for Restaurants: What It Costs | Stanzi Studio
+
+Cost guide · AI receptionist for restaurants
+
+# Three ways to buy an AI receptionist, and what each one costs.
+
+An AI receptionist for a restaurant runs about $25 to $150 a month if you build it yourself, about $50 to $600 a month as a subscription tool, and about $1,000 to $5,000 to set up plus $300 to $1,500 a month from a done-for-you agency. Those are our estimates from published prices in December 2026. Our own catering desk, The Pass, is $1,500 to set up and $500 a month.
+
+See them side by side What The Pass costs
+
+Updated December 10, 2026 · By Franco Stanzione, Stanzi Studio
+
+Side by side
+
+## Three routes, priced as ranges.
+
+The first three rows are estimates, built from vendors' published pricing pages and public cost guides in December 2026. Tools billed by usage move with your call and message volume, so check the vendor's own page before you buy. The last row is our published price.
+
+Route | Setup | Monthly | Your time
+
+Build it yourself A voice or chat AI platform, a phone number and an automation tool | $0 | $25 to $150 | 10 to 40 hours to build, then upkeep
+
+Subscription tool Self-serve AI phone or chat answering | Usually $0 | $50 to $600 | A few hours to load your answers, then upkeep
+
+Done-for-you agency Built, connected and maintained for you | $1,000 to $5,000 | $300 to $1,500 | A few hours over the setup
+
+The Pass, Stanzi Studio Catering inquiries by email and web form, published price | $1,500 | $500 | About an hour
+
+What you pay for
+
+## Four things move the price.
+
+- 01 The channel. Phone calls usually cost the most to automate, because voice is billed by the minute. Email, web forms and text cost far less per conversation.
+
+- 02 Volume. Most subscriptions include a set number of calls or minutes, then charge for each one over. A busy Friday can cost more than a quiet week.
+
+- 03 What it connects to. Answering questions is the cheap part. Booking a table, checking a calendar or quoting from a price list means connecting to your systems, and that's where setup fees come from.
+
+- 04 Who keeps it current. Menus, prices and hours change, and someone has to update what the agent knows. On a subscription that's you. With an agency it's usually them.
+
+Build it yourself
+
+## What does it cost to build an AI receptionist yourself?
+
+About $25 to $150 a month in tools and usage, by our estimate: a voice or chat AI platform billed by the minute or message, a phone number, and an automation tool that connects it to your inbox or calendar.
+
+The bigger cost is time. Plan on 10 to 40 hours to build and test it, and on someone fixing it when a prompt or a connection breaks. It's the right call if someone on your team likes building things and has the evenings for it.
+
+Subscription tools
+
+## What does an AI receptionist subscription cost?
+
+Most self-serve plans start between $0 and $200 a month, then charge per call, minute or customer past what's included. Tools built for restaurants, with menus and reservations in mind, run roughly $50 to $600 a month. You load the answers, and you keep them current.
+
+Read the overage line before you sign. It's the number that changes your bill.
+
+Done for you
+
+## What does a done-for-you AI agency charge?
+
+Usually a one-time setup fee plus a monthly fee. By our estimate, setup runs about $1,000 to $5,000 and the monthly fee about $300 to $1,500, depending on how many systems it connects to and who maintains it. You pay more than a subscription. In return, someone else writes the rules, connects your systems and fixes it when something changes.
+
+Ask three questions before you sign: who owns the accounts, what happens to your data when you leave, and how much notice you have to give.
+
+Our price
+
+## $1,500 to set up. $500 a month.
+
+That's The Pass, Stanzi Studio's catering inquiry desk, as published on our menu. It answers catering inquiries that arrive by email or web form, from your own inbox, within minutes. It asks for the date, headcount and budget, drafts the quote from your price list for you to approve, follows up and puts booked events on your calendar.
+
+- Live in 14 days or your first month is free.
+
+- About an hour of your time, spread over the setup.
+
+- Month to month after setup, with 30 days' notice and no cancellation fee.
+
+- It doesn't answer the phone. If you need calls answered, one of the phone tools above does that job, and it can run alongside The Pass.
+
+- It doesn't take payment. Deposits and invoices stay with you and your POS.
+
+Book a 15-min call: https://calendar.google.com/calendar/appointments/schedules/AcZssZ1xeY5IHHpnrYAuPYi8sseGjZtm2fWXt1eW_sFRNEe6ggTDl6uzyJYk--nE0iyTHRqrcQsY5ClJ
+
+How The Pass works
+
+Before you sign
+
+## Five costs that don't show on the pricing page.
+
+- Overages Calls or minutes past the plan, billed one by one.
+
+- Onboarding fees Some tools charge to load your menu or connect your POS.
+
+- Your time Loading answers, reading transcripts and fixing wrong replies.
+
+- Annual contracts A lower monthly price that locks you in for twelve months.
+
+- Leaving Who keeps the phone number, the inbox and the data when you cancel.
+
+Questions
+
+## Six things owners ask about the cost.
+
+### How much does an AI receptionist for a restaurant cost?
+
+About $25 to $150 a month to build yourself, about $50 to $600 a month as a subscription tool, and about $1,000 to $5,000 to set up plus $300 to $1,500 a month from a done-for-you agency. These are our estimates from published prices in December 2026.
+
+### Is an AI receptionist cheaper than paying someone to answer?
+
+Usually, for the routine answering. Compare the monthly price with the hours someone on your team spends on the phone and the inbox each week. A person still handles the judgment calls.
+
+### Are there setup fees?
+
+Self-serve subscriptions usually have none. Agencies almost always charge one, because they write the rules and connect your systems. The Pass is $1,500 to set up.
+
+### Does The Pass answer phone calls?
+
+No. The Pass answers catering inquiries that arrive by email or web form, from your own inbox. If you also want calls answered, a phone tool can run alongside it.
+
+### What does The Pass cost?
+
+$1,500 to set up and $500 a month. It's live in 14 days or your first month is free. After setup it's month to month, with 30 days' notice to leave.
+
+### Can I cancel an AI receptionist any time?
+
+It depends on the contract. Many subscriptions are monthly, and some discounts need a yearly commitment. The Pass is month to month after setup, with 30 days' notice and no cancellation fee.
+
+Become a Client
+
+## One 15-minute call, then a fixed price.
+
+Bring your catering price list and tell us how inquiries reach you today. You'll leave the call with a fixed price and a date the desk goes live. Not ready yet? Start with how to answer catering inquiries faster.
+
+Book a 15-min call: https://calendar.google.com/calendar/appointments/schedules/AcZssZ1xeY5IHHpnrYAuPYi8sseGjZtm2fWXt1eW_sFRNEe6ggTDl6uzyJYk--nE0iyTHRqrcQsY5ClJ
+
+Or email franco@stanzistudio.com · See the menu and prices · Based in Miami. Built on systems.

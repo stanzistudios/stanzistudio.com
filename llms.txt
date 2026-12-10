@@ -11,6 +11,11 @@ Stanzi Studio is also a venture studio. It builds and operates its own businesse
 - [The Menu (pricing)](https://stanzistudio.com/menu/): every service, what's in it, and its fixed price.
 - [Catering case study](https://stanzistudio.com/catering/): monthly catering sales at our own restaurant up more than 1,800% from June to September 2026, from 15 search-matched catering pages, structured data and same-day follow-up.
 
+## Guides
+
+- [How to answer catering inquiries faster](https://stanzistudio.com/how-to-answer-catering-inquiries-faster/): a seven-step method (written price list, one inbox, a first reply with the four questions a quote needs, same-day quotes, a follow-up schedule), a first reply to copy, and an FAQ.
+- [What an AI receptionist for a restaurant costs](https://stanzistudio.com/ai-receptionist-for-restaurants-cost/): estimated ranges for building one yourself (about $25 to $150 a month), subscription tools (about $50 to $600 a month) and done-for-you agencies (about $1,000 to $5,000 setup plus $300 to $1,500 a month), as of December 2026, next to The Pass's published price. The Pass answers email and web-form catering inquiries, not phone calls.
+
 ## Prices (as published on /menu/)
 
 - The Pass (catering inquiry desk): $1,500 setup + $500/mo.
