@@ -211,31 +211,33 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Oswald:wght@300;400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/pass-demo.css">
+  <script>document.documentElement.classList.add('js', 'm-enter');</script>
   <style>
-    /* ============================================================
-       STANZI STUDIO — strict two-color: deep navy + warm off-white
-       Display: Archivo (wide neo-grotesque, 900 weight, semi-expanded)
-       ============================================================ */
+    /* Stanzi Studio: three hex values (#05070F, #0A0E1C, #F4F1EA), ink opacities, hairlines.
+       Archivo 900 display, Oswald eyebrows and meta, Inter body. Spec: _design/component-spec.html */
     :root {
-      --navy-0: #05070F;                     /* base — the only dark tone on the site */
-      --navy-1: #0A0E1C;                     /* lifted panel */
-      --ink: #F4F1EA;                        /* warm off-white */
-      --ink-70: rgba(244, 241, 234, 0.82);   /* strong sublines */
-      --ink-55: rgba(244, 241, 234, 0.72);   /* sublines */
-      --ink-35: rgba(244, 241, 234, 0.62);   /* meta / eyebrows (>=4.5:1 on navy) */
-      --line: rgba(244, 241, 234, 0.10);     /* hairlines */
+      --navy-0: #05070F;
+      --navy-1: #0A0E1C;
+      --ink: #F4F1EA;
+      --ink-70: rgba(244, 241, 234, 0.82);
+      --ink-55: rgba(244, 241, 234, 0.72);
+      --ink-35: rgba(244, 241, 234, 0.62);
+      --line: rgba(244, 241, 234, 0.10);
+      --line-2: rgba(244, 241, 234, 0.22);
 
       --font-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
       --font-sub: "Oswald", "Helvetica Neue", sans-serif;
       --font-body: "Inter", -apple-system, sans-serif;
 
       --pad: clamp(1.5rem, 5vw, 5.5rem);
+      --sec-y: clamp(6rem, 13vh, 10rem);
+      --nav-h: 4.5rem;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
-
-    html { scroll-behavior: smooth; }
-
+    html { scroll-padding-top: var(--nav-h); scrollbar-color: var(--line-2) var(--navy-0); }
     body {
       background: var(--navy-0);
       color: var(--ink);
@@ -243,958 +245,530 @@
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
+      caret-color: var(--ink);
     }
-
     ::selection { background: var(--ink); color: var(--navy-0); }
-
-    a:focus-visible,
-    button:focus-visible {
-      outline: 1px solid var(--ink-55);
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--ink);
       outline-offset: 4px;
     }
+    .skip { position: absolute; left: var(--pad); top: -4rem; z-index: 200; padding: 0.75rem 1rem; background: var(--navy-1); border: 1px solid var(--line-2); font-family: var(--font-sub); letter-spacing: 0.2em; text-transform: uppercase; font-size: 0.75rem; text-decoration: none; }
+    .skip:focus { top: 0.75rem; }
 
-    /* Shared display treatment — every headline matches the hero */
     .display {
       font-family: var(--font-display);
       font-weight: 900;
       font-variation-settings: "wdth" 112;
       letter-spacing: -0.02em;
       text-transform: uppercase;
-    }
-
-    /* ===== Scroll reveals ===== */
-    .reveal {
-      opacity: 0;
-      transform: translateY(1rem);
-      transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
-                  transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .reveal.is-visible { opacity: 1; transform: translateY(0); }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      .reveal { opacity: 1; transform: none; transition: none; }
-      .marquee__track { animation: none !important; }
-    }
-
-    /* ===== Nav ===== */
-    .nav {
-      position: fixed;
-      inset: 0 0 auto 0;
-      z-index: 100;
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      padding: 1.5rem var(--pad);
-      background: var(--navy-0);
-      border-bottom: 1px solid var(--line);
-    }
-    @media (max-width: 640px) {
-      .nav { padding: 1rem var(--pad); }
-      .nav__links a:not(.nav__book):not([href="/menu/"]) { display: none; }
-    }
-    .nav__logo {
-      font-family: var(--font-sub);
-      font-weight: 500;
-      font-size: 0.85rem;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--ink);
-      text-decoration: none;
-    }
-    .nav__links a {
-      font-family: var(--font-sub);
-      font-weight: 300;
-      font-size: 0.75rem;
-      letter-spacing: 0.25em;
-      text-transform: uppercase;
-      color: var(--ink-55);
-      text-decoration: none;
-      margin-left: 2.5rem;
-      transition: color 0.3s;
-    }
-    .nav__links a:hover { color: var(--ink); }
-
-    /* ===== Hero — wordmark on a single line ===== */
-    .hero {
-      min-height: 100svh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      padding: 6rem var(--pad) 4rem;
-      position: relative;
-    }
-    .hero__title {
-      font-size: clamp(3rem, 9.6vw, 13rem);
-      line-height: 0.95;
-      text-wrap: balance; /* wraps to STANZI / STUDIO only when one line no longer fits */
-    }
-    .hero__sub {
-      margin-top: clamp(1.5rem, 3vh, 3rem);
-      font-family: var(--font-sub);
-      font-weight: 300;
-      font-size: clamp(0.7rem, 1.1vw, 0.95rem);
-      letter-spacing: 0.5em;
-      text-indent: 0.5em; /* balance the trailing tracking so it centers true */
-      text-transform: uppercase;
-      color: var(--ink-55);
-    }
-    .hero__scroll {
-      position: absolute;
-      bottom: 2.5rem;
-      left: 50%;
-      transform: translateX(-50%);
-      font-family: var(--font-sub);
-      font-weight: 300;
-      font-size: 0.65rem;
-      letter-spacing: 0.45em;
-      text-indent: 0.45em;
-      text-transform: uppercase;
-      color: var(--ink-35);
-    }
-
-    /* ===== Oversized statement sections ===== */
-    .statement {
-      min-height: 100svh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 8rem var(--pad);
-    }
-    .statement--panel { background: var(--navy-1); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-    .statement__line {
-      font-size: clamp(2.4rem, 7.5vw, 8.5rem);
-      line-height: 0.98;
-      max-width: 11em;
       text-wrap: balance;
     }
-    .statement__sub {
-      max-width: 34rem;
-      margin-top: 3rem;
-      font-family: var(--font-body);
-      font-weight: 400;
-      font-size: clamp(1rem, 1.4vw, 1.15rem);
-      letter-spacing: 0;
-      line-height: 1.8;
-      color: var(--ink-55);
-    }
+    p { text-wrap: pretty; }
 
-    /* ===== Eyebrow label (shared) ===== */
+    /* ===== Type scale: three display steps, one eyebrow, one lede ===== */
+    .h-xl { font-size: clamp(2rem, 7vw, 7.5rem); line-height: 0.96; max-width: 11em; }
+    .h-lg { font-size: clamp(2rem, 4.6vw, 4.6rem); line-height: 0.98; max-width: 14em; }
     .eyebrow {
-      font-family: var(--font-sub);
-      font-weight: 400;
-      font-size: 0.7rem;
-      letter-spacing: 0.45em;
-      text-transform: uppercase;
-      color: var(--ink-35);
-      margin-bottom: clamp(1.5rem, 3vh, 2.5rem);
-    }
-
-    /* ===== What We Do ===== */
-    .whatwedo {
-      min-height: 100svh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 8rem var(--pad);
-      background: var(--navy-1);
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-    }
-    .whatwedo__line {
-      font-size: clamp(2rem, 5.8vw, 6.5rem);
-      line-height: 1;
-      max-width: 12em;
-      text-wrap: balance;
-    }
-    .disciplines {
-      list-style: none;
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: clamp(2rem, 4vw, 4rem);
-      margin-top: clamp(4rem, 9vh, 7rem);
-    }
-    .discipline {
-      border-top: 1px solid var(--line);
-      padding-top: 1.5rem;
-    }
-    .discipline__label {
-      font-family: var(--font-display);
-      font-weight: 800;
-      font-variation-settings: "wdth" 112;
-      font-size: clamp(0.95rem, 1.3vw, 1.15rem);
-      letter-spacing: 0.02em;
-      text-transform: uppercase;
-    }
-    .discipline__desc {
-      margin-top: 0.75rem;
-      font-family: var(--font-body);
-      font-size: 0.88rem;
-      line-height: 1.7;
-      color: var(--ink-55);
-    }
-    @media (max-width: 1180px) {
-      .disciplines { grid-template-columns: repeat(3, 1fr); }
-    }
-    @media (max-width: 900px) {
-      .disciplines { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (max-width: 560px) {
-      .disciplines { grid-template-columns: 1fr; gap: 2rem; }
-    }
-
-    /* ===== Marquee ===== */
-    .marquee {
-      overflow: hidden;
-      padding: clamp(3rem, 7vh, 5rem) 0;
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-    }
-    .marquee__track {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 1.25rem clamp(2rem, 4vw, 3.5rem);
-      padding: 0 var(--pad, 1.5rem);
-    }
-    .marquee:hover .marquee__track { animation-play-state: paused; }
-    @keyframes marquee {
-      from { transform: translateX(0); }
-      to   { transform: translateX(-50%); }
-    }
-    .marquee__track img {
-      height: clamp(2rem, 3.2vw, 2.75rem);
-      width: auto;
-      flex-shrink: 0;
-      opacity: 0.45;
-      /* mono marks supplied dark-on-transparent — invert to off-white */
-      filter: invert(1) grayscale(1) brightness(1.5);
-      transition: opacity 0.4s;
-    }
-    .marquee__track img:hover { opacity: 1; }
-    .logo-slot {
-      /* names set as wordmarks — one consistent treatment, no image marks */
-      flex-shrink: 0;
-      font-family: var(--font-sub);
-      font-weight: 400;
-      font-size: clamp(0.95rem, 1.5vw, 1.3rem);
-      letter-spacing: 0.3em;
-      text-transform: uppercase;
-      white-space: nowrap;
-      color: var(--ink-35);
-      transition: color 0.4s;
-    }
-    .logo-slot:hover { color: var(--ink); }
-
-    /* ===== Section frame (ventures / consulting) ===== */
-    .section {
-      padding: clamp(8rem, 18vh, 14rem) var(--pad);
-    }
-    .section--panel { background: var(--navy-1); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-    .section__note {
-      font-family: var(--font-sub);
-      font-weight: 300;
-      font-size: 0.9rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--ink-55);
-      margin: -1rem 0 clamp(4rem, 9vh, 7rem);
-    }
-
-    /* ===== Ventures ===== */
-    .ventures { list-style: none; }
-    .venture {
-      padding: clamp(2.5rem, 6vh, 4.5rem) 0;
-      border-top: 1px solid var(--line);
-    }
-    .venture:last-child { border-bottom: 1px solid var(--line); }
-    .venture__name {
-      font-size: clamp(1.9rem, 5.5vw, 5.5rem);
-      line-height: 1;
-      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .venture:hover .venture__name { transform: translateX(0.15em); }
-    .venture__link, .client__link { color: inherit; text-decoration: none; }
-    .venture__link::after, .client__link::after {
-      content: "\2197"; display: inline-block; margin-left: 0.25em;
-      font-size: 0.4em; vertical-align: super; color: var(--ink-55);
-      transition: color 0.3s, transform 0.3s;
-    }
-    .client__link::after { font-size: 0.7em; }
-    .venture__link:hover::after, .client__link:hover::after,
-    .venture__link:focus-visible::after, .client__link:focus-visible::after { color: var(--ink); transform: translate(0.1em, -0.1em); }
-    .venture__desc {
-      margin-top: 1rem;
-      font-family: var(--font-sub);
-      font-weight: 300;
-      font-size: clamp(0.85rem, 1.2vw, 1rem);
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--ink-55);
-    }
-
-    /* ===== Consulting ===== */
-    .consulting__line {
-      font-size: clamp(2.2rem, 7vw, 7.5rem);
-      line-height: 0.98;
-      margin-bottom: clamp(4rem, 10vh, 8rem);
-      max-width: 9em;
-      text-wrap: balance;
-    }
-    .clients { list-style: none; }
-    .client {
-      display: grid;
-      grid-template-columns: minmax(14rem, 1fr) 2fr;
-      gap: 0.75rem 4rem;
-      padding: clamp(1.75rem, 3.5vh, 2.5rem) 0;
-      border-top: 1px solid var(--line);
-      align-items: baseline;
-    }
-    .client:last-child { border-bottom: 1px solid var(--line); }
-    .client__name {
-      font-family: var(--font-sub);
-      font-weight: 500;
-      font-size: clamp(1.1rem, 2vw, 1.6rem);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--ink-55);
-      transition: color 0.3s;
-    }
-    .client:hover .client__name { color: var(--ink); }
-    .client__scope {
-      font-family: var(--font-body);
-      font-size: 0.88rem;
-      line-height: 1.7;
-      color: var(--ink-55);
-    }
-    @media (max-width: 640px) {
-      .client { grid-template-columns: 1fr; gap: 0.4rem; }
-    }
-    .case {
-      display: block;
-      margin-top: clamp(4rem, 10vh, 7rem);
-      padding: clamp(2.5rem, 6vh, 4rem) 0;
-      border-top: 1px solid var(--line-2);
-      border-bottom: 1px solid var(--line-2);
-      color: var(--ink);
-      text-decoration: none;
-    }
-    .case__label {
       font-family: var(--font-sub);
       font-weight: 400;
       font-size: 0.72rem;
       letter-spacing: 0.45em;
       text-transform: uppercase;
       color: var(--ink-35);
+      margin-bottom: 1.6rem;
     }
-    .case__line {
-      margin-top: 1.25rem;
-      font-size: clamp(1.9rem, 5.5vw, 5rem);
-      line-height: 0.98;
-      max-width: 14em;
-      text-wrap: balance;
-    }
-    .case__sub {
-      margin-top: 1.5rem;
-      max-width: 40rem;
-      font-family: var(--font-body);
-      font-size: 0.95rem;
-      line-height: 1.7;
+    .lede {
+      max-width: 36rem;
+      margin-top: 2rem;
+      font-size: clamp(1rem, 1.3vw, 1.125rem);
+      line-height: 1.75;
       color: var(--ink-55);
     }
-    .case__more {
-      display: inline-block;
-      margin-top: 2rem;
-      font-family: var(--font-sub);
-      font-weight: 300;
-      font-size: 0.85rem;
-      letter-spacing: 0.25em;
-      text-transform: uppercase;
+    .lede strong { color: var(--ink); font-weight: 500; }
+
+    /* ===== Buttons: one primary, one text link ===== */
+    .btn-book {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 3.25rem; padding: 0.9rem 2rem;
+      border: 1px solid var(--ink); background: transparent; color: var(--ink);
+      text-decoration: none; cursor: pointer;
+      font-family: var(--font-sub); font-weight: 500; font-size: 0.9rem;
+      letter-spacing: 0.3em; text-transform: uppercase;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.12s ease;
+    }
+    .btn-book:hover, .btn-book:focus-visible { background: var(--ink); color: var(--navy-0); }
+    .btn-book:active { transform: translateY(1px) scale(0.99); }
+    .btn-book--sm { min-height: 2.75rem; padding: 0.55rem 1.1rem; font-size: 0.75rem; letter-spacing: 0.25em; }
+    .link-u {
+      display: inline-flex; align-items: center; min-height: 2.75rem;
+      font-family: var(--font-sub); font-weight: 400; font-size: 0.82rem;
+      letter-spacing: 0.25em; text-transform: uppercase; text-decoration: none;
       color: var(--ink-70);
-      padding-bottom: 0.3rem;
-      background: linear-gradient(var(--ink), var(--ink)) no-repeat left bottom / 100% 1px;
-      transition: color 0.3s, background-size 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      background: linear-gradient(var(--ink), var(--ink)) no-repeat left calc(50% + 0.85em) / 100% 1px;
+      transition: color 0.3s, background-size 0.4s var(--ease);
     }
-    .case:hover .case__more { color: var(--ink); background-size: 0% 1px; }
-    .prices { padding: clamp(2.5rem, 6vh, 4rem) 0; border-bottom: 1px solid var(--line-2); }
-    .prices__list { list-style: none; margin-top: 2rem; padding: 0; max-width: 56rem; }
+    .link-u:hover { color: var(--ink); background-size: 0% 1px; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; margin-top: 2.5rem; }
+    @media (max-width: 560px) { .actions .btn-book, .form .btn-book { width: 100%; } }
+    .fine {
+      margin-top: 1.25rem;
+      font-family: var(--font-sub); font-weight: 400; font-size: 0.8rem;
+      letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-55);
+    }
+
+    /* ===== Nav ===== */
+    .nav {
+      position: fixed; inset: 0 0 auto 0; z-index: 100;
+      height: var(--nav-h);
+      display: flex; justify-content: space-between; align-items: center; gap: 1.5rem;
+      padding: 0 var(--pad);
+      background: var(--navy-0);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav__logo {
+      display: inline-flex; align-items: center; min-height: 2.75rem;
+      font-family: var(--font-sub); font-weight: 500; font-size: 0.85rem;
+      letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--ink); text-decoration: none; white-space: nowrap;
+    }
+    .nav__links { display: flex; align-items: center; gap: 2.25rem; }
+    .nav__links a:not(.btn-book) {
+      display: inline-flex; align-items: center; min-height: 2.75rem;
+      font-family: var(--font-sub); font-weight: 400; font-size: 0.75rem;
+      letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--ink-55); text-decoration: none;
+      transition: color 0.3s;
+    }
+    .nav__links a:not(.btn-book):hover { color: var(--ink); }
+    @media (max-width: 860px) {
+      .nav__links a:not(.btn-book) { display: none; }
+    }
+    @media (max-width: 420px) { .nav-long { display: none; } }
+
+    /* ===== Sections ===== */
+    .sec { padding: var(--sec-y) var(--pad); }
+    .sec--panel { background: var(--navy-1); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .sec + .sec:not(.sec--panel) { border-top: 1px solid var(--line); }
+    .sec--panel + .sec { border-top: 0; }
+    .split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+      gap: clamp(3rem, 6vw, 6.5rem);
+      align-items: start;
+    }
+    @media (max-width: 1100px) { .split { grid-template-columns: 1fr; } }
+    .split .h-lg { font-size: clamp(2rem, 3.8vw, 4rem); }
+    #the-pass .split { grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); }
+    @media (min-width: 1101px) {
+      #the-pass .pd-wrap { margin-right: calc(-1 * var(--pad)); }
+      #the-pass .pd__pause { margin-right: var(--pad); }
+    }
+    @media (max-width: 1100px) { #the-pass .split { grid-template-columns: 1fr; } }
+
+    /* ===== Hero ===== */
+    .hero {
+      min-height: 100svh;
+      display: flex; flex-direction: column;
+      padding: calc(var(--nav-h) + 3rem) var(--pad) 1.5rem;
+    }
+    .hero__main { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding-bottom: 3rem; }
+    .hero .eyebrow { margin-bottom: clamp(1.25rem, 3vh, 2.25rem); letter-spacing: 0.5em; margin-right: -0.5em; }
+    @media (max-width: 480px) { .hero .eyebrow { letter-spacing: 0.3em; margin-right: -0.3em; } }
+    .hero__title { font-size: clamp(3rem, 9.6vw, 13rem); line-height: 0.95; }
+    .hero__line {
+      max-width: 40rem; margin-top: clamp(1.75rem, 4vh, 3rem);
+      font-size: clamp(1.1rem, 1.7vw, 1.4rem); line-height: 1.5; color: var(--ink-70);
+    }
+    .hero .actions { justify-content: center; margin-top: 2.25rem; }
+    .hero .fine { margin-top: 1.5rem; }
+    .hero__proof {
+      display: grid; grid-template-columns: auto 1fr auto; gap: 1.5rem; align-items: baseline;
+      padding: 1.4rem 0 2.75rem;
+      border-top: 1px solid var(--line);
+      text-decoration: none; color: var(--ink-55);
+      font-size: 0.95rem;
+      transition: color 0.3s;
+    }
+    .hero__proof:hover { color: var(--ink); }
+    .hero__proof .eyebrow { margin: 0; }
+    .hero__proof span:last-child { font-family: var(--font-sub); letter-spacing: 0.25em; text-transform: uppercase; font-size: 0.75rem; color: var(--ink-70); white-space: nowrap; }
+    @media (max-width: 720px) {
+      .hero__proof { grid-template-columns: 1fr; gap: 0.5rem; text-align: left; }
+    }
+
+    /* Hero entrance: once, on load. Content is visible without JS and under reduced motion. */
+    @keyframes enter { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: no-preference) {
+      .js [data-enter] .hero__main > * { animation: enter 0.9s var(--ease) both; }
+      .js [data-enter] .hero__main > *:nth-child(2) { animation-delay: 0.08s; }
+      .js [data-enter] .hero__main > *:nth-child(3) { animation-delay: 0.22s; }
+      .js [data-enter] .hero__main > *:nth-child(4) { animation-delay: 0.32s; }
+      .js [data-enter] .hero__main > *:nth-child(5) { animation-delay: 0.4s; }
+      .js [data-enter] .hero__proof { animation: enter 0.9s var(--ease) 0.5s both; }
+    }
+
+    /* ===== The Pass ===== */
+    .facts { list-style: none; margin-top: 2.5rem; max-width: 34rem; }
+    .facts li { display: grid; grid-template-columns: 8.5rem 1fr; gap: 1rem; padding: 0.85rem 0; border-top: 1px solid var(--line); align-items: baseline; }
+    .facts li:last-child { border-bottom: 1px solid var(--line); }
+    .facts__k { font-family: var(--font-sub); font-size: 0.75rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--ink-55); }
+    .facts__v { color: var(--ink); font-variant-numeric: tabular-nums; }
+    @media (max-width: 420px) { .facts li { grid-template-columns: 1fr; gap: 0.2rem; } }
+
+    /* ===== Case study: catering sales by month, drawn to scale ===== */
+    .chart { list-style: none; }
+    .chart li { display: grid; grid-template-columns: 6.5rem 1fr 6rem; gap: 1.25rem; align-items: center; padding: 1.15rem 0; border-top: 1px solid var(--line); }
+    .chart li:last-child { border-bottom: 1px solid var(--line); }
+    .chart__m { font-family: var(--font-sub); font-size: 0.8rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--ink-55); }
+    .chart__bar { height: 0.7rem; background: rgba(244, 241, 234, 0.28); transform-origin: left center; width: var(--w); min-width: 3px; }
+    .chart li:last-child .chart__bar { background: var(--ink); }
+    .chart__v { font-family: var(--font-sub); font-size: 1rem; letter-spacing: 0.04em; text-align: right; font-variant-numeric: tabular-nums; color: var(--ink-70); }
+    .chart li:last-child .chart__v { color: var(--ink); }
+    .chart__src { margin-top: 1rem; font-family: var(--font-sub); font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-35); }
+    @media (max-width: 520px) { .chart li { grid-template-columns: 5.75rem 1fr 4.25rem; gap: 0.75rem; } .chart__m { letter-spacing: 0.12em; } }
+
+    /* ===== The menu, as a price list ===== */
+    .prices { list-style: none; margin-top: 3rem; border-bottom: 1px solid var(--line); }
     .prices__row {
-      display: grid; grid-template-columns: 11rem 1fr auto; gap: 1.5rem; align-items: baseline;
-      padding: 0.9rem 0; border-top: 1px solid var(--line);
+      display: grid; grid-template-columns: 12rem 1fr auto; gap: 1.5rem; align-items: baseline;
+      padding: 1.1rem 0; border-top: 1px solid var(--line);
     }
-    .prices__name { font-family: var(--font-sub); font-weight: 400; font-size: 0.95rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); }
-    .prices__what { font-family: var(--font-body); font-size: 0.92rem; color: var(--ink-55); }
-    .prices__cost { font-family: var(--font-sub); font-weight: 300; font-size: 0.95rem; letter-spacing: 0.04em; color: var(--ink-70); white-space: nowrap; text-align: right; }
-    .prices__note { margin-top: 1.25rem; font-family: var(--font-body); font-size: 0.85rem; color: var(--ink-35); max-width: 40rem; }
-    .prices .case__more { color: var(--ink-70); text-decoration: none; }
-    .prices .case__more:hover { color: var(--ink); background-size: 0% 1px; }
-    .prices__links { margin-top: 1.25rem; font-family: var(--font-sub); font-weight: 300; font-size: 0.8rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-35); }
-    .prices__links a { color: var(--ink-55); text-decoration: none; border-bottom: 1px solid var(--line); transition: color 0.3s; }
-    .prices__links a:hover { color: var(--ink); }
-    @media (max-width: 640px) {
-      .prices__row { grid-template-columns: 1fr auto; gap: 0.3rem 1rem; }
+    .prices__row--lead .prices__name, .prices__row--lead .prices__cost { color: var(--ink); }
+    .prices__name { font-family: var(--font-sub); font-weight: 400; font-size: 1rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); }
+    .prices__what { color: var(--ink-55); font-size: 0.98rem; }
+    .prices__what em { font-style: normal; color: var(--ink); }
+    .prices__cost { font-family: var(--font-sub); font-weight: 400; font-size: 1rem; letter-spacing: 0.04em; color: var(--ink-70); white-space: nowrap; text-align: right; font-variant-numeric: tabular-nums; }
+    .prices__note { margin-top: 1.5rem; max-width: 44rem; font-size: 0.92rem; color: var(--ink-55); }
+    @media (max-width: 680px) {
+      .prices__row { grid-template-columns: 1fr auto; gap: 0.35rem 1rem; }
       .prices__what { grid-column: 1 / -1; grid-row: 2; }
     }
 
-    /* ===== Talent pool ===== */
-    .talent {
-      min-height: 100svh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      padding: 8rem var(--pad);
-      background: var(--navy-1);
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
+    /* ===== What we do ===== */
+    .disciplines { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: clamp(2rem, 3.5vw, 3.5rem); margin-top: clamp(3.5rem, 8vh, 6rem); }
+    .disciplines li { border-top: 1px solid var(--line); padding-top: 1.5rem; }
+    .disciplines h3 { font-family: var(--font-display); font-weight: 800; font-variation-settings: "wdth" 112; font-size: clamp(0.95rem, 1.2vw, 1.1rem); letter-spacing: 0.02em; text-transform: uppercase; }
+    .disciplines p { margin-top: 0.75rem; font-size: 0.9rem; line-height: 1.7; color: var(--ink-55); }
+    .proof { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(2rem, 3.5vw, 3.5rem); margin-top: clamp(3rem, 7vh, 5rem); }
+    .proof li { border-top: 1px solid var(--line); padding-top: 1.5rem; }
+    .proof__num { display: block; font-size: clamp(2.1rem, 3.4vw, 3.1rem); line-height: 1; }
+    .proof__label { display: block; margin-top: 0.9rem; font-size: 0.88rem; line-height: 1.65; color: var(--ink-55); }
+    @media (max-width: 1180px) { .disciplines { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 900px) { .disciplines, .proof { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .disciplines, .proof { grid-template-columns: 1fr; gap: 2rem; } }
+
+    /* ===== Names ===== */
+    .names {
+      display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
+      gap: 1.1rem clamp(2rem, 4vw, 3.5rem);
+      padding: clamp(3rem, 7vh, 5rem) var(--pad);
+      border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+      list-style: none;
     }
-    .talent .eyebrow { margin-bottom: clamp(1.5rem, 3vh, 2.5rem); }
-    .talent__line {
-      font-size: clamp(2rem, 7.5vw, 8.5rem);
-      line-height: 0.98;
-      max-width: min(9em, 100%);
-      text-wrap: balance;
+    .names li {
+      font-family: var(--font-sub); font-weight: 400; font-size: clamp(0.9rem, 1.4vw, 1.2rem);
+      letter-spacing: 0.28em; text-transform: uppercase; white-space: nowrap; color: var(--ink-35);
     }
-    .talent__sub {
-      max-width: 38rem;
-      margin-top: 2.5rem;
-      font-family: var(--font-sub);
-      font-weight: 300;
-      font-size: clamp(0.95rem, 1.4vw, 1.15rem);
-      letter-spacing: 0.06em;
-      line-height: 1.8;
-      color: var(--ink-55);
-    }
-    .talent__cta {
-      display: inline-block;
-      margin-top: clamp(2.5rem, 6vh, 4rem);
-      font-family: var(--font-sub);
-      font-weight: 300;
-      font-size: clamp(1.2rem, 2.6vw, 2rem);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--ink);
-      text-decoration: none;
-      padding-bottom: 0.4rem;
-      background: linear-gradient(var(--ink), var(--ink)) no-repeat left bottom / 100% 1px;
-      opacity: 0.85;
-      transition: opacity 0.3s, background-size 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .talent__cta:hover { opacity: 1; background-size: 0% 1px; }
+    @media (max-width: 480px) { .names li { white-space: normal; text-align: center; letter-spacing: 0.2em; } }
+
+    /* ===== Ventures ===== */
+    .ventures { list-style: none; margin-top: clamp(3rem, 7vh, 5rem); }
+    .venture { padding: clamp(2.25rem, 5vh, 3.75rem) 0; border-top: 1px solid var(--line); }
+    .venture:last-child { border-bottom: 1px solid var(--line); }
+    .venture__name { font-size: clamp(1.9rem, 5.2vw, 5.25rem); line-height: 1; }
+    .venture__link { text-decoration: none; }
+    .venture__link .ext { position: relative; top: -0.55em; margin-left: 0.15em; }
+    .venture__desc { margin-top: 1rem; font-family: var(--font-sub); font-weight: 300; font-size: clamp(0.85rem, 1.2vw, 1rem); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-55); }
+    .ext { display: inline-block; width: 0.3em; height: 0.3em; margin-top: 0.12em; flex: none; background: currentColor; opacity: 0.6;
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7h10v10'/%3E%3Cpath d='M7 17 17 7'/%3E%3C/svg%3E") center / contain no-repeat;
+              mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7h10v10'/%3E%3Cpath d='M7 17 17 7'/%3E%3C/svg%3E") center / contain no-repeat;
+      transition: opacity 0.3s, transform 0.3s var(--ease); }
+    a:hover > .ext, a:focus-visible > .ext { opacity: 1; transform: translate(0.08em, -0.08em); }
+    .client__link .ext { width: 0.75em; height: 0.75em; margin: 0 0 0 0.3em; vertical-align: 0.1em; }
+    .trackrecord { padding-top: clamp(2.25rem, 5vh, 3.25rem); }
+    .trackrecord__list { margin-top: 1rem; font-family: var(--font-sub); font-weight: 300; font-size: clamp(1rem, 1.8vw, 1.4rem); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-55); }
+    .trackrecord__note { margin-top: 0.9rem; max-width: 34rem; font-size: 0.9rem; line-height: 1.7; color: var(--ink-55); }
+
+    /* ===== Selected work ===== */
+    .clients { list-style: none; margin-top: clamp(3rem, 7vh, 5rem); }
+    .client { display: grid; grid-template-columns: minmax(14rem, 1fr) 2fr; gap: 0.75rem 4rem; padding: clamp(1.6rem, 3.2vh, 2.3rem) 0; border-top: 1px solid var(--line); align-items: baseline; }
+    .client:last-child { border-bottom: 1px solid var(--line); }
+    .client__name { font-family: var(--font-sub); font-weight: 500; font-size: clamp(1.1rem, 1.9vw, 1.5rem); letter-spacing: 0.08em; text-transform: uppercase; }
+    .client__link { text-decoration: none; }
+    .client__scope { font-size: 0.92rem; line-height: 1.7; color: var(--ink-55); }
+    @media (max-width: 640px) { .client { grid-template-columns: 1fr; gap: 0.4rem; } }
 
     /* ===== Contact ===== */
-    .contact {
-      min-height: 100svh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 8rem var(--pad) 6rem;
-    }
-    .contact__line {
-      font-size: clamp(2.6rem, 8.5vw, 9.5rem);
-      line-height: 0.95;
-      max-width: 8em;
-      text-wrap: balance;
-    }
-    .contact__email {
-      display: inline-block;
-      width: fit-content;
-      margin-top: clamp(2.5rem, 6vh, 4.5rem);
-      font-family: var(--font-sub);
-      font-weight: 300;
-      font-size: clamp(1.1rem, 2.4vw, 1.9rem);
-      letter-spacing: 0.1em;
-      color: var(--ink);
-      text-decoration: none;
-      border-bottom: 1px solid var(--ink-35);
-      padding-bottom: 0.4rem;
+    .contact__line { font-size: clamp(2.6rem, 8vw, 8.5rem); line-height: 0.95; max-width: 8em; }
+    .form { margin-top: clamp(2.5rem, 6vh, 3.5rem); max-width: 46rem; display: grid; gap: clamp(1.25rem, 3vh, 1.75rem); }
+    .form__row { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.25rem, 3vw, 2rem); }
+    @media (max-width: 640px) { .form__row { grid-template-columns: 1fr; } }
+    .field { display: block; }
+    .field > span { display: block; margin-bottom: 0.5rem; font-family: var(--font-sub); font-weight: 400; font-size: 0.78rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-55); }
+    .field input, .field select, .field textarea {
+      width: 100%; min-height: 2.9rem;
+      background: transparent; border: 0; border-bottom: 1px solid var(--line-2); border-radius: 0;
+      padding: 0.55rem 0 0.7rem;
+      color: var(--ink); font-family: var(--font-body); font-size: 1rem; line-height: 1.5;
       transition: border-color 0.3s;
+      -webkit-appearance: none; appearance: none;
     }
-    .contact__email:hover { border-color: var(--ink); }
+    .field select {
+      cursor: pointer; padding-right: 1.75rem;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F4F1EA' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 0.1rem center / 1rem;
+    }
+    .field textarea { resize: vertical; min-height: 5.5rem; }
+    .field select option { background: var(--navy-0); color: var(--ink); }
+    .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-bottom-color: var(--ink); }
+    .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+    .form .btn-book { justify-self: start; margin-top: 0.5rem; }
+    .form .btn-book:disabled { opacity: 0.45; cursor: default; background: transparent; color: var(--ink); }
+    .form__status { font-family: var(--font-sub); font-weight: 400; font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-55); min-height: 1.2rem; }
+    .form__status[data-state="error"] { color: var(--ink); text-decoration: underline; text-underline-offset: 0.3em; }
+    .contact__fallback { margin-top: 2.5rem; font-family: var(--font-sub); font-weight: 400; font-size: 0.8rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-55); }
+
+    /* ===== Talent ===== */
 
     /* ===== Footer ===== */
     .footer {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem 2.5rem;
-      padding: 2.25rem var(--pad);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem 2.5rem;
+      padding: 1.75rem var(--pad);
       border-top: 1px solid var(--line);
-      font-family: var(--font-sub);
-      font-weight: 300;
-      font-size: 0.7rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--ink-35);
-    }
-    .footer__founder { color: var(--ink-55); }
-    .footer__social a {
-      color: var(--ink-35);
-      text-decoration: none;
-      margin-left: 1.75rem;
-      transition: color 0.3s;
-    }
-    .footer__social a:hover { color: var(--ink); }
-
-    /* ===== Proof strip — same 5-column grid and rule rhythm as the disciplines above ===== */
-    .proof {
-      list-style: none;
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: clamp(2rem, 4vw, 4rem);
-      margin-top: clamp(4rem, 9vh, 7rem);
-    }
-    .proof__item {
-      border-top: 1px solid var(--line);
-      padding-top: 1.5rem;
-    }
-    .proof__num {
-      display: block;
-      font-family: var(--font-display);
-      font-weight: 900;
-      font-variation-settings: "wdth" 112;
-      font-size: clamp(2.1rem, 3.4vw, 3.1rem);
-      line-height: 1;
-      letter-spacing: -0.02em;
-    }
-    .proof__unit {
-      display: block;
-      margin-top: 0.7rem;
-      font-family: var(--font-sub);
-      font-weight: 400;
-      font-size: 0.7rem;
-      letter-spacing: 0.3em;
-      text-transform: uppercase;
-      color: var(--ink-35);
-    }
-    .proof__label {
-      display: block;
-      margin-top: 0.9rem;
-      font-family: var(--font-body);
-      font-size: 0.84rem;
-      line-height: 1.65;
+      font-family: var(--font-sub); font-weight: 400; font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
       color: var(--ink-55);
     }
-    @media (max-width: 1180px) { .proof { grid-template-columns: repeat(3, 1fr); } }
-    @media (max-width: 900px)  { .proof { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 560px)  { .proof { grid-template-columns: 1fr; gap: 2rem; } }
-
-    /* ===== Track record (closed / pre-studio ventures) ===== */
-    .trackrecord {
-      /* .venture:last-child already draws the rule above — no second hairline */
-      padding-top: clamp(2.5rem, 5vh, 3.5rem);
-    }
-    .trackrecord__label {
-      font-family: var(--font-sub);
-      font-weight: 400;
-      font-size: 0.7rem;
-      letter-spacing: 0.45em;
-      text-transform: uppercase;
-      color: var(--ink-35);
-    }
-    .trackrecord__list {
-      margin-top: 1.25rem;
-      font-family: var(--font-sub);
-      font-weight: 300;
-      font-size: clamp(1rem, 1.9vw, 1.5rem);
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--ink-55);
-      line-height: 1.6;
-    }
-    .trackrecord__note {
-      margin-top: 0.9rem;
-      font-family: var(--font-body);
-      font-size: 0.85rem;
-      color: var(--ink-35);
-      max-width: 32rem;
-      line-height: 1.7;
-    }
-
-    /* ===== Lead form ===== */
-    .form {
-      margin-top: clamp(2.5rem, 6vh, 4rem);
-      max-width: 46rem;
-      display: grid;
-      gap: clamp(1.25rem, 3vh, 1.9rem);
-    }
-    .form__row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: clamp(1.25rem, 3vw, 2rem);
-    }
-    @media (max-width: 640px) { .form__row { grid-template-columns: 1fr; } }
-    .field { display: block; }
-    .field > span {
-      display: block;
-      margin-bottom: 0.6rem;
-      font-family: var(--font-sub);
-      font-weight: 300;
-      font-size: 0.82rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--ink-55);
-    }
-    .field input,
-    .field select,
-    .field textarea {
-      width: 100%;
-      background: transparent;
-      border: 0;
-      border-bottom: 1px solid var(--line);
-      border-radius: 0;
-      padding: 0.55rem 0 0.7rem;
-      color: var(--ink);
-      font-family: var(--font-body);
-      font-size: 1rem;
-      line-height: 1.5;
-      transition: border-color 0.3s;
-      -webkit-appearance: none;
-      appearance: none;
-    }
-    .field textarea { resize: vertical; min-height: 5.5rem; }
-    .field select { cursor: pointer; }
-    .field select option { background: var(--navy-0); color: var(--ink); }
-    .field input:focus,
-    .field select:focus,
-    .field textarea:focus {
-      outline: none;
-      border-bottom-color: var(--ink);
-    }
-    .field input::placeholder,
-    .field textarea::placeholder { color: var(--ink-35); }
-    /* honeypot — never shown to a human, catches the bots that fill everything */
-    .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
-    .form__submit {
-      justify-self: start;
-      margin-top: 0.75rem;
-      background: transparent;
-      border: 1px solid var(--ink-35);
-      color: var(--ink);
-      cursor: pointer;
-      font-family: var(--font-sub);
-      font-weight: 300;
-      font-size: clamp(0.85rem, 1.5vw, 1.05rem);
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      padding: 1rem 2.25rem;
-      transition: background 0.3s, color 0.3s, border-color 0.3s, opacity 0.3s;
-    }
-    .form__submit:hover:not(:disabled) { background: var(--ink); color: var(--navy-0); border-color: var(--ink); }
-    .form__submit:disabled { opacity: 0.45; cursor: default; }
-    .form__status {
-      font-family: var(--font-sub);
-      font-weight: 300;
-      font-size: 0.85rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--ink-55);
-      min-height: 1.2rem;
-    }
-    .form__status[data-state="error"] { color: var(--ink); text-decoration: underline; text-underline-offset: 0.3em; }
-    .contact__fallback {
-      margin-top: clamp(2.5rem, 5vh, 3.5rem);
-      font-family: var(--font-sub);
-      font-weight: 300;
-      font-size: 0.8rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--ink-35);
-    }
-    .contact__fallback a { color: var(--ink-55); text-decoration: none; border-bottom: 1px solid var(--line); }
-    .contact__fallback a:hover { color: var(--ink); }
-
-    p { text-wrap: pretty; }
-
-    /* ===== Panels: lifted navy + hairlines (brand: no light sections) ===== */
-    .statement--panel, .section--panel, .whatwedo, .talent {
-      background: var(--navy-1);
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-    }
-
-    /* ===== Hero call to action ===== */
-    .hero__cta { margin-top: clamp(2rem, 5vh, 3.5rem); display: flex; flex-direction: column; align-items: center; gap: 1rem; }
-    .hero__line { max-width: 32rem; font-family: var(--font-body); font-size: clamp(1rem, 1.5vw, 1.2rem); line-height: 1.6; color: var(--ink-70); text-align: center; }
-    .btn-book {
-      display: inline-flex; align-items: center; justify-content: center; min-height: 3.25rem;
-      padding: 0.9rem 2rem; border: 1px solid var(--ink); color: var(--ink); text-decoration: none;
-      font-family: var(--font-sub); font-weight: 500; font-size: 0.9rem; letter-spacing: 0.3em; text-transform: uppercase;
-      transition: background-color 0.2s ease, color 0.2s ease;
-    }
-    .btn-book:hover, .btn-book:focus-visible { background: var(--ink); color: var(--navy-0); }
-    .hero__guarantee { font-family: var(--font-sub); font-size: 0.85rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink-55); text-align: center; }
-    .nav__links a.nav__book { color: var(--ink); border-bottom: 1px solid var(--ink); }
-    .offer__facts { list-style: none; margin: 2.5rem 0 0; padding: 0; max-width: 40rem; }
-    .offer__facts li { display: grid; grid-template-columns: 8rem 1fr; gap: 1rem; padding: 0.9rem 0; border-top: 1px solid var(--line); }
-    .offer__facts li:last-child { border-bottom: 1px solid var(--line); }
-    .offer__k { font-family: var(--font-sub); font-size: 0.8rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--ink-55); }
-    .offer__v { font-family: var(--font-body); color: var(--ink); }
-    .prices__cta { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem; margin-top: 1.5rem; }
+    .footer nav { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+    .footer a { display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; min-width: 2.75rem; text-decoration: none; color: var(--ink-55); transition: color 0.3s; }
+    .footer a:hover { color: var(--ink); }
   </style>
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
 
-  <!-- ===== NAV ===== -->
   <header class="nav">
     <a class="nav__logo" href="#top">Stanzi&nbsp;Studio</a>
-    <nav class="nav__links">
-      <a href="#ventures">Ventures</a>
-      <a href="#work">Work</a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="#the-pass">The Pass</a>
       <a href="/catering/">Case Study</a>
       <a href="/menu/">Menu</a>
-      <a class="nav__book js-book" href="#contact">Book a call</a>
+      <a href="#work">Work</a>
+      <a class="btn-book btn-book--sm js-book" href="#contact"><span>Book a <span class="nav-long">15-min </span>call</span></a>
     </nav>
   </header>
 
-  <main id="top">
+  <main id="main">
 
-    <!-- ===== HERO — wordmark, single line ===== -->
-    <section class="hero" aria-label="Stanzi Studio">
-      <h1 class="hero__title display reveal">Stanzi Studio</h1>
-      <p class="hero__sub reveal">Systems Architecture · Miami</p>
-      <div class="hero__cta reveal">
-        <p class="hero__line">We build the systems that run restaurants and caterers. Every catering inquiry answered in minutes.</p>
+    <!-- Hero: the wordmark, what we build, one action, one sourced fact -->
+    <section class="hero" id="top" aria-label="Stanzi Studio" data-enter>
+      <div class="hero__main">
+        <p class="eyebrow">Systems Architecture &middot; Miami</p>
+        <h1 class="hero__title display">Stanzi Studio</h1>
+        <p class="hero__line">We build the systems that run restaurants and caterers. The first one answers every catering inquiry from your own inbox, in minutes.</p>
+        <div class="actions">
+          <a class="btn-book js-book" href="#contact">Book a 15-min call</a>
+          <a class="link-u" href="#the-pass">Watch it answer one</a>
+        </div>
+        <p class="fine">The Pass &middot; live in 14 days or your first month is free</p>
+      </div>
+      <a class="hero__proof" href="/catering/">
+        <span class="eyebrow">Case Study</span>
+        <span>Catering sales at our own restaurant grew more than 1,800% from June to September 2026.</span>
+        <span>Read it</span>
+      </a>
+    </section>
+
+    <!-- The Pass: the offer, with the product shown working -->
+    <section class="sec sec--panel" id="the-pass" aria-labelledby="pass-h">
+      <div class="split">
+        <div>
+          <p class="eyebrow">The Pass &middot; For restaurants that cater</p>
+          <h2 class="h-lg display" id="pass-h">One desk answers every catering inquiry in&nbsp;minutes.</h2>
+          <p class="lede">Most catering jobs go to whoever answers first. The Pass replies from your own email at 11pm on a Sunday, asks for the date, the headcount and the budget, and follows up when people stop replying. <strong>Every quote waits for your OK.</strong> One extra event a month pays for it.</p>
+          <ul class="facts">
+            <li><span class="facts__k">Price</span><span class="facts__v">$1,500 setup + $500/mo</span></li>
+            <li><span class="facts__k">Guarantee</span><span class="facts__v">Live in 14 days or your first month is free</span></li>
+            <li><span class="facts__k">Your time</span><span class="facts__v">About an hour, spread over the setup</span></li>
+            <li><span class="facts__k">Exit</span><span class="facts__v">Month to month, 30 days' notice</span></li>
+          </ul>
+          <div class="actions">
+            <a class="btn-book js-book" href="#contact">Book a 15-min call</a>
+            <a class="link-u" href="/catering-inquiry-automation/">How The Pass works</a>
+          </div>
+        </div>
+        <div class="pd-wrap">
+          <figure class="pd" data-pass-demo role="img" aria-label="Example of The Pass at work. A catering inquiry for 40 people arrives Sunday at 11:04 PM. A reply goes out from the restaurant's inbox at 11:06 PM. The owner approves a $1,080 quote Monday morning, and the lunch is booked for Friday, December 18.">
+            <div class="pd__stage ss-stage" aria-hidden="true">
+              <div class="pd__win ss-window">
+                <div class="pd__bar"><span class="pd__lights"><i></i><i></i><i></i></span><span class="pd__addr">catering@yourrestaurant.com</span></div>
+                <div class="pd__body">
+                  <div class="pd__list">
+                    <div class="pd__folder"><span>Catering</span><span>Sun</span></div>
+                    <div class="pd__newrow"><div><div class="pd__row pd__row--sel"><span class="pd__unread"></span><div class="pd__from">Carolina R.<time>11:04 PM</time></div><div class="pd__subj">Office lunch, 40 people</div></div></div></div>
+                    <div class="pd__row"><div class="pd__bars"><b style="width:64%"></b><b style="width:86%"></b></div></div>
+                    <div class="pd__row"><div class="pd__bars"><b style="width:52%"></b><b style="width:74%"></b></div></div>
+                    <div class="pd__row"><div class="pd__bars"><b style="width:70%"></b><b style="width:58%"></b></div></div>
+                    <div class="pd__row"><div class="pd__bars"><b style="width:46%"></b><b style="width:80%"></b></div></div>
+                  </div>
+                  <div class="pd__pane">
+                    <div class="pd__idle"><b style="width:38%"></b><b style="width:88%"></b><b style="width:74%"></b><b style="width:81%"></b><b style="width:52%"></b></div>
+                    <div class="pd__msg">
+                      <div class="pd__meta"><span class="pd__av">CR</span><div><div class="pd__name">Carolina Restrepo</div><div class="pd__time">Sun 11:04 PM</div></div></div>
+                      <p class="pd__text">Hi, we need lunch for about 40 people at our Brickell office on Friday the 18th. What would that cost?</p>
+                    </div>
+                    <div class="pd__writing">Writing a reply&hellip;</div>
+                    <div class="pd__reply">
+                      <div class="pd__meta"><span class="pd__av pd__av--you">You</span><div><div class="pd__name">You</div><div class="pd__time">Sun 11:06 PM</div></div><span class="pd__badge">Replied in 2 min</span></div>
+                      <p class="pd__text" data-stream>Thanks, Carolina. Friday the 18th is open. Is that 40 people at noon, delivered to the office, and is there a per-person budget we should work to? You'll have a quote first thing tomorrow.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="pd__quote">
+                <div class="pd__qhead"><span>Quote for your OK</span><span>Mon 7:40 AM</span></div>
+                <div class="pd__qline"><span>Lunch &middot; 40 guests</span><strong>$1,080</strong></div>
+                <div class="pd__qsub">Fri, Dec 18 &middot; noon &middot; delivered</div>
+                <div class="pd__approve"><span class="pd__lab-wait">Approve and send</span><span class="pd__done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Sent to Carolina</span></div>
+              </div>
+              <div class="pd__chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></svg><strong>Booked</strong><span>Fri, Dec 18 &middot; 12:00 PM</span></div>
+            </div>
+          </figure>
+          <button class="pd__pause" type="button" aria-pressed="false" hidden>Pause</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Proof: the case study, drawn to scale -->
+    <section class="sec" id="case" aria-labelledby="case-h">
+      <div class="split">
+        <div>
+          <p class="eyebrow">Case Study &middot; Catering</p>
+          <h2 class="h-lg display" id="case-h">Catering up more than 1,800% in four&nbsp;months.</h2>
+          <p class="lede">Our own two-location restaurant in Miami, June to September 2026. Search pages brought the inquiries in. Same-day replies closed them. The case study lists the five changes in order, and the one thing we'd skip next time.</p>
+          <div class="actions"><a class="link-u" href="/catering/">Read the case study</a></div>
+        </div>
+        <div>
+          <ol class="chart" aria-label="Monthly catering sales against June 2026">
+            <li><span class="chart__m">June</span><span class="chart__bar" style="--w:5.2%"></span><span class="chart__v">Baseline</span></li>
+            <li><span class="chart__m">July</span><span class="chart__bar" style="--w:4.1%"></span><span class="chart__v">&minus;21%</span></li>
+            <li><span class="chart__m">August</span><span class="chart__bar" style="--w:31.2%"></span><span class="chart__v">+504%</span></li>
+            <li><span class="chart__m">September</span><span class="chart__bar" style="--w:100%"></span><span class="chart__v">+1,838%</span></li>
+          </ol>
+          <p class="chart__src">Source: the restaurant's catering POS &middot; bars to scale</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- The menu: every price, fixed -->
+    <section class="sec sec--panel" id="menu" aria-labelledby="menu-h">
+      <p class="eyebrow">The Menu &middot; For restaurants that cater</p>
+      <h2 class="h-lg display" id="menu-h">Eight services, fixed&nbsp;prices.</h2>
+      <ul class="prices">
+        <li class="prices__row prices__row--lead"><span class="prices__name">The Pass</span><span class="prices__what">Every catering inquiry answered in minutes. <em>Live in 14 days or your first month is free.</em></span><span class="prices__cost">$1,500 + $500/mo</span></li>
+        <li class="prices__row"><span class="prices__name">Full House</span><span class="prices__what">Catering search pages that rank</span><span class="prices__cost">$1,500 + $750/mo</span></li>
+        <li class="prices__row"><span class="prices__name">Front of House</span><span class="prices__what">Every review answered, the bad ones escalated</span><span class="prices__cost">$750 + $200/mo</span></li>
+        <li class="prices__row"><span class="prices__name">The Close</span><span class="prices__what">Yesterday's P&amp;L in your inbox by 7am</span><span class="prices__cost">$2,500 + $400/mo</span></li>
+        <li class="prices__row"><span class="prices__name">Word of Mouth</span><span class="prices__what">Recommended by ChatGPT, Gemini and Perplexity</span><span class="prices__cost">$2,000 + $1,000/mo</span></li>
+        <li class="prices__row"><span class="prices__name">The Walk-In</span><span class="prices__what">Every vendor invoice, built into one system</span><span class="prices__cost">$5,000 + $500/mo</span></li>
+        <li class="prices__row"><span class="prices__name">Full Service</span><span class="prices__what">All of it, for groups and caterers</span><span class="prices__cost">$7,500 + $2,000/mo</span></li>
+        <li class="prices__row"><span class="prices__name">Off the Menu</span><span class="prices__what">One automation, quoted after a 15-min call</span><span class="prices__cost">From $2,500</span></li>
+      </ul>
+      <p class="prices__note">Setup, then monthly. Front of House, The Close and The Walk-In are per location. Month to month after setup, with 30 days' notice to leave.</p>
+      <div class="actions">
         <a class="btn-book js-book" href="#contact">Book a 15-min call</a>
-        <p class="hero__guarantee">The Pass &middot; live in 14 days or your first month is free</p>
+        <a class="link-u" href="/menu/">What's in each one</a>
       </div>
     </section>
 
-    <!-- ===== THE PASS: the offer, second screen ===== -->
-    <section class="statement statement--panel offer" id="the-pass" aria-label="The Pass">
-      <p class="eyebrow reveal">The Pass &middot; For restaurants that cater</p>
-      <h2 class="statement__line display reveal">One inbox. Every catering inquiry answered in&nbsp;minutes.</h2>
-      <p class="statement__sub reveal">Most catering leads go to whoever answers first. The Pass replies from your own email in minutes, asks for the date, the headcount and the budget, and follows up with the ones that go quiet. Quotes come to you to approve.</p>
-      <ul class="offer__facts reveal">
-        <li><span class="offer__k">Price</span><span class="offer__v">$1,500 setup + $500/mo</span></li>
-        <li><span class="offer__k">Guarantee</span><span class="offer__v">Live in 14 days or your first month is free</span></li>
-        <li><span class="offer__k">Exit</span><span class="offer__v">Month to month, 30 days' notice</span></li>
-      </ul>
-      <div class="prices__cta reveal"><a class="btn-book js-book" href="#contact">Book a 15-min call</a><a class="case__more" href="/catering-inquiry-automation/">How The Pass works</a></div>
-    </section>
-
-    <!-- ===== TAGLINE STATEMENT ===== -->
-    <section class="statement" aria-label="Tagline">
-      <p class="eyebrow reveal">Stanzi Studio</p>
-      <h2 class="statement__line display reveal">Building the&nbsp;thing that&nbsp;builds the&nbsp;thing.</h2>
-      <p class="statement__sub reveal">
-        Ventures built and managed in-house. Consulting for people
-        who actually operate.
-      </p>
-    </section>
-
-    <!-- ===== WHAT WE DO ===== -->
-    <section class="whatwedo" aria-label="What we do">
-      <p class="eyebrow reveal">What We Do</p>
-      <h2 class="whatwedo__line display reveal">We build businesses, then build the systems that run&nbsp;them.</h2>
+    <!-- The studio -->
+    <section class="sec" aria-labelledby="studio-h">
+      <p class="eyebrow">Stanzi Studio</p>
+      <h2 class="h-xl display" id="studio-h">Building the&nbsp;thing that&nbsp;builds the&nbsp;thing.</h2>
+      <p class="lede">We build businesses, then the systems that run them. Some we own and operate. The rest we build for operators who hire us.</p>
       <ul class="disciplines">
-        <li class="discipline reveal">
-          <h3 class="discipline__label">Ventures</h3>
-          <p class="discipline__desc">We create and launch businesses from zero, in-house.</p>
-        </li>
-        <li class="discipline reveal">
-          <h3 class="discipline__label">Systems &amp; Operations</h3>
-          <p class="discipline__desc">We architect the machine so the business runs without us.</p>
-        </li>
-        <li class="discipline reveal">
-          <h3 class="discipline__label">AI &amp; Automation</h3>
-          <p class="discipline__desc">We put agents and automations on the floor, so the operation runs itself and reports back.</p>
-        </li>
-        <li class="discipline reveal">
-          <h3 class="discipline__label">Brand &amp; Growth</h3>
-          <p class="discipline__desc">We build demand and turn operations into leverage.</p>
-        </li>
-        <li class="discipline reveal">
-          <h3 class="discipline__label">Software</h3>
-          <p class="discipline__desc">We ship the tools that run the operation: Opstable, our restaurant workforce SaaS.</p>
-        </li>
+        <li><h3>Ventures</h3><p>We start businesses from zero and run them in-house.</p></li>
+        <li><h3>Systems &amp; Operations</h3><p>We architect the machine so the business runs without us.</p></li>
+        <li><h3>AI &amp; Automation</h3><p>Agents that answer inquiries and reviews and read invoices, inside rules the owner signs off. <a href="/ai-agents-for-restaurants/">See the agents</a></p></li>
+        <li><h3>Brand &amp; Growth</h3><p>Search pages and reviews that keep a catering calendar full.</p></li>
+        <li><h3>Software</h3><p>Opstable, our restaurant workforce SaaS, runs scheduling and the clock.</p></li>
       </ul>
-
       <ul class="proof">
-        <li class="proof__item reveal">
-          <span class="proof__num display">6&times;</span>
-          <span class="proof__unit">Revenue</span>
-          <span class="proof__label">Weekly, at one location, inside twelve months of systems work.</span>
-        </li>
-        <li class="proof__item reveal">
-          <span class="proof__num display">11</span>
-          <span class="proof__unit">Tools</span>
-          <span class="proof__label">Live on our own AI gateway, so an operator's assistant can read the business directly.</span>
-        </li>
-        <li class="proof__item reveal">
-          <span class="proof__num display">5</span>
-          <span class="proof__unit">Automations</span>
-          <span class="proof__label">Running invoicing, tax and reporting across two restaurants, unattended.</span>
-        </li>
-        <li class="proof__item reveal">
-          <span class="proof__num display">14</span>
-          <span class="proof__unit">Years</span>
-          <span class="proof__label">Opening, operating and fixing hospitality businesses, before we automated any of it.</span>
-        </li>
+        <li><span class="proof__num display">6&times;</span><span class="proof__label">Weekly revenue at one location, inside twelve months of systems work.</span></li>
+        <li><span class="proof__num display">11</span><span class="proof__label">Tools live on our own AI gateway, so an operator's assistant can read the business directly.</span></li>
+        <li><span class="proof__num display">5</span><span class="proof__label">Automations running invoicing, tax and reporting across two restaurants, unattended.</span></li>
+        <li><span class="proof__num display">14</span><span class="proof__label">Years opening, operating and fixing hospitality businesses, before we automated any of it.</span></li>
       </ul>
     </section>
 
-    <!-- ===== NAME MARQUEE — ventures + clients, set as wordmarks ===== -->
-    <section class="marquee" aria-label="Ventures and clients">
-      <div class="marquee__track" id="marqueeTrack">
-        <span class="logo-slot">Stanzione&nbsp;87</span>
-        <span class="logo-slot">Ash&nbsp;Pizza</span>
-        <span class="logo-slot">Thoroughbred</span>
-        <span class="logo-slot">Stanzione</span>
-        <span class="logo-slot">Opstable</span>
-        <span class="logo-slot">Hey&nbsp;Chef</span>
-        <span class="logo-slot">HourglassAI</span>
-        <span class="logo-slot">Barrio&nbsp;Pizza</span>
-        <span class="logo-slot">Brightline</span>
-        <span class="logo-slot">Kiki&nbsp;Hospitality</span>
-        <span class="logo-slot">Emilio&nbsp;Pucci</span>
-        <span class="logo-slot">SCAD</span>
-        <span class="logo-slot">Art&nbsp;Basel</span>
-        <span class="logo-slot">Hong&nbsp;Kong&nbsp;Tourism&nbsp;Board</span>
-        <span class="logo-slot">The&nbsp;Foundry&nbsp;Miami</span>
-        <span class="logo-slot">Sunshine&nbsp;Coffee</span>
-        <span class="logo-slot">Mutto</span>
-        <span class="logo-slot">Miami&nbsp;Beach&nbsp;Botanical&nbsp;Garden</span>
-      </div>
+    <ul class="names" aria-label="Ventures and clients">
+      <li>Stanzione&nbsp;87</li><li>Ash&nbsp;Pizza</li><li>Thoroughbred</li><li>Stanzione</li><li>Opstable</li><li>Hey&nbsp;Chef</li><li>HourglassAI</li><li>Barrio&nbsp;Pizza</li><li>Brightline</li><li>Kiki&nbsp;Hospitality</li><li>Emilio&nbsp;Pucci</li><li>SCAD</li><li>Art&nbsp;Basel</li><li>Hong Kong Tourism Board</li><li>The&nbsp;Foundry&nbsp;Miami</li><li>Sunshine&nbsp;Coffee</li><li>Mutto</li><li>Miami Beach Botanical Garden</li>
+    </ul>
+
+    <section class="sec" aria-labelledby="how-h">
+      <p class="eyebrow">How We Work</p>
+      <h2 class="h-xl display" id="how-h">We don't advise. We&nbsp;operate.</h2>
+      <p class="lede">We architect the business and the systems that run it, then stay on the floor until the machine runs without us. We've done it in hospitality, in software and at live events.</p>
     </section>
 
-    <!-- ===== HOW WE WORK ===== -->
-    <section class="statement" aria-label="How we work">
-      <p class="eyebrow reveal">How We Work</p>
-      <h2 class="statement__line display reveal">We don't advise. We&nbsp;operate.</h2>
-      <p class="statement__sub reveal">
-        We architect the business and the systems that run it, then
-        stay on the floor until the machine runs without us. Proven
-        across hospitality, software, and live events.
-      </p>
-    </section>
-
-    <!-- ===== IN-HOUSE VENTURES ===== -->
-    <section class="section section--panel" id="ventures" aria-label="In-house ventures">
-      <p class="eyebrow reveal">In-House Ventures</p>
-      <p class="section__note reveal">Built, owned and operated by Stanzi Studio</p>
-
+    <section class="sec sec--panel" id="ventures" aria-labelledby="ventures-h">
+      <p class="eyebrow">In-House Ventures</p>
+      <h2 class="h-lg display" id="ventures-h">Four companies we own and&nbsp;run.</h2>
       <ul class="ventures">
-        <li class="venture reveal">
-          <h3 class="venture__name display"><a class="venture__link" href="https://stanzionepizza.com" target="_blank" rel="noopener">Stanzione Italian Specialties</a></h3>
+        <li class="venture">
+          <h3 class="venture__name display"><a class="venture__link" href="https://stanzionepizza.com" target="_blank" rel="noopener">Stanzione Italian Specialties<span class="ext" aria-hidden="true"></span></a></h3>
           <p class="venture__desc">Two locations plus catering, named among the top 50 pizzerias in the US</p>
         </li>
-        <li class="venture reveal">
-          <h3 class="venture__name display"><a class="venture__link" href="https://opstable.io" target="_blank" rel="noopener">Opstable</a></h3>
+        <li class="venture">
+          <h3 class="venture__name display"><a class="venture__link" href="https://opstable.io" target="_blank" rel="noopener">Opstable<span class="ext" aria-hidden="true"></span></a></h3>
           <p class="venture__desc">Restaurant workforce SaaS, with an AI gateway operators' assistants can call</p>
         </li>
-        <li class="venture reveal">
+        <li class="venture">
           <h3 class="venture__name display">Hey&nbsp;Chef</h3>
           <p class="venture__desc">Recipe builder by voice, in beta</p>
         </li>
-        <li class="venture reveal">
+        <li class="venture">
           <h3 class="venture__name display">HourglassAI</h3>
           <p class="venture__desc">AI coaching, built in-house</p>
         </li>
       </ul>
-
-      <div class="trackrecord reveal">
-        <p class="trackrecord__label">Track Record</p>
+      <div class="trackrecord">
+        <p class="eyebrow">Track Record</p>
         <p class="trackrecord__list">Stanzione&nbsp;&rsquo;87 &middot; Ash&nbsp;Pizza &middot; Thoroughbred&nbsp;Pizza</p>
         <p class="trackrecord__note">Opened, awarded and operated before Stanzi Studio existed: an award-winning Neapolitan pizzeria run for eleven years, and a concept grown from one location to two in under three years.</p>
       </div>
     </section>
 
-    <!-- ===== CONSULTING ===== -->
-    <section class="section" id="work" aria-label="Selected work">
-      <p class="eyebrow reveal">Selected Work</p>
-      <h2 class="consulting__line display reveal">Operators trust us to build.</h2>
-
+    <section class="sec" id="work" aria-labelledby="work-h">
+      <p class="eyebrow">Selected Work</p>
+      <h2 class="h-xl display" id="work-h">Operators trust us to build.</h2>
       <ul class="clients">
-        <li class="client reveal">
-          <span class="client__name"><a class="client__link" href="https://barriopizza.com/" target="_blank" rel="noopener">Barrio Pizza</a></span>
-          <span class="client__scope">Concept, brand and construction through team training and operational systems, scaled to multi-unit, founder exited.</span>
-        </li>
-        <li class="client reveal">
-          <span class="client__name"><a class="client__link" href="https://www.gobrightline.com" target="_blank" rel="noopener">Brightline</a></span>
-          <span class="client__scope">Hospitality operating partnership: venue operations inside a national rail brand.</span>
-        </li>
-        <li class="client reveal">
-          <span class="client__name">The Foundry Miami</span>
-          <span class="client__scope">Menu and recipe development, vendor procurement, and the training that made it repeatable.</span>
-        </li>
-        <li class="client reveal">
-          <span class="client__name"><a class="client__link" href="https://www.kikiontheriver.com/" target="_blank" rel="noopener">Kiki Hospitality</a></span>
-          <span class="client__scope">Concept creation.</span>
-        </li>
-        <li class="client reveal">
-          <span class="client__name">Sunshine Coffee</span>
-          <span class="client__scope">Staffing, logistics and permitting.</span>
-        </li>
-        <li class="client reveal">
-          <span class="client__name">Events &amp; Activations</span>
-          <span class="client__scope">Art Basel &middot; Hong Kong Tourism Board &middot; SCAD &middot; Emilio Pucci &middot; Mutto Furniture &middot; Miami Beach Botanical Garden: event logistics, vendor and equipment management, art direction, and the on-site operation itself.</span>
-        </li>
+        <li class="client"><span class="client__name"><a class="client__link" href="https://barriopizza.com/" target="_blank" rel="noopener">Barrio Pizza<span class="ext" aria-hidden="true"></span></a></span><span class="client__scope">Concept, brand and construction through team training and operational systems. Scaled to multi-unit, then the founder exited.</span></li>
+        <li class="client"><span class="client__name"><a class="client__link" href="https://www.gobrightline.com" target="_blank" rel="noopener">Brightline<span class="ext" aria-hidden="true"></span></a></span><span class="client__scope">Hospitality operating partnership: venue operations inside a national rail brand.</span></li>
+        <li class="client"><span class="client__name">The Foundry Miami</span><span class="client__scope">Menu and recipe development, vendor procurement, and the training that made it repeatable.</span></li>
+        <li class="client"><span class="client__name"><a class="client__link" href="https://www.kikiontheriver.com/" target="_blank" rel="noopener">Kiki Hospitality<span class="ext" aria-hidden="true"></span></a></span><span class="client__scope">Concept creation.</span></li>
+        <li class="client"><span class="client__name">Sunshine Coffee</span><span class="client__scope">Staffing, logistics and permitting.</span></li>
+        <li class="client"><span class="client__name">Events &amp; Activations</span><span class="client__scope">Art Basel &middot; Hong Kong Tourism Board &middot; SCAD &middot; Emilio Pucci &middot; Mutto Furniture &middot; Miami Beach Botanical Garden. Event logistics, vendor and equipment management, art direction and the on-site operation.</span></li>
       </ul>
-
-      <a class="case reveal" href="/catering/">
-        <p class="case__label">Case Study &middot; Catering</p>
-        <h3 class="case__line display">Catering up more than 1,800% in four&nbsp;months.</h3>
-        <p class="case__sub">Catering at our own restaurant, June to September 2026. Five changes, made in order, with the results and the one thing we'd skip next time.</p>
-        <span class="case__more">Read the case study</span>
-      </a>
-
-      <div class="prices reveal" id="menu">
-        <p class="case__label">The Menu &middot; For restaurants that cater</p>
-        <h3 class="case__line display">Eight services, fixed&nbsp;prices.</h3>
-        <ul class="prices__list">
-          <li class="prices__row"><span class="prices__name">The Pass</span><span class="prices__what">Every catering inquiry answered in minutes</span><span class="prices__cost">$1,500 + $500/mo</span></li>
-          <li class="prices__row"><span class="prices__name">Full House</span><span class="prices__what">Catering search pages that rank</span><span class="prices__cost">$1,500 + $750/mo</span></li>
-          <li class="prices__row"><span class="prices__name">Front of House</span><span class="prices__what">Every review answered, the bad ones escalated</span><span class="prices__cost">$750 + $200/mo</span></li>
-          <li class="prices__row"><span class="prices__name">The Close</span><span class="prices__what">Yesterday's P&amp;L in your inbox by 7am</span><span class="prices__cost">$2,500 + $400/mo</span></li>
-          <li class="prices__row"><span class="prices__name">Word of Mouth</span><span class="prices__what">Recommended by ChatGPT, Gemini and Perplexity</span><span class="prices__cost">$2,000 + $1,000/mo</span></li>
-          <li class="prices__row"><span class="prices__name">The Walk-In</span><span class="prices__what">Every vendor invoice, built into one system</span><span class="prices__cost">$5,000 + $500/mo</span></li>
-          <li class="prices__row"><span class="prices__name">Full Service</span><span class="prices__what">All of it, for groups and caterers</span><span class="prices__cost">$7,500 + $2,000/mo</span></li>
-          <li class="prices__row"><span class="prices__name">Off the Menu</span><span class="prices__what">One automation, quoted after a 15-min call</span><span class="prices__cost">From $2,500</span></li>
-        </ul>
-        <p class="prices__note">Setup + monthly. Front of House, The Close and The Walk-In are per location. The Pass is live in 14 days or your first month is free. Month to month, with 30 days' notice to leave.</p>
-        <div class="prices__cta"><a class="btn-book js-book" href="#contact">Book a 15-min call</a><a class="case__more" href="/menu/">See the full menu</a></div>
-        <p class="prices__links">For restaurants: <a href="/ai-agents-for-restaurants/">AI agents for restaurants</a> &middot; <a href="/catering-inquiry-automation/">Catering inquiry automation</a></p>
-      </div>
     </section>
 
-    <!-- ===== ABOUT / LOCATION ===== -->
-    <section class="statement statement--panel" aria-label="About">
-      <p class="eyebrow reveal">About</p>
-      <h2 class="statement__line display reveal">Based in Miami. Built on&nbsp;systems.</h2>
-      <p class="statement__sub reveal">
-        Founded by Franco Stanzione. Fourteen years turning messy
-        operations into machines: concepts launched, teams built,
-        systems that outlast the founder. We design the system, open
-        the doors, and hand back something that runs itself.
-      </p>
+    <section class="sec sec--panel" aria-labelledby="about-h">
+      <p class="eyebrow">About</p>
+      <h2 class="h-xl display" id="about-h">Based in Miami. Built on&nbsp;systems.</h2>
+      <p class="lede">Founded by Franco Stanzione. Fourteen years turning messy operations into machines. We design the system, open the doors, and stay until it runs without us.</p>
     </section>
 
-    <!-- ===== CONTACT — the single dominant CTA ===== -->
-    <section class="contact" id="contact" aria-label="Become a client">
-      <p class="eyebrow reveal">Become a Client</p>
-      <h2 class="contact__line display reveal">Let's make your idea reality.</h2>
+    <section class="sec" id="contact" aria-labelledby="contact-h">
+      <p class="eyebrow">Become a Client</p>
+      <h2 class="contact__line display" id="contact-h">Let's make your idea reality.</h2>
+      <p class="lede">Leave your name and email, then pick a time on the next screen. Fifteen minutes on the call, and you leave with a fixed price and a go-live date.</p>
 
-      <form class="form reveal" id="leadForm" novalidate>
+      <form class="form" id="leadForm" novalidate>
         <div class="form__row">
-          <label class="field">
-            <span>Name</span>
-            <input type="text" name="name" required autocomplete="name">
-          </label>
-          <label class="field">
-            <span>Email</span>
-            <input type="email" name="email" required autocomplete="email">
-          </label>
+          <label class="field"><span>Name</span><input type="text" name="name" required autocomplete="name"></label>
+          <label class="field"><span>Email</span><input type="email" name="email" required autocomplete="email"></label>
         </div>
         <div class="form__row">
-          <label class="field">
-            <span>Restaurant or company</span>
-            <input type="text" name="company" autocomplete="organization">
-          </label>
+          <label class="field"><span>Restaurant or company</span><input type="text" name="company" autocomplete="organization"></label>
           <label class="field">
             <span>What do you need</span>
             <select name="need">
@@ -1207,60 +781,43 @@
             </select>
           </label>
         </div>
-        <label class="field">
-          <span>Anything we should know (optional)</span>
-          <textarea name="message" rows="3"></textarea>
-        </label>
-
+        <label class="field"><span>Anything we should know (optional)</span><textarea name="message" rows="3"></textarea></label>
         <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-
-        <button class="form__submit" type="submit">Book my 15-min call &rarr;</button>
+        <button class="btn-book" type="submit">Book my 15-min call</button>
         <p class="form__status" id="formStatus" role="status" aria-live="polite"></p>
       </form>
 
       <p class="contact__fallback">Or email <a href="mailto:franco@stanzistudio.com">franco@stanzistudio.com</a></p>
     </section>
 
-    <!-- ===== TALENT POOL ===== -->
-    <section class="talent" aria-label="Join our talent pool">
-      <p class="eyebrow reveal">Join Our Talent Pool</p>
-      <h2 class="talent__line display reveal">We build with interesting people.</h2>
-      <p class="talent__sub reveal">
-        Engineers, designers, operators, marketers, builders: if
-        you make things run, we want to know you.
-      </p>
-      <a class="talent__cta reveal" href="mailto:franco@stanzistudio.com?subject=Talent%20Pool">Introduce yourself&nbsp;&rarr;</a>
+    <section class="sec sec--panel" aria-labelledby="talent-h">
+      <p class="eyebrow">Join Our Talent Pool</p>
+      <h2 class="h-lg display" id="talent-h">One email puts you on our&nbsp;list.</h2>
+      <p class="lede">Engineers, designers, operators, marketers. If you make things run, tell us what you've built.</p>
+      <div class="actions"><a class="link-u" href="mailto:franco@stanzistudio.com?subject=Talent%20Pool">Introduce yourself</a></div>
     </section>
-
-    <footer class="footer">
-      <span class="footer__copy">© <span id="year">2026</span> Stanzi Studio · Miami, FL</span>
-      <span class="footer__founder">Founded by Franco Stanzione</span>
-      <nav class="footer__social" aria-label="Social links">
-        <a href="https://instagram.com/mrstanzione" rel="me noopener" target="_blank" aria-label="IG (Instagram)">IG</a>
-        <a href="https://x.com/mrstanzione" rel="me noopener" target="_blank" aria-label="X">X</a>
-      </nav>
-    </footer>
 
   </main>
 
+  <footer class="footer">
+    <span>&copy; <span id="year">2026</span> Stanzi Studio &middot; Miami, FL &middot; Founded by Franco Stanzione</span>
+    <nav aria-label="Footer">
+      <a href="/catering-inquiry-automation/">The Pass</a>
+      <a href="/menu/">Menu</a>
+      <a href="/catering/">Case study</a>
+      <a href="/ai-agents-for-restaurants/">AI agents</a>
+      <a href="https://instagram.com/mrstanzione" rel="me noopener" target="_blank">Instagram</a>
+      <a href="https://x.com/mrstanzione" rel="me noopener" target="_blank">X</a>
+    </nav>
+  </footer>
+
+  <script src="/assets/pass-demo.js" defer></script>
   <script>
-    // 1. Name list is static now (WCAG 2.2.2): nothing to run.
-
-    // 2. Scroll reveals.
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.15, rootMargin: '0px 0px -5% 0px' });
-    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
-
-    // 3. Footer year.
+    // Footer year.
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    // 4. Lead form -> n8n webhook (drafts an email + writes a Notion row; never auto-sends).
+
+    // Lead form -> n8n webhook (drafts an email + writes a Notion row; never auto-sends).
     const LEAD_ENDPOINT = 'https://stanzi.app.n8n.cloud/webhook/stanzi-studio-lead';
     // 15-minute booking page. Empty = every "Book" button falls back to the form at #contact.
     const BOOKING_URL = 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ1xeY5IHHpnrYAuPYi8sseGjZtm2fWXt1eW_sFRNEe6ggTDl6uzyJYk--nE0iyTHRqrcQsY5ClJ';
@@ -1273,21 +830,28 @@
     if (form) {
       form.addEventListener('submit', async (e) => {
         e.preventDefault();
-        const button = form.querySelector('.form__submit');
+        const button = form.querySelector('button[type="submit"]');
         const data = Object.fromEntries(new FormData(form).entries());
 
         // Honeypot: a real person never fills this.
         if (data.website) { form.reset(); return; }
 
-        if (!form.checkValidity() || !String(data.name || '').trim()) {
+        if (!String(data.name || '').trim()) {
           status.dataset.state = 'error';
-          status.textContent = 'Name and email, please.';
+          status.textContent = 'Add your name so we know who to expect.';
+          form.elements.name.focus();
+          return;
+        }
+        if (!form.elements.email.checkValidity() || !String(data.email || '').trim()) {
+          status.dataset.state = 'error';
+          status.textContent = 'That email address looks incomplete. Check it and try again.';
+          form.elements.email.focus();
           return;
         }
 
         button.disabled = true;
         delete status.dataset.state;
-        status.textContent = 'Sending\u2026';
+        status.textContent = 'Sending…';
 
         try {
           const res = await fetch(LEAD_ENDPOINT, {
@@ -1303,7 +867,7 @@
           if (!res.ok) throw new Error(res.status);
           form.reset();
           if (BOOKING_URL) {
-            status.textContent = 'Got it. Opening the calendar to pick your 15 minutes\u2026';
+            status.textContent = 'Got it. Opening the calendar to pick your 15 minutes…';
             window.location.href = BOOKING_URL;
           } else {
             status.textContent = 'Got it. We will reply within one business day to set up a 15-minute call.';

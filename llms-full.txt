@@ -5,25 +5,93 @@ Source: https://stanzistudio.com/ . Generated 2026-12-09 from the published HTML
 ---
 
 URL: https://stanzistudio.com/
-Title: Stanzi Studio, Miami Venture Studio & AI Automation
+Title: Stanzi Studio · Miami Venture Studio & AI Automation
+
+Systems Architecture · Miami
 
 # Stanzi Studio
 
-Systems Architecture, Miami
+We build the systems that run restaurants and caterers. The first one answers every catering inquiry from your own inbox, in minutes.
 
-Scroll
+Book a 15-min call: https://calendar.google.com/calendar/appointments/schedules/AcZssZ1xeY5IHHpnrYAuPYi8sseGjZtm2fWXt1eW_sFRNEe6ggTDl6uzyJYk--nE0iyTHRqrcQsY5ClJ
+
+Watch it answer one
+
+The Pass · live in 14 days or your first month is free
+
+Case Study Catering sales at our own restaurant grew more than 1,800% from June to September 2026. Read it
+
+The Pass · For restaurants that cater
+
+## One desk answers every catering inquiry in minutes.
+
+Most catering jobs go to whoever answers first. The Pass replies from your own email at 11pm on a Sunday, asks for the date, the headcount and the budget, and follows up when people stop replying. Every quote waits for your OK. One extra event a month pays for it.
+
+- Price $1,500 setup + $500/mo
+
+- Guarantee Live in 14 days or your first month is free
+
+- Your time About an hour, spread over the setup
+
+- Exit Month to month, 30 days' notice
+
+Book a 15-min call: https://calendar.google.com/calendar/appointments/schedules/AcZssZ1xeY5IHHpnrYAuPYi8sseGjZtm2fWXt1eW_sFRNEe6ggTDl6uzyJYk--nE0iyTHRqrcQsY5ClJ
+
+How The Pass works
+
+Case Study · Catering
+
+## Catering up more than 1,800% in four months.
+
+Our own two-location restaurant in Miami, June to September 2026. Search pages brought the inquiries in. Same-day replies closed them. The case study lists the five changes in order, and the one thing we'd skip next time.
+
+Read the case study
+
+- June Baseline
+
+- July −21%
+
+- August +504%
+
+- September +1,838%
+
+Source: the restaurant's catering POS · bars to scale
+
+The Menu · For restaurants that cater
+
+## Eight services, fixed prices.
+
+- The Pass Every catering inquiry answered in minutes. Live in 14 days or your first month is free. $1,500 + $500/mo
+
+- Full House Catering search pages that rank $1,500 + $750/mo
+
+- Front of House Every review answered, the bad ones escalated $750 + $200/mo
+
+- The Close Yesterday's P&L in your inbox by 7am $2,500 + $400/mo
+
+- Word of Mouth Recommended by ChatGPT, Gemini and Perplexity $2,000 + $1,000/mo
+
+- The Walk-In Every vendor invoice, built into one system $5,000 + $500/mo
+
+- Full Service All of it, for groups and caterers $7,500 + $2,000/mo
+
+- Off the Menu One automation, quoted after a 15-min call From $2,500
+
+Setup, then monthly. Front of House, The Close and The Walk-In are per location. Month to month after setup, with 30 days' notice to leave.
+
+Book a 15-min call: https://calendar.google.com/calendar/appointments/schedules/AcZssZ1xeY5IHHpnrYAuPYi8sseGjZtm2fWXt1eW_sFRNEe6ggTDl6uzyJYk--nE0iyTHRqrcQsY5ClJ
+
+What's in each one
+
+Stanzi Studio
 
 ## Building the thing that builds the thing.
 
-Ventures built and managed in-house. Consulting for people who actually operate.
-
-What We Do
-
-## We build businesses, then build the systems that run them.
+We build businesses, then the systems that run them. Some we own and operate. The rest we build for operators who hire us.
 
 ### Ventures
 
-We create and launch businesses from zero, in-house.
+We start businesses from zero and run them in-house.
 
 ### Systems & Operations
 
@@ -31,23 +99,23 @@ We architect the machine so the business runs without us.
 
 ### AI & Automation
 
-We put agents and automations on the floor, so the operation runs itself and reports back.
+Agents that answer inquiries and reviews and read invoices, inside rules the owner signs off. See the agents
 
 ### Brand & Growth
 
-We build demand and turn operations into leverage.
+Search pages and reviews that keep a catering calendar full.
 
 ### Software
 
-We ship the tools that run the operation, Opstable, our restaurant workforce SaaS.
+Opstable, our restaurant workforce SaaS, runs scheduling and the clock.
 
-- 6× Revenue Weekly, at one location, inside twelve months of systems work.
+- 6× Weekly revenue at one location, inside twelve months of systems work.
 
-- 11 Tools Live on our own AI gateway, so an operator's assistant can read the business directly.
+- 11 Tools live on our own AI gateway, so an operator's assistant can read the business directly.
 
-- 5 Automations Running invoicing, tax and reporting across two restaurants, unattended.
+- 5 Automations running invoicing, tax and reporting across two restaurants, unattended.
 
-- 14 Years Opening, operating and fixing hospitality businesses, before we automated any of it.
+- 14 Years opening, operating and fixing hospitality businesses, before we automated any of it.
 
 - Stanzione 87
 
@@ -89,11 +157,11 @@ How We Work
 
 ## We don't advise. We operate.
 
-We architect the business and the systems that run it, then stay on the floor until the machine runs without us. Proven across hospitality, software, and live events.
+We architect the business and the systems that run it, then stay on the floor until the machine runs without us. We've done it in hospitality, in software and at live events.
 
 In-House Ventures
 
-Built, owned and operated by Stanzi Studio
+## Four companies we own and run.
 
 ### Stanzione Italian Specialties
 
@@ -115,15 +183,15 @@ Track Record
 
 Stanzione ’87 · Ash Pizza · Thoroughbred Pizza
 
-Opened, awarded and operated before Stanzi Studio existed, an award-winning Neapolitan pizzeria run for eleven years, and a concept grown from one location to two in under three years.
+Opened, awarded and operated before Stanzi Studio existed: an award-winning Neapolitan pizzeria run for eleven years, and a concept grown from one location to two in under three years.
 
 Selected Work
 
 ## Operators trust us to build.
 
-- Barrio Pizza Concept, brand and construction through team training and operational systems, scaled to multi-unit, founder exited.
+- Barrio Pizza Concept, brand and construction through team training and operational systems. Scaled to multi-unit, then the founder exited.
 
-- Brightline Hospitality operating partnership, venue operations inside a national rail brand.
+- Brightline Hospitality operating partnership: venue operations inside a national rail brand.
 
 - The Foundry Miami Menu and recipe development, vendor procurement, and the training that made it repeatable.
 
@@ -131,59 +199,29 @@ Selected Work
 
 - Sunshine Coffee Staffing, logistics and permitting.
 
-- Events & Activations Art Basel · Hong Kong Tourism Board · SCAD · Emilio Pucci · Mutto Furniture · Miami Beach Botanical Garden, event logistics, vendor and equipment management, art direction, and the on-site operation itself.
+- Events & Activations Art Basel · Hong Kong Tourism Board · SCAD · Emilio Pucci · Mutto Furniture · Miami Beach Botanical Garden. Event logistics, vendor and equipment management, art direction and the on-site operation.
 
-Case Study · Catering
-
-### Catering up more than 1,800% in four months.
-
-Catering at our own restaurant, June to September 2026. Five changes, made in order, with the results and the one thing we'd skip next time.
-
-Read the case study
-
-The Menu · For restaurants that cater
-
-### Eight services, fixed prices.
-
-- Full HouseCatering search pages that rank$750/mo
-
-- The PassEvery catering inquiry answered in minutes$500/mo
-
-- Front of HouseEvery review answered, the bad ones escalated$200/mo
-
-- The CloseYesterday's P&L in your inbox by 7am$400/mo
-
-- Word of MouthRecommended by ChatGPT, Gemini and Perplexity$1,000/mo
-
-- Off the MenuOne automation, quoted after a 15-min callFrom $2,500
-
-- The Walk-InEvery vendor invoice, built into one system$5,000 build
-
-- Full ServiceAll of it, for groups and caterers$2,000/mo
-
-Each service has a one-time setup (The Pass: $1,500 setup + $500/mo). Front of House, The Close and The Walk-In are priced per location; Full Service covers the whole group. The Pass is live in 14 days or your first month is free. Month to month, with 30 days' notice to leave.
-
-See the full menu
-
-For restaurants: AI agents for restaurants · Catering inquiry automation
+About
 
 ## Based in Miami. Built on systems.
 
-Founded by Franco Stanzione. Fourteen years turning messy operations into machines, concepts launched, teams built, systems that outlast the founder. We design the system, open the doors, and hand back something that runs itself.
-
-Join Our Talent Pool
-
-## We build with interesting people.
-
-Engineers, designers, operators, marketers, builders, if you make things run, we want to know you.
-
-Introduce yourself →
+Founded by Franco Stanzione. Fourteen years turning messy operations into machines. We design the system, open the doors, and stay until it runs without us.
 
 Become a Client
 
 ## Let's make your idea reality.
 
+Leave your name and email, then pick a time on the next screen. Fifteen minutes on the call, and you leave with a fixed price and a go-live date.
+
 Or email franco@stanzistudio.com
+
+Join Our Talent Pool
+
+## One email puts you on our list.
+
+Engineers, designers, operators, marketers. If you make things run, tell us what you've built.
+
+Introduce yourself
 
 ---
 
@@ -196,7 +234,11 @@ AI automation agency · Miami
 
 Stanzi Studio is a Miami AI automation agency for restaurants, caterers and venues. We build AI agents that answer catering inquiries, reply to reviews, read vendor invoices and email the owner yesterday's numbers by 7am. Each one works inside rules you approve. Money, contracts, angry guests and anything legal always go to you. Setup takes about ten days.
 
-We don't advise. We operate.
+Book a 15-min call: https://calendar.google.com/calendar/appointments/schedules/AcZssZ1xeY5IHHpnrYAuPYi8sseGjZtm2fWXt1eW_sFRNEe6ggTDl6uzyJYk--nE0iyTHRqrcQsY5ClJ
+
+See the five agents
+
+The Pass: $1,500 setup + $500/mo · live in 14 days or your first month is free
 
 What the agents do
 
@@ -208,19 +250,19 @@ They started as fixes for restaurants we run ourselves. Order one, or stack a fe
 
 ### Catering inquiry desk
 
-$1,500 + $500/mo · The Pass · setup + monthly
+$1,500 + $500/moThe Pass · setup + monthly
 
 Every catering inquiry answered in minutes, and followed up until it books.
 
 It replies from your own email address, day or night, in English or Spanish. It asks for the date, the headcount and the budget, drafts the quote from your price list and sends it to you to approve. Leads that go quiet get a follow-up. Booked events land on your calendar.
 
-How the catering desk works
+Watch the catering desk answer an inquiry
 
 02
 
 ### Review desk
 
-$750 + $200/mo · Front of House · per location
+$750 + $200/moFront of House · per location
 
 Every review answered. The bad ones go to a person.
 
@@ -230,7 +272,7 @@ Four- and five-star reviews get a reply in your voice and in the guest's languag
 
 ### Morning numbers
 
-$2,500 + $400/mo · The Close · per location
+$2,500 + $400/moThe Close · per location
 
 Yesterday's P&L in your inbox by 7am.
 
@@ -240,7 +282,7 @@ It pulls sales from Square or Toast every night, reads vendor invoices from a ph
 
 ### Invoice desk
 
-$5,000 + $500/mo · The Walk-In · build + per location
+$5,000 + $500/moThe Walk-In · build + per location
 
 Every vendor invoice, read line by line.
 
@@ -250,7 +292,7 @@ Vendors email one address, and your team texts a photo of anything on paper. Eve
 
 ### Built to order
 
-From $2,500 · Off the Menu · quoted after a 15-min call
+From $2,500Off the Menu · quoted after a 15-min call
 
 One agent for the job that eats your week.
 
@@ -290,21 +332,25 @@ What it costs
 
 ## Six prices, fixed and published.
 
-Agent | Setup | Monthly
+Agent Setup Monthly
 
-Catering inquiry desk · The Pass | $1,500 | $500
+Catering inquiry deskThe Pass $1,500 $500
 
-Review desk · Front of House · per location | $750 | $200
+Review deskFront of House · per location $750 $200
 
-Morning numbers · The Close · per location | $2,500 | $400
+Morning numbersThe Close · per location $2,500 $400
 
-Invoice desk · The Walk-In · per location | $5,000 | $500
+Invoice deskThe Walk-In · per location $5,000 $500
 
-Built to order · Off the Menu · quoted after a 15-min call | From $2,500 | Quoted
+Built to orderOff the Menu · quoted after a 15-min call From $2,500 Quoted
 
-Full Service · Every location in the group | $7,500 | $2,000
+Full ServiceEvery location in the group $7,500 $2,000
 
 After setup it's month to month, with 30 days' notice to leave. The full list, with what's inside each service, is on the menu page.
+
+Book a 15-min call: https://calendar.google.com/calendar/appointments/schedules/AcZssZ1xeY5IHHpnrYAuPYi8sseGjZtm2fWXt1eW_sFRNEe6ggTDl6uzyJYk--nE0iyTHRqrcQsY5ClJ
+
+What's in each one
 
 How long it takes
 
@@ -428,7 +474,7 @@ Become a Client
 
 Tell us the job you'd hand off first. We'll tell you which agent fits, what it costs and when it can go live.
 
-Become a Client
+Book a 15-min call: https://calendar.google.com/calendar/appointments/schedules/AcZssZ1xeY5IHHpnrYAuPYi8sseGjZtm2fWXt1eW_sFRNEe6ggTDl6uzyJYk--nE0iyTHRqrcQsY5ClJ
 
 Or email franco@stanzistudio.com · See the menu and prices · Based in Miami. Built on systems.
 
@@ -441,13 +487,27 @@ Catering inquiry automation · For caterers, restaurants and venues
 
 # One desk answers every catering inquiry in minutes.
 
-Catering inquiry automation is an AI agent that answers every catering lead from your own inbox within minutes. It asks for the date, headcount and budget, drafts the quote from your price list for you to approve, follows up on quiet leads and puts booked events on your calendar. Stanzi Studio sets it up in about ten days.
+Catering inquiry automation is an AI agent that answers every catering lead from your own inbox within minutes. It asks for the date, headcount and budget, drafts the quote from your price list for you to approve, follows up on leads that stop replying and puts booked events on your calendar. Stanzi Studio sets it up in about ten days. On our menu it's called The Pass.
 
-We don't advise. We operate.
+Book a 15-min call: https://calendar.google.com/calendar/appointments/schedules/AcZssZ1xeY5IHHpnrYAuPYi8sseGjZtm2fWXt1eW_sFRNEe6ggTDl6uzyJYk--nE0iyTHRqrcQsY5ClJ
+
+Watch it answer one
+
+The Pass: $1,500 setup + $500/mo · live in 14 days or your first month is free
+
+One inquiry, start to finish
+
+## One inquiry at 11:04pm, answered by 11:06.
+
+This is the whole loop on one lead. The reply goes out from your address while you're closed. The quote waits for your OK in the morning, and once you approve it, the event goes on your calendar.
+
+Carolina and her order are an example. The reply time and the approval step are how it runs.
+
+The five steps
 
 The problem
 
-## One rule of catering: the job goes to whoever answers first.
+## One request goes out to several caterers, and the first real answer wins.
 
 Someone planning an office lunch or a rehearsal dinner sends the same request to several places. They book whoever comes back first with real answers. At our own restaurant, the leads we closed were the ones that got a real reply the same day.
 
@@ -457,15 +517,15 @@ How it works
 
 ## Five steps from inquiry to calendar.
 
-- 01Reply in minutes. From your own email address, in English or Spanish, at 11pm on a Sunday the same as at noon on a Tuesday.
+- 01 Reply in minutes. From your own email address, in English or Spanish, at 11pm on a Sunday the same as at noon on a Tuesday.
 
-- 02Ask what the quote needs. Date, headcount and budget up front, plus anything your prices depend on, like a delivery address or pickup.
+- 02 Ask what the quote needs. Date, headcount and budget up front, plus anything your prices depend on, like a delivery address or pickup.
 
-- 03Draft the quote from your price list. Your packages, your per-person prices, your minimums. If a request doesn't fit the list, the desk doesn't guess. It holds the lead for you.
+- 03 Draft the quote from your price list. Your packages, your per-person prices, your minimums. If a request doesn't fit the list, the desk doesn't guess. It holds the lead for you.
 
-- 04Wait for your approval. The draft comes to you first. Change what you want, approve it, and it goes out.
+- 04 Wait for your approval. The draft comes to you first. Change what you want, approve it, and it goes out.
 
-- 05Follow up, then book. Leads that go quiet get a follow-up. When a job books, it lands on your calendar.
+- 05 Follow up, then book. Leads that go quiet get a follow-up. When a job books, it lands on your calendar.
 
 What comes to you
 
@@ -485,11 +545,11 @@ Setup
 
 ## Three things you give us on day one.
 
-- 01Your catering price list. A PDF is fine. We turn it into rules the desk can read, and you check them before anything goes live.
+- 01 Your catering price list. A PDF is fine. We turn it into rules the desk can read, and you check them before anything goes live.
 
-- 02Access to the inbox your inquiries land in. You give us a login and take it back whenever you like. Your website and your form stay where they are.
+- 02 Access to the inbox your inquiries land in. You give us a login and take it back whenever you like. Your website and your form stay where they are.
 
-- 03Your rules. How much notice you need, the biggest event you'll take without a call, where you deliver, and what you always want to see first.
+- 03 Your rules. How much notice you need, the biggest event you'll take without a call, where you deliver, and what you always want to see first.
 
 What it costs
 
@@ -497,17 +557,21 @@ What it costs
 
 That's The Pass on our menu. After setup it's month to month, with 30 days' notice to leave. It's live in 14 days or your first month is free.
 
-- $3,000 setupWith Full House. Catering search pages that bring in more inquiries for the desk to answer. Setup for both is $3,000.
+- $3,000 setup With Full House. Catering search pages that bring in more inquiries for the desk to answer. Setup for both is $3,000.
 
-- $7,500 + $2,000/moFull Service. For dedicated caterers, event venues and groups with three or more locations. The catering pipeline runs across every location, with one screen that shows all of it.
+- $7,500 + $2,000/mo Full Service. For dedicated caterers, event venues and groups with three or more locations. The catering pipeline runs across every location, with one screen that shows all of it.
+
+Book a 15-min call: https://calendar.google.com/calendar/appointments/schedules/AcZssZ1xeY5IHHpnrYAuPYi8sseGjZtm2fWXt1eW_sFRNEe6ggTDl6uzyJYk--nE0iyTHRqrcQsY5ClJ
+
+The full menu
 
 Where it comes from
 
 ## Built for our own restaurant's catering first.
 
-We operate a two-location pizzeria in Miami. Its catering inquiries get a reply drafted within hours, quiet leads get a nudge and paid jobs land on the calendar on their own. Monthly catering sales there grew more than 1,800% from June to September 2026. Read the case study.
+We operate a two-location pizzeria in Miami. Its catering inquiries get a reply drafted within hours, leads that stop replying get a nudge and paid jobs land on the calendar on their own. Monthly catering sales there grew more than 1,800% from June to September 2026. Read the case study.
 
-One honest note from that work: the desk doesn't create demand. Search pages did most of that lift. If nobody finds you, there's nothing to answer, which is why the desk pairs well with Full House.
+The desk doesn't create demand, though. Search pages did most of that lift. If nobody finds you, there's nothing to answer, which is why the desk pairs well with Full House.
 
 What this does not include
 
@@ -569,22 +633,26 @@ Become a Client
 
 Bring your catering price list. You'll leave the call with a fixed price and a date the desk goes live. For the rest of what we build for restaurants, see AI agents for restaurants.
 
-Become a Client
+Book a 15-min call: https://calendar.google.com/calendar/appointments/schedules/AcZssZ1xeY5IHHpnrYAuPYi8sseGjZtm2fWXt1eW_sFRNEe6ggTDl6uzyJYk--nE0iyTHRqrcQsY5ClJ
 
 Or email franco@stanzistudio.com · See the menu and prices · Based in Miami. Built on systems.
 
 ---
 
 URL: https://stanzistudio.com/menu/
-Title: Catering SEO & Restaurant Automation Pricing, Stanzi Studio
+Title: Catering SEO & Restaurant Automation Pricing · Stanzi Studio
 
 The Menu · For restaurants that cater
 
-# Seven things on the menu. Every one starts in our own restaurants.
+# Eight things on the menu, each one built for our own restaurants first.
 
 We operate two pizzerias in Miami. The systems below started there. They bring in the catering inquiries, answer the reviews and close out the day's numbers. Nothing on this page was built for a pitch.
 
-We don't advise. We operate.
+Book a 15-min call: https://calendar.google.com/calendar/appointments/schedules/AcZssZ1xeY5IHHpnrYAuPYi8sseGjZtm2fWXt1eW_sFRNEe6ggTDl6uzyJYk--nE0iyTHRqrcQsY5ClJ
+
+See the eight services
+
+The Pass: $1,500 setup + $500/mo · live in 14 days or your first month is free
 
 Tested at home
 
@@ -620,103 +688,9 @@ House plates
 
 01
 
-### Full House
-
-$1,500 + $750/mo · Setup + monthly
-
-Catering search. When someone near you searches "catering", you show up.
-
-Most restaurants have one catering page with a PDF on it, and Google can't read a PDF. We build the pages that rank: one per event type and one per neighborhood you deliver to, with your menu in real text.
-
-- 6–8 catering pages: weddings, offices, parties, neighborhoods
-
-- Catering menu rebuilt as text Google can read
-
-- Structured data so Google and AI assistants know what you cater
-
-- Google Business Profile catering cleanup
-
-- An inquiry form that asks the headcount
-
-- 2 new pages a month and a monthly search report
-
-Most ordered
-
-02
-
-### The Close
-
-$2,500 + $400/mo · Per location
-
-Daily P&L. Yesterday's numbers in your inbox by 7am.
-
-Most owners see food and labor cost once a month, when it's too late to fix. The Close pulls sales from your POS, reads your vendor invoices from a photo and lays out labor. Then it emails you one page every morning. You don't log in to new software. It lives in a Google Sheet you own.
-
-- Sales pulled from Square or Toast nightly
-
-- Snap an invoice, it lands on the right line
-
-- Food, labor and prime cost as a percent of sales
-
-- A 7am email with yesterday and month to date
-
-- An alert when labor or food cost runs hot
-
-- Month-end rollover done for you
-
-03
-
-### Front of House
-
-$750 + $200/mo · Per location
-
-Review replies. Every review answered, and the bad ones escalated.
-
-Good reviews get a reply in your voice and in the guest's language, posted automatically. Anything 3 stars or under never auto-posts. It goes to the manager of that location with a draft reply, the same day. Included free with Full House from month two.
-
-- 4–5 star replies posted on their own
-
-- English and Spanish
-
-- 1–3 star reviews escalated to a person
-
-- A monthly summary of what guests keep mentioning
-
-04
-
-### Off the Menu
-
-From $2,500 · Quoted after a 15-min call
-
-One automation, built to order. The task you hate doing every week.
-
-Catering follow-ups, a weekly sales report, invoice filing, prep lists from your sales. Tell us the job on a 15-minute call. We quote it fixed, build it in ten days and hand it over documented.
-
-05
-
-### Word of Mouth
-
-$2,000 + $1,000/mo · Setup + monthly
-
-AI search. When someone asks ChatGPT or Google "best Cuban in Miami," your name comes up.
-
-People don't just search anymore. They ask an assistant, and it names two or three places. We make sure it has what it needs to name you: clear facts about your restaurant, answers to the questions guests ask, and the same details everywhere it looks. Every month we ask ChatGPT, Gemini and Perplexity the same 20 questions and show you who they recommend.
-
-- Business and FAQ markup AI assistants can read
-
-- Answer-first FAQ pages in English and Spanish
-
-- Google profile and review sites cleaned up and matched
-
-- A monthly AI answer report: you vs. the competition
-
-With Full House: $1,500/mo for both
-
-06
-
 ### The Pass
 
-$1,500 + $500/mo · Setup + monthly
+$1,500 + $500/moSetup + monthly
 
 Catering inbox. Every inquiry answered in minutes and followed up until it books.
 
@@ -734,13 +708,105 @@ Most catering leads go to whoever answers first. The Pass replies to every inqui
 
 - Booked events added to your calendar
 
-With Full House: $3,000 setup for both
+Live in 14 days or your first month is free With Full House: $3,000 setup for both Watch it answer an inquiry
+
+02
+
+### Full House
+
+$1,500 + $750/moSetup + monthly
+
+Catering search. When someone near you searches "catering", you show up.
+
+Most restaurants have one catering page with a PDF on it, and Google can't read a PDF. We build the pages that rank: one per event type and one per neighborhood you deliver to, with your menu in real text.
+
+- 6–8 catering pages: weddings, offices, parties, neighborhoods
+
+- Catering menu rebuilt as text Google can read
+
+- Structured data so Google and AI assistants know what you cater
+
+- Google Business Profile catering cleanup
+
+- An inquiry form that asks the headcount
+
+- 2 new pages a month and a monthly search report
+
+03
+
+### The Close
+
+$2,500 + $400/moPer location
+
+Daily P&L. Yesterday's numbers in your inbox by 7am.
+
+Most owners see food and labor cost once a month, when it's too late to fix. The Close pulls sales from your POS, reads your vendor invoices from a photo and lays out labor. Then it emails you one page every morning. You don't log in to new software. It lives in a Google Sheet you own.
+
+- Sales pulled from Square or Toast nightly
+
+- Snap an invoice, it lands on the right line
+
+- Food, labor and prime cost as a percent of sales
+
+- A 7am email with yesterday and month to date
+
+- An alert when labor or food cost runs hot
+
+- Month-end rollover done for you
+
+04
+
+### Front of House
+
+$750 + $200/moPer location
+
+Review replies. Every review answered, and the bad ones escalated.
+
+Good reviews get a reply in your voice and in the guest's language, posted automatically. Anything 3 stars or under never auto-posts. It goes to the manager of that location with a draft reply, the same day. Included free with Full House from month two.
+
+- 4–5 star replies posted on their own
+
+- English and Spanish
+
+- 1–3 star reviews escalated to a person
+
+- A monthly summary of what guests keep mentioning
+
+05
+
+### Off the Menu
+
+From $2,500Quoted after a 15-min call
+
+One automation, built to order. The task you hate doing every week.
+
+Catering follow-ups, a weekly sales report, invoice filing, prep lists from your sales. Tell us the job on a 15-minute call. We quote it fixed, build it in ten days and hand it over documented.
+
+06
+
+### Word of Mouth
+
+$2,000 + $1,000/moSetup + monthly
+
+AI search. When someone asks ChatGPT or Google "best Cuban in Miami," your name comes up.
+
+People don't just search anymore. They ask an assistant, and it names two or three places. We make sure it has what it needs to name you: clear facts about your restaurant, answers to the questions guests ask, and the same details everywhere it looks. Every month we ask ChatGPT, Gemini and Perplexity the same 20 questions and show you who they recommend.
+
+- Business and FAQ markup AI assistants can read
+
+- Answer-first FAQ pages in English and Spanish
+
+- Google profile and review sites cleaned up and matched
+
+- A monthly AI answer report: you vs. the competition
+
+With Full House: $1,500/mo for both
 
 07
 
 ### The Walk-In
 
-$5,000 + $500/mo · Build + per location
+$5,000 + $500/moBuild + per location
 
 Your vendor invoices, built into one system. Every delivery, every line, every price.
 
@@ -766,11 +832,11 @@ Tasting menu · For groups and caterers
 
 ### Full Service
 
-$7,500 + $2,000/mo · Setup + monthly
+$7,500 + $2,000/moSetup + monthly
 
 Our core plates across every location, with the catering pipeline run for you.
 
-For groups with three or more locations, dedicated caterers and event venues. Inquiries get an answer in minutes, quotes are drafted, quiet leads get nudged, and every booked job lands on the calendar. One screen shows you catering across the group.
+For groups with three or more locations, dedicated caterers and event venues. Inquiries get an answer in minutes, quotes are drafted, leads that stop replying get nudged, and every booked job lands on the calendar. One screen shows you catering across the group.
 
 - Full House, The Close, Front of House and The Pass for every location
 
@@ -780,27 +846,31 @@ For groups with three or more locations, dedicated caterers and event venues. In
 
 - A monthly call with Franco
 
+Book a 15-min call: https://calendar.google.com/calendar/appointments/schedules/AcZssZ1xeY5IHHpnrYAuPYi8sseGjZtm2fWXt1eW_sFRNEe6ggTDl6uzyJYk--nE0iyTHRqrcQsY5ClJ
+
+The case study
+
 How an order goes out
 
 ## Four steps from first call to running.
 
 01
 
-### The snapshot
-
-No charge. A one-page look at where you show up for catering searches today, and where you don't.
-
-02
-
 ### 15 minutes
 
-A short call. We pick what you need from the menu, and you get a fixed price before we hang up.
+A short call. We pick what you need from the menu, and you get a fixed price before we hang up. Ask, and we'll bring a free one-page snapshot of where you show up for catering searches.
 
-03
+02
 
 ### Ten days
 
 We build it. You send us logins and approve the copy. That's about an hour of your time.
+
+03
+
+### Live
+
+It goes to work on your real inquiries, reviews or numbers. The Pass is live in 14 days or your first month is free.
 
 04
 
@@ -840,7 +910,7 @@ Questions
 
 How long until catering search brings in inquiries?
 
-Honestly, two to four months for pages to rank. Ours started moving in about six weeks. The review replies and The Close work from the first day.
+Two to four months for pages to rank. Ours started moving in about six weeks. The review replies and The Close work from the first day.
 
 Which POS do you work with?
 
@@ -850,7 +920,7 @@ Do I have to change my website?
 
 No. We add pages to the site you have. If we need a login, you give us one and take it back whenever you like.
 
-Who actually does the work?
+Who does the work?
 
 A small Miami team that runs the same systems in our own restaurants. You get one person to text, and it isn't a ticket queue.
 
@@ -866,14 +936,12 @@ Bring your catering price list and tell us how inquiries reach you today. You le
 
 Book a 15-min call: https://calendar.google.com/calendar/appointments/schedules/AcZssZ1xeY5IHHpnrYAuPYi8sseGjZtm2fWXt1eW_sFRNEe6ggTDl6uzyJYk--nE0iyTHRqrcQsY5ClJ
 
-The Pass is live in 14 days or your first month is free.
-
-Based in Miami. Built on systems.
+The Pass is live in 14 days or your first month is free · Or just send us the snapshot request · Based in Miami. Built on systems.
 
 ---
 
 URL: https://stanzistudio.com/catering/
-Title: Restaurant Catering SEO Case Study, Miami, Stanzi Studio
+Title: Restaurant Catering SEO Case Study, Miami · Stanzi Studio
 
 Case study · Stanzione, Miami
 
@@ -881,21 +949,23 @@ Case study · Stanzione, Miami
 
 Stanzione is a two-location Neapolitan pizzeria in downtown Miami and Citadel. It's also our own restaurant. From June to September 2026, monthly catering sales grew more than 1,800%. Here's exactly what we built, in order, with the results.
 
-We don't advise. We operate.
+Book a 15-min call: https://calendar.google.com/calendar/appointments/schedules/AcZssZ1xeY5IHHpnrYAuPYi8sseGjZtm2fWXt1eW_sFRNEe6ggTDl6uzyJYk--nE0iyTHRqrcQsY5ClJ
+
+See what we built
+
+The Pass: $1,500 setup + $500/mo · live in 14 days or your first month is free
 
 The numbers
 
 ## Four months of catering sales, against June.
 
-Month (2026) | Change vs. June
+- June Baseline
 
-June | Baseline
+- July −21%
 
-July | −21%
+- August +504%
 
-August | +504%
-
-September | +1,838%
+- September +1,838%
 
 Source: the restaurant's catering POS. July was flat. The first pages went live on July 7, and Google takes weeks to start sending traffic to new pages. Search did most of the work. A small paid-social test ran alongside it, and those leads are inside these numbers.
 
@@ -903,15 +973,15 @@ What we built
 
 ## Five changes, in the order we made them.
 
-- Jun 11An audit. We searched the way a customer would. "Pizza catering Miami" landed on the wrong page, and searches for weddings, offices and corporate events didn't land on us at all.
+- Jun 11 An audit. We searched the way a customer would. "Pizza catering Miami" landed on the wrong page, and searches for weddings, offices and corporate events didn't land on us at all.
 
-- Jul 7Catering pages that match real searches. One hub page, plus separate pages for live pizza catering, weddings, corporate events and office lunches. Each page answers the questions people actually type.
+- Jul 7 Catering pages that match real searches. One hub page, plus separate pages for live pizza catering, weddings, corporate events and office lunches. Each page answers the questions people type into Google.
 
-- Jul–AugOne page per neighborhood we deliver to. Brickell, Wynwood, Miami Beach, Coral Gables, Coconut Grove, Edgewater, Design District and Downtown. All live by August 10.
+- Jul–Aug One page per neighborhood we deliver to. Brickell, Wynwood, Miami Beach, Coral Gables, Coconut Grove, Edgewater, Design District and Downtown. All live by August 10.
 
-- AugStructured data on every catering page. Restaurant and location markup plus 50+ FAQ answers, so Google and AI assistants can read exactly what we cater, where, and for how many.
+- Aug Structured data on every catering page. Restaurant and location markup plus 50+ FAQ answers, so Google and AI assistants can read exactly what we cater, where, and for how many.
 
-- Sep–OctThe follow-through. Every inquiry gets a reply drafted within hours, quiet leads get a nudge, paid jobs land on the calendar automatically, and 4- and 5-star Google reviews get answered automatically.
+- Sep–Oct The follow-through. Every inquiry gets a reply drafted within hours, leads that stop replying get a nudge, paid jobs land on the calendar automatically, and 4- and 5-star Google reviews get answered automatically.
 
 What Google shows
 
@@ -945,11 +1015,17 @@ What carries over
 
 ## Three things work for any restaurant that caters.
 
-- 01Get found for the search, not the brand. People search "catering" plus an event or a neighborhood. If no page answers that, the order goes to whoever has one.
+- 01 Get found for the search, not the brand. People search "catering" plus an event or a neighborhood. If no page answers that, the order goes to whoever has one.
 
-- 02Make the page readable by machines. Structured data and plain answers are how Google and AI assistants decide who to show.
+- 02 Make the page readable by machines. Structured data and plain answers are how Google and AI assistants decide who to show.
 
-- 03Answer fast. The leads we closed were the ones that got a real reply the same day.
+- 03 Answer fast. The leads we closed were the ones that got a real reply the same day.
+
+Points 01 and 02 are Full House on our menu. Point 03 is The Pass: every inquiry answered in minutes, from your own inbox. Together the setup is $3,000, and The Pass is live in 14 days or your first month is free.
+
+Book a 15-min call: https://calendar.google.com/calendar/appointments/schedules/AcZssZ1xeY5IHHpnrYAuPYi8sseGjZtm2fWXt1eW_sFRNEe6ggTDl6uzyJYk--nE0iyTHRqrcQsY5ClJ
+
+Watch The Pass answer one
 
 Your restaurant
 
@@ -959,6 +1035,4 @@ Bring your catering price list and tell us how inquiries reach you today. You le
 
 Book a 15-min call: https://calendar.google.com/calendar/appointments/schedules/AcZssZ1xeY5IHHpnrYAuPYi8sseGjZtm2fWXt1eW_sFRNEe6ggTDl6uzyJYk--nE0iyTHRqrcQsY5ClJ
 
-The Pass is live in 14 days or your first month is free.
-
-See the menu and prices · Based in Miami. Built on systems.
+The Pass is live in 14 days or your first month is free · Or just send us the snapshot request · See the menu and prices · Based in Miami. Built on systems.

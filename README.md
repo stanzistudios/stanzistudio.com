@@ -24,5 +24,9 @@ Text placeholder slots (`.logo-slot` spans, labeled via `title`): Stanzione 87, 
 
 ## Open items
 
-- Brightline consulting scope is a guess ("Hospitality operations consulting") — search `TODO` in `index.html`.
 - Footer social links are `#` placeholders (IG / X / LinkedIn).
+
+## Shared files (added 2026-12-09)
+
+- `assets/pass-demo.css` and `assets/pass-demo.js`: the animated example of The Pass (inquiry, reply, quote approval, booking) used on `/` and `/catering-inquiry-automation/`. Without JS, or with reduced motion, it shows the finished state. It pauses off screen and has a Pause button.
+- `_design/component-spec.html`: dimensional spec of the nav, primary button, price row and offer block. The leading underscore keeps it off the published site.

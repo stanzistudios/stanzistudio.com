@@ -4,52 +4,62 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Not Found · Stanzi Studio</title>
+  <meta name="description" content="This page doesn't exist. The Pass, the menu and the case study are one click away.">
   <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#0B1026">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Oswald:wght@300;400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Oswald:wght@300;400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
   <style>
-    :root { --navy: #0B1026; --ink: #F4F1EA; --ink-55: rgba(244,241,234,.55); --ink-35: rgba(244,241,234,.35); }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      min-height: 100svh; background: var(--navy); color: var(--ink);
-      display: flex; flex-direction: column; justify-content: center; align-items: center;
-      text-align: center; padding: 4rem clamp(1.5rem, 5vw, 5.5rem);
-      font-family: "Oswald", "Helvetica Neue", sans-serif; -webkit-font-smoothing: antialiased;
+    :root {
+      --navy-0: #05070F; --navy-1: #0A0E1C; --ink: #F4F1EA;
+      --ink-70: rgba(244,241,234,.82); --ink-55: rgba(244,241,234,.72); --ink-35: rgba(244,241,234,.62);
+      --line: rgba(244,241,234,.10); --line-2: rgba(244,241,234,.22);
+      --pad: clamp(1.5rem, 5vw, 5.5rem);
     }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    ::selection { background: var(--ink); color: var(--navy-0); }
+    body {
+      min-height: 100svh; background: var(--navy-0); color: var(--ink);
+      display: flex; flex-direction: column;
+      font-family: "Inter", -apple-system, sans-serif; -webkit-font-smoothing: antialiased;
+    }
+    a:focus-visible { outline: 1px solid var(--ink-55); outline-offset: 4px; }
+    main { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 6rem var(--pad) 4rem; }
+    .eyebrow { font-family: "Oswald", "Helvetica Neue", sans-serif; font-size: .72rem; letter-spacing: .45em; text-transform: uppercase; color: var(--ink-35); margin-bottom: 1.6rem; }
     h1 {
       font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
       font-weight: 900; font-variation-settings: "wdth" 112;
       text-transform: uppercase; letter-spacing: -.02em;
-      font-size: clamp(2.6rem, 10vw, 7rem); line-height: .95; text-wrap: balance;
+      font-size: clamp(2.6rem, 9vw, 7rem); line-height: .95; text-wrap: balance; max-width: 10em;
     }
-    p {
-      margin-top: clamp(1.5rem, 3vh, 2.5rem); font-weight: 300;
-      font-size: clamp(.95rem, 1.4vw, 1.1rem); letter-spacing: .06em;
-      line-height: 1.8; color: var(--ink-55); max-width: 34rem;
+    p.lede { margin-top: 2rem; max-width: 34rem; font-size: clamp(1rem, 1.3vw, 1.125rem); line-height: 1.75; color: var(--ink-55); }
+    ul { list-style: none; margin-top: 2.5rem; max-width: 34rem; border-bottom: 1px solid var(--line); }
+    li a {
+      display: flex; justify-content: space-between; align-items: center; min-height: 3.25rem;
+      border-top: 1px solid var(--line); text-decoration: none;
+      font-family: "Oswald", "Helvetica Neue", sans-serif; font-size: .9rem; letter-spacing: .25em; text-transform: uppercase; color: var(--ink-70);
+      transition: color .3s;
     }
-    a.home {
-      display: inline-block; margin-top: clamp(2.5rem, 6vh, 4rem);
-      font-weight: 300; font-size: clamp(1rem, 2.2vw, 1.5rem);
-      letter-spacing: .18em; text-transform: uppercase;
-      color: var(--ink); text-decoration: none;
-      border-bottom: 1px solid var(--ink-35); padding-bottom: .4rem;
-      transition: border-color .3s;
-    }
-    a.home:hover { border-color: var(--ink); }
-    .foot {
-      position: fixed; bottom: 1.75rem; left: 0; right: 0;
-      font-size: .7rem; font-weight: 300; letter-spacing: .2em;
-      text-transform: uppercase; color: var(--ink-35);
-    }
+    li a:hover { color: var(--ink); }
+    li a span { font-family: "Inter", sans-serif; letter-spacing: 0; text-transform: none; font-size: .92rem; color: var(--ink-55); }
+    footer { padding: 1.75rem var(--pad); border-top: 1px solid var(--line); font-family: "Oswald", "Helvetica Neue", sans-serif; font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: var(--ink-55); }
   </style>
 </head>
 <body>
-  <h1>This one doesn't run.</h1>
-  <p>The page you're after isn't here. Everything we build and operate is on the main page.</p>
-  <a class="home" href="/">Back to Stanzi Studio &rarr;</a>
-  <div class="foot">Stanzi Studio · Miami, FL</div>
+  <main>
+    <p class="eyebrow">404 &middot; Page not found</p>
+    <h1>This one doesn't run.</h1>
+    <p class="lede">The page you're after isn't here. These four are.</p>
+    <ul>
+      <li><a href="/">Stanzi Studio <span>Home</span></a></li>
+      <li><a href="/catering-inquiry-automation/">The Pass <span>Catering inquiries, answered</span></a></li>
+      <li><a href="/menu/">The Menu <span>Eight services, fixed prices</span></a></li>
+      <li><a href="/catering/">Case Study <span>Catering up more than 1,800%</span></a></li>
+    </ul>
+  </main>
+  <footer>&copy; 2026 Stanzi Studio &middot; Miami, FL</footer>
 </body>
 </html>
