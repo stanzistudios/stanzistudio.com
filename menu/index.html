@@ -46,9 +46,13 @@
   .wrap{max-width:1120px;margin:0 auto}
 
   .hero{padding-top:7rem;border-top:0}
+  /* Phones: the sticky nav already clears the top, so 7rem left a dead band above the eyebrow. */
+  @media (max-width:560px){.hero{padding-top:3rem}}
   .hero h1{font-size:clamp(min(2.1rem,9vw),5.8vw,5.2rem);max-width:16ch;overflow-wrap:break-word}
+  /* Desktop: a wider measure keeps the headline to four lines so the button sits above the fold at 1280x800. */
+  @media (min-width:1100px){.hero h1{max-width:21ch}}
   .hero .eyebrow{max-width:none}
-  .hero .fine{margin-top:1.25rem;font-size:.8rem;color:var(--ink-55);max-width:none}
+  .hero .fine{margin-top:1.25rem;font-size:.8rem;color:var(--ink-70);max-width:none}
   .hero p{max-width:58ch;margin-top:2rem;color:var(--ink-70);font-size:1.08rem}
   .hero .sub{margin-top:1.2rem;font-size:1rem}
 
@@ -181,10 +185,12 @@
   .nav__links a:not(.btn):hover,.nav__links a[aria-current]{color:var(--ink)}
   @media (max-width:860px){.nav__links a:not(.btn){display:none}}
   @media (max-width:420px){.nav-long{display:none}}
-  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:3.25rem;margin-top:2.4rem;padding:.9rem 2rem;border:1px solid var(--ink);color:var(--ink);font-family:var(--font-sub);font-weight:500;font-size:.9rem;letter-spacing:.3em;text-transform:uppercase;text-decoration:none;transition:background-color .2s,color .2s,transform .12s}
-  .btn:hover,.btn:focus-visible{background:var(--ink);color:var(--navy-0)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:3.25rem;margin-top:2.4rem;padding:.9rem 2rem;border:1px solid var(--ink);background:var(--ink);color:var(--navy-0);font-family:var(--font-sub);font-weight:500;font-size:.9rem;letter-spacing:.3em;text-transform:uppercase;text-decoration:none;transition:background-color .2s,border-color .2s,color .2s,transform .12s}
+  /* Primary = solid ink on navy (ink as a button, never a section). The nav button stays an outline. */
+  .btn:hover{background:var(--ink-70);border-color:var(--ink-70);transform:translateY(-1px)}
   .btn:active{transform:translateY(1px) scale(.99)}
-  .btn--sm{margin-top:0;min-height:2.75rem;padding:.55rem 1.1rem;font-size:.75rem;letter-spacing:.25em}
+  .btn--sm{margin-top:0;min-height:2.75rem;padding:.55rem 1.1rem;font-size:.75rem;letter-spacing:.25em;background:transparent;color:var(--ink)}
+  .btn--sm:hover{background:var(--ink);border-color:var(--ink);color:var(--navy-0)}
   .actions{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 2rem;margin-top:2.4rem}
   .actions .btn{margin-top:0}
   @media (max-width:560px){.actions .btn{width:100%}}
@@ -202,7 +208,8 @@
   footer a{display:inline-flex;align-items:center;justify-content:center;min-height:2.75rem;min-width:2.75rem;text-decoration:none;color:var(--ink-55);transition:color .3s}
   footer a:hover{color:var(--ink)}
   footer{align-items:center}
-  @keyframes enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  /* Entrance moves from an already-visible state: nothing above the fold ever starts hidden. */
+  @keyframes enter{from{transform:translateY(12px)}to{transform:none}}
   @media (prefers-reduced-motion:no-preference){
     .js [data-enter] .wrap>*{animation:enter .9s cubic-bezier(.22,1,.36,1) both}
     .js [data-enter] .wrap>*:nth-child(2){animation-delay:.08s}

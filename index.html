@@ -291,15 +291,18 @@
     .btn-book {
       display: inline-flex; align-items: center; justify-content: center;
       min-height: 3.25rem; padding: 0.9rem 2rem;
-      border: 1px solid var(--ink); background: transparent; color: var(--ink);
+      border: 1px solid var(--ink); background: var(--ink); color: var(--navy-0);
       text-decoration: none; cursor: pointer;
       font-family: var(--font-sub); font-weight: 500; font-size: 0.9rem;
       letter-spacing: 0.3em; text-transform: uppercase;
-      transition: background-color 0.2s ease, color 0.2s ease, transform 0.12s ease;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.12s ease;
     }
-    .btn-book:hover, .btn-book:focus-visible { background: var(--ink); color: var(--navy-0); }
+    /* Primary is solid ink on navy: the one filled shape on the screen. Ink as a button, never a section. */
+    .btn-book:hover { background: var(--ink-70); border-color: var(--ink-70); transform: translateY(-1px); }
     .btn-book:active { transform: translateY(1px) scale(0.99); }
-    .btn-book--sm { min-height: 2.75rem; padding: 0.55rem 1.1rem; font-size: 0.75rem; letter-spacing: 0.25em; }
+    /* The nav button stays an outline so the hero's solid button is the only filled shape above the fold. */
+    .btn-book--sm { min-height: 2.75rem; padding: 0.55rem 1.1rem; font-size: 0.75rem; letter-spacing: 0.25em; background: transparent; color: var(--ink); }
+    .btn-book--sm:hover { background: var(--ink); border-color: var(--ink); color: var(--navy-0); }
     .link-u {
       display: inline-flex; align-items: center; min-height: 2.75rem;
       font-family: var(--font-sub); font-weight: 400; font-size: 0.82rem;
@@ -381,7 +384,7 @@
       font-size: clamp(1.1rem, 1.7vw, 1.4rem); line-height: 1.5; color: var(--ink-70);
     }
     .hero .actions { justify-content: center; margin-top: 2.25rem; }
-    .hero .fine { margin-top: 1.5rem; }
+    .hero .fine { margin-top: 1.5rem; color: var(--ink-70); }
     .hero__proof {
       display: grid; grid-template-columns: auto 1fr auto; gap: 1.5rem; align-items: baseline;
       padding: 1.4rem 0 2.75rem;
@@ -397,15 +400,16 @@
       .hero__proof { grid-template-columns: 1fr; gap: 0.5rem; text-align: left; }
     }
 
-    /* Hero entrance: once, on load. Content is visible without JS and under reduced motion. */
-    @keyframes enter { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+    /* Hero entrance: once, on load, from an already-visible state. It moves, it never fades from zero,
+       so a slow device, a crawler or a screenshot never catches the button or the guarantee half-hidden. */
+    @keyframes enter { from { transform: translateY(12px); } to { transform: none; } }
     @media (prefers-reduced-motion: no-preference) {
-      .js [data-enter] .hero__main > * { animation: enter 0.9s var(--ease) both; }
+      .js [data-enter] .hero__main > * { animation: enter 0.8s var(--ease) both; }
       .js [data-enter] .hero__main > *:nth-child(2) { animation-delay: 0.08s; }
       .js [data-enter] .hero__main > *:nth-child(3) { animation-delay: 0.22s; }
       .js [data-enter] .hero__main > *:nth-child(4) { animation-delay: 0.32s; }
       .js [data-enter] .hero__main > *:nth-child(5) { animation-delay: 0.4s; }
-      .js [data-enter] .hero__proof { animation: enter 0.9s var(--ease) 0.5s both; }
+      .js [data-enter] .hero__proof { animation: enter 0.8s var(--ease) 0.5s both; }
     }
 
     /* ===== The Pass ===== */
@@ -525,7 +529,7 @@
     .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-bottom-color: var(--ink); }
     .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
     .form .btn-book { justify-self: start; margin-top: 0.5rem; }
-    .form .btn-book:disabled { opacity: 0.45; cursor: default; background: transparent; color: var(--ink); }
+    .form .btn-book:disabled { opacity: 0.45; cursor: default; background: transparent; border-color: var(--ink); color: var(--ink); transform: none; }
     .form__status { font-family: var(--font-sub); font-weight: 400; font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-55); min-height: 1.2rem; }
     .form__status[data-state="error"] { color: var(--ink); text-decoration: underline; text-underline-offset: 0.3em; }
     .contact__fallback { margin-top: 2.5rem; font-family: var(--font-sub); font-weight: 400; font-size: 0.8rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-55); }
