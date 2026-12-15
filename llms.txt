@@ -1,6 +1,6 @@
 # Stanzi Studio
 
-> Stanzi Studio is a Miami AI automation agency for restaurants, caterers and event venues. We build AI agents that answer catering inquiries, reply to reviews, read vendor invoices and send the owner yesterday's numbers by 7am. Every agent works inside written rules the owner approves; quotes, money, contracts, angry guests and anything legal always go to the owner. Prices are fixed and published. Setup takes about ten days.
+> Stanzi Studio is a Miami studio that builds the systems that run a business: websites, online stores, apps and AI agents for hospitality and consumer brands, then runs them month to month. Every build is a fixed price, quoted after a 15-minute call. For restaurants and caterers it also sells eight fixed-price services, led by The Pass, an agent that answers every catering inquiry from the owner's own inbox in minutes. Every agent works inside written rules the owner approves; quotes, money, contracts, angry guests and anything legal always go to the owner.
 
 Stanzi Studio is also a venture studio. It builds and operates its own businesses, including a two-location restaurant group in Miami and Opstable, a restaurant workforce SaaS. Founded by Franco Stanzione, a systems and operations architect with fourteen years opening, operating and fixing hospitality businesses. "We don't advise. We operate."
 

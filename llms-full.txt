@@ -1,43 +1,41 @@
 # Stanzi Studio: full text of every page
 
-Source: https://stanzistudio.com/ . Generated 2026-12-10 from the published HTML. Short summary: https://stanzistudio.com/llms.txt
+Source: https://stanzistudio.com/ . Generated 2026-12-15 from the published HTML. Short summary: https://stanzistudio.com/llms.txt
 
 ---
 
 URL: https://stanzistudio.com/
-Title: AI Systems for Restaurants & Caterers, Miami | Stanzi Studio
+Title: Stanzi Studio | Websites, Apps and AI Agents, Miami
 
 Systems Architecture · Miami
 
 Stanzi Studio
 
-# We build the systems that run restaurants and caterers. The first one answers every catering inquiry from your own inbox, in minutes.
+# We build the systems that run your business. Websites, apps and AI agents for hospitality and consumer brands, built by operators.
 
 Book a 15-min call: https://calendar.google.com/calendar/appointments/schedules/AcZssZ1xeY5IHHpnrYAuPYi8sseGjZtm2fWXt1eW_sFRNEe6ggTDl6uzyJYk--nE0iyTHRqrcQsY5ClJ
 
-Watch it answer one
+See how it works
 
-The Pass · live in 14 days or your first month is free
+Fixed price after a 15-minute call · month to month after launch
 
 Case Study Catering sales at our own restaurant grew more than 1,800% from June to September 2026. Read it
 
-The Pass · For restaurants that cater
+How It Works
 
-## One desk answers every catering inquiry in minutes.
+## Two parts. We build it, then we run it.
 
-Most catering jobs go to whoever answers first. The Pass replies from your own email at 11pm on a Sunday, asks for the date, the headcount and the budget, and follows up when people stop replying. Every quote waits for your OK. One extra event a month pays for it.
+We build what your business runs on, connect it to the tools you already use, and stay on after launch so it keeps working.
 
-- Price $1,500 setup + $500/mo
+- Build Websites and online stores, apps for your customers and staff, and AI agents that answer email, quotes and reviews. Fixed price
 
-- Guarantee Live in 14 days or your first month is free
+- Run We keep it working after launch: the agents, the updates and the fixes. Month to month
 
-- Your time About an hour, spread over the setup
-
-- Exit Month to month, 30 days' notice
+Every build is quoted after a 15-minute call. After launch it runs month to month, with 30 days' notice to leave.
 
 Book a 15-min call: https://calendar.google.com/calendar/appointments/schedules/AcZssZ1xeY5IHHpnrYAuPYi8sseGjZtm2fWXt1eW_sFRNEe6ggTDl6uzyJYk--nE0iyTHRqrcQsY5ClJ
 
-How The Pass works
+See an agent at work
 
 Case Study · Catering
 
@@ -57,31 +55,25 @@ Read the case study
 
 Source: the restaurant's catering POS · bars to scale
 
-The Menu · For restaurants that cater
+The Pass · For restaurants that cater
 
-## Eight services, fixed prices.
+## One desk answers every catering inquiry in minutes.
 
-- The Pass Every catering inquiry answered in minutes. Live in 14 days or your first month is free. $1,500 + $500/mo
+Most catering jobs go to whoever answers first. The Pass replies from your own email at 11pm on a Sunday, asks for the date, the headcount and the budget, and follows up when people stop replying. Every quote waits for your OK. One extra event a month pays for it.
 
-- Full House Catering search pages that rank $1,500 + $750/mo
+- Price $1,500 setup + $500/mo
 
-- Front of House Every review answered, the bad ones escalated $750 + $200/mo
+- Guarantee Live in 14 days or your first month is free
 
-- The Close Yesterday's P&L in your inbox by 7am $2,500 + $400/mo
+- Your time About an hour, spread over the setup
 
-- Word of Mouth Recommended by ChatGPT, Gemini and Perplexity $2,000 + $1,000/mo
+- Exit Month to month, 30 days' notice
 
-- The Walk-In Every vendor invoice, built into one system $5,000 + $500/mo
-
-- Full Service All of it, for groups and caterers $7,500 + $2,000/mo
-
-- Off the Menu One automation, quoted after a 15-min call From $2,500
-
-Setup, then monthly. Front of House, The Close and The Walk-In are per location. Month to month after setup, with 30 days' notice to leave. Comparing options? Here's what an AI receptionist for a restaurant costs, three ways.
+The Pass is one of eight services for restaurants and caterers, each with a fixed price.
 
 Book a 15-min call: https://calendar.google.com/calendar/appointments/schedules/AcZssZ1xeY5IHHpnrYAuPYi8sseGjZtm2fWXt1eW_sFRNEe6ggTDl6uzyJYk--nE0iyTHRqrcQsY5ClJ
 
-What's in each one
+How The Pass works
 
 Stanzi Studio
 
@@ -99,15 +91,15 @@ We architect the machine so the business runs without us.
 
 ### AI & Automation
 
-Agents that answer inquiries and reviews and read invoices, inside rules the owner signs off. See the agents
+Agents that answer email, quotes and reviews and read invoices, inside rules the owner signs off. See the agents
 
 ### Brand & Growth
 
-Search pages and reviews that keep a catering calendar full.
+Sites, stores and search pages that bring customers in.
 
 ### Software
 
-Opstable, our restaurant workforce SaaS, runs scheduling and the clock.
+Apps and tools, built to order. Opstable, our restaurant workforce SaaS, is one.
 
 - 6× Weekly revenue at one location, inside twelve months of systems work.
 
