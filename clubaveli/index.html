@@ -52,7 +52,7 @@ html.ca-locked body>*:not(#ca-gate){visibility:hidden!important}
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Club Aveli · Palazzo · The First Sister and The Second Sister</title>
-<meta name="description" content="Club Aveli by Sandriani: two Miami sisters, one Italian family recipe. The First Sister and The Second Sister liqueurs, Star-K Kosher, three medals in 2026.">
+<meta name="description" content="Club Aveli by Sandriani: inspired by Italy, born in Miami. The First Sister (Limoncello) and The Second Sister (Lavanda) liqueurs, Star-K Kosher, award winning.">
 <meta name="theme-color" content="#042E19">
 <script>
   (function () {
@@ -576,6 +576,38 @@ html.ca-locked body>*:not(#ca-gate){visibility:hidden!important}
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
   }
+  /* ---------- Esther's notes 12-17 ---------- */
+  .cmp .label.kind { margin-top: .2rem; font-size: .86rem; font-weight: 600; letter-spacing: .2em; color: var(--green); }
+  .cmp-more { position: relative; z-index: 1; margin-top: .35rem; font-size: .68rem; }
+  .gift .pairbottles { isolation: isolate; }
+  .gift .pairbottles::before { content: ""; position: absolute; inset: -6% -22%; z-index: -1; background: radial-gradient(closest-side, rgba(255, 252, 236, .97) 55%, rgba(255, 252, 236, 0)); pointer-events: none; }
+  .cmp--set .cmp-img { isolation: isolate; }
+  .cmp--set .cmp-img::before { content: ""; position: absolute; inset: -4% -18%; z-index: -1; background: radial-gradient(closest-side, rgba(255, 252, 236, .95) 55%, rgba(255, 252, 236, 0)); pointer-events: none; }
+  .foot-social a.soc { gap: .65rem; }
+  .foot-social a.soc svg { width: 22px; height: 22px; flex: none; color: var(--gold); }
+  .foot-social a.soc em { font-style: normal; letter-spacing: .08em; text-transform: none; color: var(--gold); margin-left: .35em; }
+  .venues { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .venues li { font-size: clamp(1rem, 1.3vw, 1.2rem); min-height: clamp(104px, 8.4vw, 128px); line-height: 1.2; text-align: center; }
+  .venues li.v-more { font-style: italic; color: var(--gold-deep); }
+  .venues li:nth-child(4n)::before { display: block; }
+  .venues li:nth-last-child(-n+4)::after { display: block; }
+  .venues li:nth-child(6n)::before { display: none; }
+  .venues li:nth-last-child(-n+6)::after { display: none; }
+  @media (max-width: 1100px) and (min-width: 861px) {
+    .venues { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .venues li:nth-child(6n)::before { display: block; }
+    .venues li:nth-last-child(-n+6)::after { display: block; }
+    .venues li:nth-child(3n)::before { display: none; }
+    .venues li:nth-last-child(-n+3)::after { display: none; }
+  }
+  @media (max-width: 860px) {
+    .venues { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .venues li { font-size: 1rem; min-height: 84px; }
+    .venues li:nth-child(6n)::before { display: block; }
+    .venues li:nth-last-child(-n+6)::after { display: block; }
+    .venues li:nth-child(2n)::before { display: none; }
+    .venues li:nth-last-child(-n+2)::after { display: none; }
+  }
 </style>
 <style id="rv-css">
 /* Review notes layer (client review copy only). Sits above the page, never inside it. */
@@ -654,7 +686,7 @@ html.rv-adding .rv button, html.rv-adding .rv label { cursor: pointer !important
 
 <!-- NAV -->
 <a class="skip" href="#top">Skip to content</a>
-<div class="bar" role="note"><p><span><b>Free shipping</b> on 2+ bottles</span><i class="hide-s" aria-hidden="true">◆</i><span class="hide-s">Star-K Kosher</span><i class="hide-s" aria-hidden="true">◆</i><span class="hide-s">Three medals in 2026</span></p></div>
+<div class="bar" role="note"><p><span><b>Free shipping</b> on 2+ bottles</span><i class="hide-s" aria-hidden="true">◆</i><span class="hide-s">Star-K Kosher</span><i class="hide-s" aria-hidden="true">◆</i><span class="hide-s">Award winning</span></p></div>
 <header class="nav">
   <ul class="left">
     <li><a href="#story">Our Story</a></li>
@@ -720,13 +752,13 @@ html.rv-adding .rv button, html.rv-adding .rv label { cursor: pointer !important
           <img src="img/award-sip-platinum-2026.png" alt="SIP Awards 2026 Platinum">
           <img src="img/award-sip-gold-2026.png" alt="SIP Awards 2026 Gold">
         </span>
-        <span class="seal-txt"><b>Three medals</b>Awarded in 2026</span>
+        <span class="seal-txt"><b>Awarded</b>in 2026</span>
       </a>
     </div>
   </div>
   <div class="sub">
     <p>Luxury you don't whisper about.</p>
-    <span class="what">Two Italian liqueurs · $46</span>
+    <span class="what">Inspired by Italy. Born in Miami.</span>
     <div class="ctas">
       <a class="btn btn--solid" href="#sisters">Shop Now</a>
       <a class="btn btn--ghost" href="#join">Join the Club</a>
@@ -736,7 +768,7 @@ html.rv-adding .rv button, html.rv-adding .rv label { cursor: pointer !important
 
 <!-- AWARDS STRIP -->
 <section class="awards" aria-labelledby="medals-title">
-  <h2 id="medals-title" class="sr-only medals-anchor">Three medals in 2026, and Star-K kosher certified</h2>
+  <h2 id="medals-title" class="sr-only medals-anchor">Awarded in 2026, and Star-K kosher certified</h2>
   <div class="aw-view"><div class="aw-track"><ul class="aw-set"><li class="aw"><span class="aw-disc kosher" style="--m:url(img/star-k-kosher.png);--gd:0s"><img src="img/star-k-kosher.png" alt="Star-K kosher certification symbol" width="320" height="320"></span><span class="aw-t"><b>Star-K</b>Kosher certified</span></li><li class="aw-sep" aria-hidden="true">◆</li><li class="aw"><span class="aw-disc" style="--m:url(img/award-ascot-platinum-2026.webp);--gd:1.5s"><img src="img/award-ascot-platinum-2026.webp" alt="ASCOT Awards 2026 Platinum medal" width="260" height="260"></span><span class="aw-t"><b>ASCOT Awards</b>Platinum · 2026</span></li><li class="aw-sep" aria-hidden="true">◆</li><li class="aw"><span class="aw-disc" style="--m:url(img/award-sip-platinum-2026.webp);--gd:3s"><img src="img/award-sip-platinum-2026.webp" alt="SIP Awards 2026 Platinum medal" width="260" height="260"></span><span class="aw-t"><b>SIP Awards</b>Platinum · 2026</span></li><li class="aw-sep" aria-hidden="true">◆</li><li class="aw"><span class="aw-disc" style="--m:url(img/award-sip-gold-2026.webp);--gd:4.5s"><img src="img/award-sip-gold-2026.webp" alt="SIP Awards 2026 Gold medal" width="260" height="260"></span><span class="aw-t"><b>SIP Awards</b>Gold · 2026</span></li><li class="aw-sep" aria-hidden="true">◆</li></ul><ul class="aw-set" aria-hidden="true"><li class="aw"><span class="aw-disc kosher" style="--m:url(img/star-k-kosher.png);--gd:0s"><img src="img/star-k-kosher.png" alt="" width="320" height="320"></span><span class="aw-t"><b>Star-K</b>Kosher certified</span></li><li class="aw-sep" aria-hidden="true">◆</li><li class="aw"><span class="aw-disc" style="--m:url(img/award-ascot-platinum-2026.webp);--gd:1.5s"><img src="img/award-ascot-platinum-2026.webp" alt="" width="260" height="260"></span><span class="aw-t"><b>ASCOT Awards</b>Platinum · 2026</span></li><li class="aw-sep" aria-hidden="true">◆</li><li class="aw"><span class="aw-disc" style="--m:url(img/award-sip-platinum-2026.webp);--gd:3s"><img src="img/award-sip-platinum-2026.webp" alt="" width="260" height="260"></span><span class="aw-t"><b>SIP Awards</b>Platinum · 2026</span></li><li class="aw-sep" aria-hidden="true">◆</li><li class="aw"><span class="aw-disc" style="--m:url(img/award-sip-gold-2026.webp);--gd:4.5s"><img src="img/award-sip-gold-2026.webp" alt="" width="260" height="260"></span><span class="aw-t"><b>SIP Awards</b>Gold · 2026</span></li><li class="aw-sep" aria-hidden="true">◆</li></ul><ul class="aw-set" aria-hidden="true"><li class="aw"><span class="aw-disc kosher" style="--m:url(img/star-k-kosher.png);--gd:0s"><img src="img/star-k-kosher.png" alt="" width="320" height="320"></span><span class="aw-t"><b>Star-K</b>Kosher certified</span></li><li class="aw-sep" aria-hidden="true">◆</li><li class="aw"><span class="aw-disc" style="--m:url(img/award-ascot-platinum-2026.webp);--gd:1.5s"><img src="img/award-ascot-platinum-2026.webp" alt="" width="260" height="260"></span><span class="aw-t"><b>ASCOT Awards</b>Platinum · 2026</span></li><li class="aw-sep" aria-hidden="true">◆</li><li class="aw"><span class="aw-disc" style="--m:url(img/award-sip-platinum-2026.webp);--gd:3s"><img src="img/award-sip-platinum-2026.webp" alt="" width="260" height="260"></span><span class="aw-t"><b>SIP Awards</b>Platinum · 2026</span></li><li class="aw-sep" aria-hidden="true">◆</li><li class="aw"><span class="aw-disc" style="--m:url(img/award-sip-gold-2026.webp);--gd:4.5s"><img src="img/award-sip-gold-2026.webp" alt="" width="260" height="260"></span><span class="aw-t"><b>SIP Awards</b>Gold · 2026</span></li><li class="aw-sep" aria-hidden="true">◆</li></ul><ul class="aw-set" aria-hidden="true"><li class="aw"><span class="aw-disc kosher" style="--m:url(img/star-k-kosher.png);--gd:0s"><img src="img/star-k-kosher.png" alt="" width="320" height="320"></span><span class="aw-t"><b>Star-K</b>Kosher certified</span></li><li class="aw-sep" aria-hidden="true">◆</li><li class="aw"><span class="aw-disc" style="--m:url(img/award-ascot-platinum-2026.webp);--gd:1.5s"><img src="img/award-ascot-platinum-2026.webp" alt="" width="260" height="260"></span><span class="aw-t"><b>ASCOT Awards</b>Platinum · 2026</span></li><li class="aw-sep" aria-hidden="true">◆</li><li class="aw"><span class="aw-disc" style="--m:url(img/award-sip-platinum-2026.webp);--gd:3s"><img src="img/award-sip-platinum-2026.webp" alt="" width="260" height="260"></span><span class="aw-t"><b>SIP Awards</b>Platinum · 2026</span></li><li class="aw-sep" aria-hidden="true">◆</li><li class="aw"><span class="aw-disc" style="--m:url(img/award-sip-gold-2026.webp);--gd:4.5s"><img src="img/award-sip-gold-2026.webp" alt="" width="260" height="260"></span><span class="aw-t"><b>SIP Awards</b>Gold · 2026</span></li><li class="aw-sep" aria-hidden="true">◆</li></ul></div></div>
 </section>
 
@@ -755,9 +787,9 @@ html.rv-adding .rv button, html.rv-adding .rv label { cursor: pointer !important
     </figure>
     <div class="pour-list" data-rise>
       <ol class="recipe-list">
-        <li><h3>Aveli Spritz</h3><p>2 oz First Sister · 3 oz Prosecco · 1 oz soda, over ice. Mint and lemon peel.</p></li>
-        <li><h3>Lavender Spritz</h3><p>2 oz Second Sister · 3 oz Prosecco · 1 oz soda, over ice. A sprig of lavender.</p></li>
-        <li><h3>The Basil Club</h3><p>1 oz First Sister · 1 oz vodka · ¾ oz lime · 1 oz basil syrup, shaken. Basil and lime.</p></li>
+        <li><h3>Aveli Spritz</h3><p>2 oz First Sister, Limoncello · 3 oz Prosecco · 1 oz soda, over ice. Mint and lemon peel.</p></li>
+        <li><h3>Lavender Spritz</h3><p>2 oz Second Sister, Lavanda · 3 oz Prosecco · 1 oz soda, over ice. A sprig of lavender.</p></li>
+        <li><h3>The Basil Club</h3><p>1 oz First Sister, Limoncello · 1 oz vodka · ¾ oz lime · 1 oz basil syrup, shaken. Basil and lime.</p></li>
       </ol>
     </div>
   </div>
@@ -775,12 +807,13 @@ html.rv-adding .rv button, html.rv-adding .rv label { cursor: pointer !important
     <div class="pairbottles">
       <img class="gb1" src="img/bottle-first-sister.webp" alt="The First Sister bottle, golden, with its oval sky-blue label" width="538" height="1400" loading="lazy">
       <span class="clink" aria-hidden="true"></span>
-      <img class="gb2" src="img/bottle-second-sister.webp" alt="The Second Sister bottle, clear, with its oval lavender label" width="547" height="1400" loading="lazy">
+      <img class="gb2" src="img/bottle-second-sister.webp?v=1217" alt="The Second Sister bottle, clear, with its oval lavender label" width="547" height="1400" loading="lazy">
     </div>
     <div class="offer" data-rise>
       <span class="gprice">$92 <small>for both</small></span>
       <ul class="incl">
-        <li>One First Sister, one Second Sister</li>
+        <li>One First Sister, Limoncello</li>
+        <li>One Second Sister, Lavanda</li>
         <li>Two 750 ml bottles, Star-K kosher</li>
         <li class="ship">Ships free</li>
       </ul>
@@ -800,32 +833,35 @@ html.rv-adding .rv button, html.rv-adding .rv label { cursor: pointer !important
     <div class="cmp-grid" id="sisters">
       <article class="cmp s1" aria-labelledby="c1-name">
         <a class="cmp-img" href="#shop-first" tabindex="-1" aria-hidden="true"><img src="img/bottle-first-sister.webp" alt="" width="538" height="1400" loading="lazy"></a>
-        <span class="label">No. 1 · Limoncello<span class="d-only"> Liqueur</span></span>
+        <span class="label kind">Limoncello Liqueur</span>
         <h3 id="c1-name" class="script"><a href="#shop-first">The First Sister</a></h3>
         <p class="cmp-d">Loud. Zesty. Sunshine you can sip.</p>
         <ul class="cmp-list"><li>750 ml · Star-K kosher</li><li>$10 shipping</li></ul>
         <p class="cmp-price">$46</p>
         <button class="btn btn--ghost add" type="button" data-add="The First Sister" data-qty="1">Add to Bag</button>
+        <a class="tlink cmp-more" href="#shop-first">See the details</a>
       </article>
       <article class="cmp cmp--set" aria-labelledby="c0-name">
         <span class="rays" aria-hidden="true"></span>
         <span class="cmp-badge">Ships free</span>
-        <a class="cmp-img" href="#shop-gift" tabindex="-1" aria-hidden="true"><img src="img/bottle-first-sister.webp" alt="" width="538" height="1400" loading="lazy"><img src="img/bottle-second-sister.webp" alt="" width="547" height="1400" loading="lazy"></a>
-        <span class="label">One of each</span>
+        <a class="cmp-img" href="#shop-gift" tabindex="-1" aria-hidden="true"><img src="img/bottle-first-sister.webp" alt="" width="538" height="1400" loading="lazy"><img src="img/bottle-second-sister.webp?v=1217" alt="" width="547" height="1400" loading="lazy"></a>
+        <span class="label kind">Limoncello + Lavender</span>
         <h3 id="c0-name" class="display"><a href="#shop-gift">The Signature Gift Set</a></h3>
         <p class="cmp-d">The full Aveli experience. No compromises.</p>
         <ul class="cmp-list"><li>2 × 750 ml · Star-K kosher</li><li class="ship">Free shipping</li></ul>
         <p class="cmp-price">$92</p>
         <button class="btn btn--solid add" type="button" data-add="The Signature Gift Set" data-qty="2">Add the Gift Set</button>
+        <a class="tlink cmp-more" href="#shop-gift">See the details</a>
       </article>
       <article class="cmp s2" aria-labelledby="c2-name">
-        <a class="cmp-img" href="#shop-second" tabindex="-1" aria-hidden="true"><img src="img/bottle-second-sister.webp" alt="" width="547" height="1400" loading="lazy"></a>
-        <span class="label">No. 2 · Lavanda<span class="d-only"> Liqueur</span></span>
+        <a class="cmp-img" href="#shop-second" tabindex="-1" aria-hidden="true"><img src="img/bottle-second-sister.webp?v=1217" alt="" width="547" height="1400" loading="lazy"></a>
+        <span class="label kind">Lavender Liqueur</span>
         <h3 id="c2-name" class="script"><a href="#shop-second">The Second Sister</a></h3>
         <p class="cmp-d">Smooth. Floral. Dangerous.</p>
         <ul class="cmp-list"><li>750 ml · Star-K kosher</li><li>$10 shipping</li></ul>
         <p class="cmp-price">$46</p>
         <button class="btn btn--ghost add" type="button" data-add="The Second Sister" data-qty="1">Add to Bag</button>
+        <a class="tlink cmp-more" href="#shop-second">See the details</a>
       </article>
     </div>
   </div>
@@ -837,8 +873,7 @@ html.rv-adding .rv button, html.rv-adding .rv label { cursor: pointer !important
     <span class="label">Find us</span>
     <h2 id="find-title" class="display">Poured at Miami's best rooms</h2>
     <p class="lede">Ask for Club Aveli by name.</p>
-    <ul class="venues"><li style="--i:0"><span class="v-n">G7 Rooftop</span></li><li style="--i:1"><span class="v-n">Fuego</span></li><li style="--i:2"><span class="v-n">Maison Ostrow</span></li><li style="--i:3"><span class="v-n">Osaka Miami</span></li><li style="--i:4"><span class="v-n">Joia Beach</span></li><li style="--i:5"><span class="v-n">Beybey</span></li><li style="--i:6"><span class="v-n">Miami Beach Botanical Garden</span></li><li style="--i:7"><span class="v-n">O'Cinema</span></li></ul>
-    <a class="btn btn--solid" href="#find-all">See Every Venue</a>
+    <ul class="venues"><li style="--i:0"><span class="v-n">G7 Rooftop</span></li><li style="--i:1"><span class="v-n">Bayclub</span></li><li style="--i:2"><span class="v-n">Lucali</span></li><li style="--i:3"><span class="v-n">Neya</span></li><li style="--i:4"><span class="v-n">Gulf Liquors</span></li><li style="--i:5"><span class="v-n">Cafe Noir</span></li><li style="--i:6"><span class="v-n">Barcelonetta</span></li><li style="--i:7"><span class="v-n">Osaka</span></li><li style="--i:8"><span class="v-n">Fuego</span></li><li style="--i:9"><span class="v-n">Otoro</span></li><li style="--i:10"><span class="v-n">17 Restaurant</span></li><li style="--i:11"><span class="v-n">Miami Beach Botanical Gardens</span></li><li style="--i:12"><span class="v-n">La Marina at the Ritz-Carlton Residences</span></li><li style="--i:13"><span class="v-n">Maison Ostrow</span></li><li style="--i:14"><span class="v-n">Vintage Liquor</span></li><li style="--i:15"><span class="v-n">Bacar</span></li><li style="--i:16"><span class="v-n">Traditions</span></li><li class="v-more" style="--i:17"><span class="v-n">And counting</span></li></ul>
   </div>
 </section>
 
@@ -857,9 +892,9 @@ html.rv-adding .rv button, html.rv-adding .rv label { cursor: pointer !important
       <div class="pol pol-back">
         <span class="pol-stamp" aria-hidden="true">Club Aveli · Miami</span>
         <div class="pol-ink">
-          <p>Club Aveli was born in Miami, when two sisters set out to bottle an Italian family recipe.</p>
-          <p>Italy's after-dinner tradition, shaped by Miami's energy, and made for the ones who stay out too late, laugh too loud and turn ordinary nights into something worth remembering.</p>
-          <p class="sign">See you at the club,<span>Esther</span></p>
+          <p>Club Aveli was born in Miami, when two sisters set out to reimagine timeless Italian traditions.</p>
+          <p>Inspired by Italy’s after-dinner rituals and shaped by Miami’s vibrant energy, Club Aveli is made for the ones who stay out too late, laugh too loud, and turn ordinary nights into something worth remembering.</p>
+          <p class="sign"><span>Esther</span></p>
         </div>
       </div>
     </div>
@@ -918,7 +953,7 @@ html.rv-adding .rv button, html.rv-adding .rv label { cursor: pointer !important
   <div class="foot-rules" aria-hidden="true"></div>
   <div class="foot-inner">
     <img class="mark" src="img/club-aveli-wordmark-cream.png" alt="Club Aveli">
-    <p class="foot-line">Two sisters. One recipe. Bottled by Sandriani Spirits, Hollywood, FL.</p>
+    <p class="foot-line">Two sisters. One recipe. Bottled by Sandriani Spirits, Florida.</p>
     <nav class="foot-nav" aria-label="Footer">
       <ul>
         <li><a href="#shop-first">The First Sister</a></li>
@@ -934,8 +969,8 @@ html.rv-adding .rv button, html.rv-adding .rv label { cursor: pointer !important
       </ul>
     </nav>
     <ul class="foot-social">
-      <li><a href="https://instagram.com/clubaveli">Instagram</a></li>
-      <li><a href="https://tiktok.com/@clubaveli">TikTok</a></li>
+      <li><a class="soc" href="https://instagram.com/clubaveli" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor"/></svg><span>Instagram <em>@clubaveli</em></span></a></li>
+      <li><a class="soc" href="https://tiktok.com/@clubaveli" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 3v11.2a3.3 3.3 0 1 1-3.3-3.3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M14.5 3c.4 2.6 2.2 4.3 4.8 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>TikTok <em>@clubaveli</em></span></a></li>
       <li><a href="#contact">Contact</a></li>
       <li><a href="#join">Join the Club</a></li>
     </ul>
@@ -996,7 +1031,7 @@ html.rv-adding .rv button, html.rv-adding .rv label { cursor: pointer !important
   // Find us: the grid draws itself, then one room lights up at a time
   var venues = document.querySelector('.venues');
   if (venues && 'IntersectionObserver' in window) {
-    var cells = Array.prototype.slice.call(venues.children), order = [0, 5, 2, 7, 1, 4, 6, 3], k = -1, timer = null, hover = false;
+    var cells = Array.prototype.slice.call(venues.children), order = [0, 7, 14, 3, 10, 17, 5, 12, 1, 8, 15, 4, 11, 2, 9, 16, 6, 13], k = -1, timer = null, hover = false;
     function light() { if (hover) return; cells.forEach(function (c) { c.classList.remove('lit'); }); k = (k + 1) % order.length; cells[order[k]].classList.add('lit'); }
     function start() { if (timer || reduce) return; timer = setTimeout(function tick() { light(); timer = setTimeout(tick, 2300); }, 1300); }
     function stop() { clearTimeout(timer); timer = null; }
@@ -1010,7 +1045,7 @@ html.rv-adding .rv button, html.rv-adding .rv label { cursor: pointer !important
 
   // Join the Club: sign up, the wheel spins, the recipe is theirs
   var form = document.querySelector('.join-form'), email = document.getElementById('email'), age = document.getElementById('age'), msg = document.getElementById('form-msg');
-  var RECIPES = [{"label": "Aveli|Spritz", "name": "Aveli Spritz", "bottle": "The First Sister", "ing": ["2 oz First Sister", "3 oz Prosecco", "1 oz soda water"], "how": "Build in a wine glass over plenty of ice. Garnish with mint and lemon peel."}, {"label": "Lavender|Mimosa", "name": "Lavender Mimosa", "bottle": "The Second Sister", "ing": ["½ oz Second Sister", "3 oz chilled Prosecco", "1 oz orange juice"], "how": "Pour the Second Sister into a chilled flute, add the orange juice and top with Prosecco."}, {"label": "Basil|Club", "name": "The Basil Club", "bottle": "The First Sister", "ing": ["1 oz First Sister", "1 oz vodka", "¾ oz lime juice", "1 oz basil syrup"], "how": "Shake with ice and serve over ice. Garnish with basil and a lime wheel."}, {"label": "Old|Fashioned", "name": "The Aveli Old Fashioned", "bottle": "The First Sister", "ing": ["1½ oz First Sister", "1 oz bourbon", "2 dashes Angostura bitters", "1 to 2 dashes orange bitters"], "how": "Stir with ice, strain over one large clear cube and finish with an orange peel."}, {"label": "Lavender|Spritz", "name": "Lavender Spritz", "bottle": "The Second Sister", "ing": ["2 oz Second Sister", "3 oz Prosecco", "1 oz soda water"], "how": "Build in a wine glass over plenty of ice. Garnish with a sprig of lavender."}, {"label": "South of|Amalfi", "name": "South of Amalfi", "bottle": "The First Sister", "ing": ["1 oz First Sister", "1 oz tequila", "¾ oz lime juice", "¼ oz agave"], "how": "Shake with ice and strain over fresh ice. Garnish with a slice of cucumber."}];
+  var RECIPES = [{"label": "Aveli|Spritz", "name": "Aveli Spritz", "bottle": "The First Sister", "ing": ["2 oz First Sister, Limoncello", "3 oz Prosecco", "1 oz soda water"], "how": "Build in a wine glass over plenty of ice. Garnish with mint and lemon peel."}, {"label": "Lavender|Mimosa", "name": "Lavender Mimosa", "bottle": "The Second Sister", "ing": ["½ oz Second Sister, Lavanda", "3 oz chilled Prosecco", "1 oz orange juice"], "how": "Pour the Second Sister into a chilled flute, add the orange juice and top with Prosecco."}, {"label": "Basil|Club", "name": "The Basil Club", "bottle": "The First Sister", "ing": ["1 oz First Sister, Limoncello", "1 oz vodka", "¾ oz lime juice", "1 oz basil syrup"], "how": "Shake with ice and serve over ice. Garnish with basil and a lime wheel."}, {"label": "Old|Fashioned", "name": "The Aveli Old Fashioned", "bottle": "The First Sister", "ing": ["1½ oz First Sister, Limoncello", "1 oz bourbon", "2 dashes Angostura bitters", "1 to 2 dashes orange bitters"], "how": "Stir with ice, strain over one large clear cube and finish with an orange peel."}, {"label": "Lavender|Spritz", "name": "Lavender Spritz", "bottle": "The Second Sister", "ing": ["2 oz Second Sister, Lavanda", "3 oz Prosecco", "1 oz soda water"], "how": "Build in a wine glass over plenty of ice. Garnish with a sprig of lavender."}, {"label": "South of|Amalfi", "name": "South of Amalfi", "bottle": "The First Sister", "ing": ["1 oz First Sister, Limoncello", "1 oz tequila", "¾ oz lime juice", "¼ oz agave"], "how": "Shake with ice and strain over fresh ice. Garnish with a slice of cucumber."}];
   var wheelEl = document.querySelector('.wheel'), rotG = wheelEl.querySelector('.wheel-rot'), rot = -90, spun = false;
   var seg = 360 / RECIPES.length;
   if (!reduce) wheelEl.classList.add('idle');
@@ -1373,8 +1408,6 @@ html.rv-adding .rv button, html.rv-adding .rv label { cursor: pointer !important
   });
   render();
 })();
-</script>
-</body>})();
 </script>
 </body>
 </html>
