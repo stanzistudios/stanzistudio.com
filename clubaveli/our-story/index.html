@@ -644,6 +644,15 @@ html.ca-locked body>*:not(#ca-gate){visibility:hidden!important}
   .rp-hit:focus-visible { outline: 2px solid var(--green); outline-offset: 6px; }
   .rp-foot { display: flex; flex-direction: column; align-items: center; margin-top: 1.5rem; text-align: center; }
   .rp-say { font-size: .95rem; color: var(--ink); }
+  .rp-watch { border: 0; padding: 0; background-color: transparent; cursor: pointer; margin-top: .3rem; }
+  .rp-foot .btn { margin-top: .8rem; min-width: 13rem; }
+  .vid { border: 0; padding: 0; margin: auto; background: transparent; color: var(--cream); width: min(92vw, calc((100dvh - 9.5rem) * 9 / 16)); max-width: none; max-height: none; overflow: visible; }
+  .vid::backdrop { background: rgba(4, 30, 17, .9); }
+  .vid video { display: block; width: 100%; aspect-ratio: 9 / 16; background: #04190E; border-radius: 6px; }
+  .vid-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 48px; }
+  .vid-x { min-width: 48px; min-height: 48px; border: 0; background: transparent; color: var(--cream); font: 500 .8rem var(--sans); letter-spacing: .2em; text-transform: uppercase; cursor: pointer; }
+  .vid-t { margin: 0; font-family: var(--display); font-style: italic; font-size: 1.15rem; line-height: 1.25; }
+  .vid .btn { width: 100%; margin-top: 1rem; background: var(--cream); color: var(--green); border-color: var(--cream); outline-color: var(--cream); }
 
   /* our story */
   .tell { background: var(--cream); }
@@ -932,6 +941,24 @@ html.rv-adding .rv button, html.rv-adding .rv label { cursor: pointer !important
       say.textContent = on ? 'Tap to see the photo' : 'Tap for the recipe';
     });
   });
+  // Watch the video: one player for the page; nothing downloads until it opens
+  var vid = d.querySelector('.vid');
+  if (vid) {
+    var film = vid.querySelector('video'), from;
+    d.querySelectorAll('.rp-watch').forEach(function (b) {
+      b.addEventListener('click', function () {
+        from = b; vid.querySelector('.vid-t').textContent = b.getAttribute('data-shows');
+        vid.querySelector('.btn').href = b.parentNode.querySelector('.btn').getAttribute('href');
+        film.poster = b.getAttribute('data-film') + '-poster.webp'; film.src = b.getAttribute('data-film') + '.mp4';
+        film.setAttribute('aria-label', 'How to make: ' + b.getAttribute('data-shows'));
+        vid.showModal(); var p = film.play(); if (p) p.catch(function () {});
+      });
+    });
+    vid.querySelector('.vid-x').addEventListener('click', function () { vid.close(); });
+    vid.addEventListener('click', function (e) { if (e.target === vid) vid.close(); });
+    vid.addEventListener('close', function () { film.pause(); film.removeAttribute('src'); film.load(); if (from) from.focus(); });
+  }
+
   var linked = location.hash && d.getElementById(location.hash.slice(1));
   if (linked && linked.classList.contains('rp')) linked.querySelector('.rp-hit').click();
 
