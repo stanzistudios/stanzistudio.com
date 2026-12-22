@@ -608,6 +608,16 @@ html.ca-locked body>*:not(#ca-gate){visibility:hidden!important}
     .venues li:nth-child(2n)::before { display: none; }
     .venues li:nth-last-child(-n+2)::after { display: none; }
   }
+
+  /* ---------- HERO TURN (12-21) ---------- */
+  .turn-run { display: none; }
+  .bottle-one-turn { position: absolute; inset: 0; }
+  .arch-fill--lav { opacity: 0; background: linear-gradient(180deg, #E4DAF7 0%, #CDBDEE 52%, #B7A2E2 100%); }
+  .hero .bottle-wrap--two { opacity: 0; visibility: hidden; }
+  .motion .hero-stage { position: sticky; top: 0; }
+  .motion .turn-run { display: block; height: 95vh; }
+  html:not(.motion) .hero .bottle-wrap { left: -42%; }
+  html:not(.motion) .hero .bottle-wrap--two { left: 42%; opacity: 1; visibility: visible; }
 </style>
 <style id="rv-css">
 /* Review notes layer (client review copy only). Sits above the page, never inside it. */
@@ -716,6 +726,8 @@ html.rv-adding .rv button, html.rv-adding .rv label { cursor: pointer !important
 <main id="top">
 
 <!-- HERO -->
+<div class="hero-turn">
+<div class="hero-stage">
 <section class="hero" aria-labelledby="hero-title">
   <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
   <div class="hero-grid">
@@ -731,13 +743,19 @@ html.rv-adding .rv button, html.rv-adding .rv label { cursor: pointer !important
     </div>
     <div class="arch" aria-hidden="false">
       <div class="arch-fill"></div>
+      <div class="arch-fill arch-fill--lav"></div>
       <svg class="arch-line" viewBox="-14 -14 128 168" aria-hidden="true">
         <path class="draw" pathLength="1" d="M -11 150 V 64 H -7.5 V 55 H -4 V 50 A 54 54 0 0 1 104 50 V 55 H 107.5 V 64 H 111 V 150"/>
         <path class="draw thin" pathLength="1" d="M -1.5 150 V 50 A 51.5 51.5 0 0 1 101.5 50 V 150"/>
       </svg>
       <div class="bottle-wrap" style="--bmask:url(img/bottle-first-sister.png)">
+        <div class="bottle-one-turn">
         <img src="img/bottle-first-sister.png" alt="Club Aveli The First Sister citrus liqueur bottle with its oval sky-blue and gold label">
         <span class="sheen"></span>
+        </div>
+      </div>
+      <div class="bottle-wrap bottle-wrap--two">
+        <img src="img/bottle-second-sister.webp?v=1217" alt="Club Aveli The Second Sister lavender liqueur, clear bottle with its oval lavender label" width="547" height="1400">
       </div>
       <span class="plinth"></span>
     </div>
@@ -771,6 +789,9 @@ html.rv-adding .rv button, html.rv-adding .rv label { cursor: pointer !important
   <h2 id="medals-title" class="sr-only medals-anchor">Awarded in 2026, and Star-K kosher certified</h2>
   <div class="aw-view"><div class="aw-track"><ul class="aw-set"><li class="aw"><span class="aw-disc kosher" style="--m:url(img/star-k-kosher.png);--gd:0s"><img src="img/star-k-kosher.png" alt="Star-K kosher certification symbol" width="320" height="320"></span><span class="aw-t"><b>Star-K</b>Kosher certified</span></li><li class="aw-sep" aria-hidden="true">◆</li><li class="aw"><span class="aw-disc" style="--m:url(img/award-ascot-platinum-2026.webp);--gd:1.5s"><img src="img/award-ascot-platinum-2026.webp" alt="ASCOT Awards 2026 Platinum medal" width="260" height="260"></span><span class="aw-t"><b>ASCOT Awards</b>Platinum · 2026</span></li><li class="aw-sep" aria-hidden="true">◆</li><li class="aw"><span class="aw-disc" style="--m:url(img/award-sip-platinum-2026.webp);--gd:3s"><img src="img/award-sip-platinum-2026.webp" alt="SIP Awards 2026 Platinum medal" width="260" height="260"></span><span class="aw-t"><b>SIP Awards</b>Platinum · 2026</span></li><li class="aw-sep" aria-hidden="true">◆</li><li class="aw"><span class="aw-disc" style="--m:url(img/award-sip-gold-2026.webp);--gd:4.5s"><img src="img/award-sip-gold-2026.webp" alt="SIP Awards 2026 Gold medal" width="260" height="260"></span><span class="aw-t"><b>SIP Awards</b>Gold · 2026</span></li><li class="aw-sep" aria-hidden="true">◆</li></ul><ul class="aw-set" aria-hidden="true"><li class="aw"><span class="aw-disc kosher" style="--m:url(img/star-k-kosher.png);--gd:0s"><img src="img/star-k-kosher.png" alt="" width="320" height="320"></span><span class="aw-t"><b>Star-K</b>Kosher certified</span></li><li class="aw-sep" aria-hidden="true">◆</li><li class="aw"><span class="aw-disc" style="--m:url(img/award-ascot-platinum-2026.webp);--gd:1.5s"><img src="img/award-ascot-platinum-2026.webp" alt="" width="260" height="260"></span><span class="aw-t"><b>ASCOT Awards</b>Platinum · 2026</span></li><li class="aw-sep" aria-hidden="true">◆</li><li class="aw"><span class="aw-disc" style="--m:url(img/award-sip-platinum-2026.webp);--gd:3s"><img src="img/award-sip-platinum-2026.webp" alt="" width="260" height="260"></span><span class="aw-t"><b>SIP Awards</b>Platinum · 2026</span></li><li class="aw-sep" aria-hidden="true">◆</li><li class="aw"><span class="aw-disc" style="--m:url(img/award-sip-gold-2026.webp);--gd:4.5s"><img src="img/award-sip-gold-2026.webp" alt="" width="260" height="260"></span><span class="aw-t"><b>SIP Awards</b>Gold · 2026</span></li><li class="aw-sep" aria-hidden="true">◆</li></ul><ul class="aw-set" aria-hidden="true"><li class="aw"><span class="aw-disc kosher" style="--m:url(img/star-k-kosher.png);--gd:0s"><img src="img/star-k-kosher.png" alt="" width="320" height="320"></span><span class="aw-t"><b>Star-K</b>Kosher certified</span></li><li class="aw-sep" aria-hidden="true">◆</li><li class="aw"><span class="aw-disc" style="--m:url(img/award-ascot-platinum-2026.webp);--gd:1.5s"><img src="img/award-ascot-platinum-2026.webp" alt="" width="260" height="260"></span><span class="aw-t"><b>ASCOT Awards</b>Platinum · 2026</span></li><li class="aw-sep" aria-hidden="true">◆</li><li class="aw"><span class="aw-disc" style="--m:url(img/award-sip-platinum-2026.webp);--gd:3s"><img src="img/award-sip-platinum-2026.webp" alt="" width="260" height="260"></span><span class="aw-t"><b>SIP Awards</b>Platinum · 2026</span></li><li class="aw-sep" aria-hidden="true">◆</li><li class="aw"><span class="aw-disc" style="--m:url(img/award-sip-gold-2026.webp);--gd:4.5s"><img src="img/award-sip-gold-2026.webp" alt="" width="260" height="260"></span><span class="aw-t"><b>SIP Awards</b>Gold · 2026</span></li><li class="aw-sep" aria-hidden="true">◆</li></ul><ul class="aw-set" aria-hidden="true"><li class="aw"><span class="aw-disc kosher" style="--m:url(img/star-k-kosher.png);--gd:0s"><img src="img/star-k-kosher.png" alt="" width="320" height="320"></span><span class="aw-t"><b>Star-K</b>Kosher certified</span></li><li class="aw-sep" aria-hidden="true">◆</li><li class="aw"><span class="aw-disc" style="--m:url(img/award-ascot-platinum-2026.webp);--gd:1.5s"><img src="img/award-ascot-platinum-2026.webp" alt="" width="260" height="260"></span><span class="aw-t"><b>ASCOT Awards</b>Platinum · 2026</span></li><li class="aw-sep" aria-hidden="true">◆</li><li class="aw"><span class="aw-disc" style="--m:url(img/award-sip-platinum-2026.webp);--gd:3s"><img src="img/award-sip-platinum-2026.webp" alt="" width="260" height="260"></span><span class="aw-t"><b>SIP Awards</b>Platinum · 2026</span></li><li class="aw-sep" aria-hidden="true">◆</li><li class="aw"><span class="aw-disc" style="--m:url(img/award-sip-gold-2026.webp);--gd:4.5s"><img src="img/award-sip-gold-2026.webp" alt="" width="260" height="260"></span><span class="aw-t"><b>SIP Awards</b>Gold · 2026</span></li><li class="aw-sep" aria-hidden="true">◆</li></ul></div></div>
 </section>
+</div>
+<div class="turn-run" aria-hidden="true"></div>
+</div>
 
 <!-- THE HOUSE POUR -->
 <section class="sec pour pour--arch" id="recipes" aria-labelledby="pour-title">
@@ -996,7 +1017,8 @@ html.rv-adding .rv button, html.rv-adding .rv label { cursor: pointer !important
   // Sticky nav once the hero has gone
   var nav = document.querySelector('.nav');
   var hero = document.querySelector('.hero');
-  function stick() { nav.classList.toggle('is-stuck', window.scrollY > hero.offsetHeight * .85); }
+  var turnRun = document.querySelector('.turn-run');
+  function stick() { nav.classList.toggle('is-stuck', window.scrollY > hero.offsetHeight * .85 + (turnRun ? turnRun.offsetHeight : 0)); }
   window.addEventListener('scroll', stick, { passive: true }); stick();
 
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1101,7 +1123,7 @@ html.rv-adding .rv button, html.rv-adding .rv label { cursor: pointer !important
   intro
     .from('.hero .arch-fill', { clipPath: 'inset(100% 0 0 0)', duration: .75, ease: 'power3.inOut' }, 0)
     .to(heroDraw, { strokeDashoffset: 0, duration: 1.1, stagger: .12, ease: 'power2.inOut' }, .05)
-    .from('.hero .bottle-wrap', { yPercent: 12, autoAlpha: 0, duration: .7 }, .12)
+    .from('.hero .bottle-wrap:not(.bottle-wrap--two)', { yPercent: 12, autoAlpha: 0, duration: .7 }, .12)
     .to('.hero .w > span', { y: 0, duration: .65, stagger: .08 }, .18)
     .to('.hero .small', { opacity: 1, duration: .45 }, .3)
     .fromTo('.hero .seal, .hero .minimedals', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .5, stagger: .08 }, .35)
@@ -1110,8 +1132,30 @@ html.rv-adding .rv button, html.rv-adding .rv label { cursor: pointer !important
   }
 
   // Hero parallax as it leaves
-  gsap.to('.hero .arch', { yPercent: -8, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
-  gsap.to('.hero .left, .hero .right', { yPercent: -30, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  gsap.to('.hero .arch', { yPercent: -8, ease: 'none', scrollTrigger: { trigger: '.hero-turn', start: 'bottom bottom', end: 'bottom top', scrub: true } });
+
+  // Hero turn: Limoncello turns edge-on and opens as Lavanda
+  var stage = document.querySelector('.hero-stage'), arch = document.querySelector('.hero .arch');
+  function holdAt() {
+    // Taller than the screen (phones): hold with the bottle centred instead of the page top.
+    var vh = window.innerHeight, top = 0;
+    if (stage.offsetHeight > vh) {
+      var mid = arch.getBoundingClientRect().top - stage.getBoundingClientRect().top + arch.offsetHeight / 2;
+      top = Math.max(vh - stage.offsetHeight, Math.min(0, Math.round(vh / 2 - mid)));
+    }
+    stage.style.top = top + 'px';
+    return top;
+  }
+  holdAt();
+  ScrollTrigger.addEventListener('refreshInit', holdAt);
+  gsap.timeline({ scrollTrigger: { trigger: '.hero-turn', start: function () { return 'top ' + holdAt() + 'px'; }, end: function () { return '+=' + turnRun.offsetHeight * .85; }, scrub: .5, invalidateOnRefresh: true } })
+    .to('.hero .bottle-one-turn', { scaleX: .04, skewY: -4, duration: 1, ease: 'power2.in' }, .15)
+    .set('.hero .bottle-one-turn', { autoAlpha: 0 }, 1.15)
+    .fromTo('.hero .bottle-wrap--two', { autoAlpha: 0, scaleX: .04, skewY: 4 }, { autoAlpha: 1, duration: .001, immediateRender: false }, 1.15)
+    .to('.hero .bottle-wrap--two', { scaleX: 1, skewY: 0, duration: 1, ease: 'power2.out' }, 1.152)
+    .to('.hero .arch-fill--lav', { opacity: 1, duration: 1.2, ease: 'none' }, .55)
+    .to({}, { duration: .35 }, 2.15);
+  gsap.to('.hero .left, .hero .right', { yPercent: -30, ease: 'none', scrollTrigger: { trigger: '.hero-turn', start: 'bottom bottom', end: 'bottom top', scrub: true } });
 
   // Generic rise-in
   gsap.utils.toArray('[data-rise]').forEach(function (el, i) {
