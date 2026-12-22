@@ -90,7 +90,7 @@ html.ca-locked body>*:not(#ca-gate){visibility:hidden!important}
     --sans: "Jost", "Avenir Next", "Helvetica Neue", Arial, sans-serif;
     --script: "Pinyon Script", "Snell Roundhand", cursive;
     --pad: clamp(1.25rem, 4.5vw, 4.5rem);
-    --gold-deep: #8A6416;
+    --gold-deep: #74530F;
     --gold-line: #B8862A;
     --bar: 38px;
     --strip: 100px;
@@ -236,7 +236,7 @@ html.ca-locked body>*:not(#ca-gate){visibility:hidden!important}
   .cmp--set::after { content: ""; position: absolute; inset: 15px; border: 1px solid var(--gold-line); border-radius: 2px; opacity: .55; pointer-events: none; }
   .cmp .rays { position: absolute; left: 50%; top: 34%; width: 150%; aspect-ratio: 1; transform: translate(-50%, -50%); background: repeating-conic-gradient(from 0deg, rgba(243, 193, 79, .55) 0deg 1.2deg, transparent 1.2deg 7.5deg); -webkit-mask: radial-gradient(circle, #000 18%, transparent 58%); mask: radial-gradient(circle, #000 18%, transparent 58%); pointer-events: none; animation: spin-r 160s linear infinite; }
   @keyframes spin-r { to { transform: translate(-50%, -50%) rotate(360deg); } }
-  .cmp-badge { position: relative; z-index: 1; font: 600 .68rem var(--sans); letter-spacing: .2em; text-transform: uppercase; background: var(--green); color: var(--cream); padding: .45rem .85rem; border-radius: 4px; }
+  .cmp-badge { position: relative; z-index: 1; font: 600 .72rem var(--sans); letter-spacing: .2em; text-transform: uppercase; background: var(--green); color: var(--cream); padding: .45rem .85rem; border-radius: 4px; }
   .cmp-img { position: relative; z-index: 1; height: 200px; display: flex; align-items: flex-end; justify-content: center; gap: .5rem; margin: .6rem 0 1.1rem; }
   .cmp-img img { height: 100%; width: auto; transition: transform .6s var(--ease); }
   .cmp:hover .cmp-img img { transform: translateY(-4px); }
@@ -578,7 +578,8 @@ html.ca-locked body>*:not(#ca-gate){visibility:hidden!important}
   }
   /* ---------- Esther's notes 12-17 ---------- */
   .cmp .label.kind { margin-top: .2rem; font-size: .86rem; font-weight: 600; letter-spacing: .2em; color: var(--green); }
-  .cmp-more { position: relative; z-index: 1; margin-top: .35rem; font-size: .68rem; }
+  .cmp-more { position: relative; z-index: 1; margin-top: .35rem; font-size: .72rem; white-space: nowrap; }
+  @media (max-width: 700px) { .cmp:not(.cmp--both) .cmp-more { grid-column: 2; justify-self: start; } }
   .gift .pairbottles { isolation: isolate; }
   .gift .pairbottles::before { content: ""; position: absolute; inset: -6% -22%; z-index: -1; background: radial-gradient(closest-side, rgba(255, 252, 236, .97) 55%, rgba(255, 252, 236, 0)); pointer-events: none; }
   .cmp--set .cmp-img { isolation: isolate; }
@@ -700,7 +701,7 @@ html.rv-adding .rv button, html.rv-adding .rv label { cursor: pointer !important
 <header class="nav">
   <ul class="left">
     <li><a href="our-story/">Our Story</a></li>
-    <li><a href="recipes/">Recipes</a></li>
+    <li><a href="#recipes">Recipes</a></li>
     <li><a href="faqs/">FAQs</a></li>
   </ul>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
@@ -719,7 +720,7 @@ html.rv-adding .rv button, html.rv-adding .rv label { cursor: pointer !important
   <a href="find-us/">Find Us</a>
   <hr>
   <a href="our-story/">Our Story</a>
-  <a href="recipes/">Recipes</a>
+  <a href="#recipes">Recipes</a>
   <a href="faqs/">FAQs</a>
 </nav>
 
@@ -984,7 +985,7 @@ html.rv-adding .rv button, html.rv-adding .rv label { cursor: pointer !important
       <span class="foot-arch" aria-hidden="true"><svg viewBox="0 0 40 30"><path d="M4 29 V14 A16 16 0 0 1 36 14 V29" fill="none" stroke="currentColor" stroke-width="1"/><path d="M10 29 V15 A10 10 0 0 1 30 15 V29" fill="none" stroke="currentColor" stroke-width="1"/></svg></span>
       <ul>
         <li><a href="our-story/">Our Story</a></li>
-        <li><a href="recipes/">Recipes</a></li>
+        <li><a href="#recipes">Recipes</a></li>
         <li><a href="find-us/">Find Us</a></li>
         <li><a href="faqs/">FAQs</a></li>
       </ul>
