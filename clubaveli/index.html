@@ -90,7 +90,7 @@ html.ca-locked body>*:not(#ca-gate){visibility:hidden!important}
     --sans: "Jost", "Avenir Next", "Helvetica Neue", Arial, sans-serif;
     --script: "Pinyon Script", "Snell Roundhand", cursive;
     --pad: clamp(1.25rem, 4.5vw, 4.5rem);
-    --gold-deep: #8A6416;
+    --gold-deep: #74530F;
     --gold-line: #B8862A;
     --bar: 38px;
     --strip: 100px;
@@ -236,7 +236,7 @@ html.ca-locked body>*:not(#ca-gate){visibility:hidden!important}
   .cmp--set::after { content: ""; position: absolute; inset: 15px; border: 1px solid var(--gold-line); border-radius: 2px; opacity: .55; pointer-events: none; }
   .cmp .rays { position: absolute; left: 50%; top: 34%; width: 150%; aspect-ratio: 1; transform: translate(-50%, -50%); background: repeating-conic-gradient(from 0deg, rgba(243, 193, 79, .55) 0deg 1.2deg, transparent 1.2deg 7.5deg); -webkit-mask: radial-gradient(circle, #000 18%, transparent 58%); mask: radial-gradient(circle, #000 18%, transparent 58%); pointer-events: none; animation: spin-r 160s linear infinite; }
   @keyframes spin-r { to { transform: translate(-50%, -50%) rotate(360deg); } }
-  .cmp-badge { position: relative; z-index: 1; font: 600 .68rem var(--sans); letter-spacing: .2em; text-transform: uppercase; background: var(--green); color: var(--cream); padding: .45rem .85rem; border-radius: 4px; }
+  .cmp-badge { position: relative; z-index: 1; font: 600 .72rem var(--sans); letter-spacing: .2em; text-transform: uppercase; background: var(--green); color: var(--cream); padding: .45rem .85rem; border-radius: 4px; }
   .cmp-img { position: relative; z-index: 1; height: 200px; display: flex; align-items: flex-end; justify-content: center; gap: .5rem; margin: .6rem 0 1.1rem; }
   .cmp-img img { height: 100%; width: auto; transition: transform .6s var(--ease); }
   .cmp:hover .cmp-img img { transform: translateY(-4px); }
@@ -578,7 +578,8 @@ html.ca-locked body>*:not(#ca-gate){visibility:hidden!important}
   }
   /* ---------- Esther's notes 12-17 ---------- */
   .cmp .label.kind { margin-top: .2rem; font-size: .86rem; font-weight: 600; letter-spacing: .2em; color: var(--green); }
-  .cmp-more { position: relative; z-index: 1; margin-top: .35rem; font-size: .68rem; }
+  .cmp-more { position: relative; z-index: 1; margin-top: .35rem; font-size: .72rem; white-space: nowrap; }
+  @media (max-width: 700px) { .cmp:not(.cmp--both) .cmp-more { grid-column: 2; justify-self: start; } }
   .gift .pairbottles { isolation: isolate; }
   .gift .pairbottles::before { content: ""; position: absolute; inset: -6% -22%; z-index: -1; background: radial-gradient(closest-side, rgba(255, 252, 236, .97) 55%, rgba(255, 252, 236, 0)); pointer-events: none; }
   .cmp--set .cmp-img { isolation: isolate; }
@@ -608,6 +609,16 @@ html.ca-locked body>*:not(#ca-gate){visibility:hidden!important}
     .venues li:nth-child(2n)::before { display: none; }
     .venues li:nth-last-child(-n+2)::after { display: none; }
   }
+
+  /* ---------- HERO TURN (12-21) ---------- */
+  .turn-run { display: none; }
+  .bottle-one-turn { position: absolute; inset: 0; }
+  .arch-fill--lav { opacity: 0; background: linear-gradient(180deg, #E4DAF7 0%, #CDBDEE 52%, #B7A2E2 100%); }
+  .hero .bottle-wrap--two { opacity: 0; visibility: hidden; }
+  .motion .hero-stage { position: sticky; top: 0; }
+  .motion .turn-run { display: block; height: 95vh; }
+  html:not(.motion) .hero .bottle-wrap { left: -42%; }
+  html:not(.motion) .hero .bottle-wrap--two { left: 42%; opacity: 1; visibility: visible; }
 </style>
 <style id="rv-css">
 /* Review notes layer (client review copy only). Sits above the page, never inside it. */
@@ -689,33 +700,35 @@ html.rv-adding .rv button, html.rv-adding .rv label { cursor: pointer !important
 <div class="bar" role="note"><p><span><b>Free shipping</b> on 2+ bottles</span><i class="hide-s" aria-hidden="true">◆</i><span class="hide-s">Star-K Kosher</span><i class="hide-s" aria-hidden="true">◆</i><span class="hide-s">Award winning</span></p></div>
 <header class="nav">
   <ul class="left">
-    <li><a href="#story">Our Story</a></li>
+    <li><a href="our-story/">Our Story</a></li>
     <li><a href="#recipes">Recipes</a></li>
-    <li><a href="#faq">FAQs</a></li>
+    <li><a href="faqs/">FAQs</a></li>
   </ul>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
   <a class="brand" href="#top" aria-label="Club Aveli home"><img src="img/club-aveli-wordmark-green.png" alt="Club Aveli wordmark with palm tree"></a>
   <ul class="right">
     <li><a href="#gift">Gift Sets</a></li>
-    <li><a href="#sisters">Shop Liqueurs</a></li>
-    <li><a href="#find">Find Us</a></li>
+    <li><a href="shop/">Shop Liqueurs</a></li>
+    <li><a href="find-us/">Find Us</a></li>
     <li class="bag-li"><a class="bag" href="#bag" aria-label="Bag, 0 items">Bag <span class="bag-n">0</span></a></li>
   </ul>
 </header>
 <nav class="menu" id="menu" aria-label="Main menu">
   <button class="close" type="button">Close</button>
-  <a href="#sisters">Shop Liqueurs</a>
+  <a href="shop/">Shop Liqueurs</a>
   <a href="#gift">Gift Sets</a>
-  <a href="#find">Find Us</a>
+  <a href="find-us/">Find Us</a>
   <hr>
-  <a href="#story">Our Story</a>
+  <a href="our-story/">Our Story</a>
   <a href="#recipes">Recipes</a>
-  <a href="#faq">FAQs</a>
+  <a href="faqs/">FAQs</a>
 </nav>
 
 <main id="top">
 
 <!-- HERO -->
+<div class="hero-turn">
+<div class="hero-stage">
 <section class="hero" aria-labelledby="hero-title">
   <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
   <div class="hero-grid">
@@ -731,13 +744,19 @@ html.rv-adding .rv button, html.rv-adding .rv label { cursor: pointer !important
     </div>
     <div class="arch" aria-hidden="false">
       <div class="arch-fill"></div>
+      <div class="arch-fill arch-fill--lav"></div>
       <svg class="arch-line" viewBox="-14 -14 128 168" aria-hidden="true">
         <path class="draw" pathLength="1" d="M -11 150 V 64 H -7.5 V 55 H -4 V 50 A 54 54 0 0 1 104 50 V 55 H 107.5 V 64 H 111 V 150"/>
         <path class="draw thin" pathLength="1" d="M -1.5 150 V 50 A 51.5 51.5 0 0 1 101.5 50 V 150"/>
       </svg>
       <div class="bottle-wrap" style="--bmask:url(img/bottle-first-sister.png)">
+        <div class="bottle-one-turn">
         <img src="img/bottle-first-sister.png" alt="Club Aveli The First Sister citrus liqueur bottle with its oval sky-blue and gold label">
         <span class="sheen"></span>
+        </div>
+      </div>
+      <div class="bottle-wrap bottle-wrap--two">
+        <img src="img/bottle-second-sister.webp?v=1217" alt="Club Aveli The Second Sister lavender liqueur, clear bottle with its oval lavender label" width="547" height="1400">
       </div>
       <span class="plinth"></span>
     </div>
@@ -771,6 +790,9 @@ html.rv-adding .rv button, html.rv-adding .rv label { cursor: pointer !important
   <h2 id="medals-title" class="sr-only medals-anchor">Awarded in 2026, and Star-K kosher certified</h2>
   <div class="aw-view"><div class="aw-track"><ul class="aw-set"><li class="aw"><span class="aw-disc kosher" style="--m:url(img/star-k-kosher.png);--gd:0s"><img src="img/star-k-kosher.png" alt="Star-K kosher certification symbol" width="320" height="320"></span><span class="aw-t"><b>Star-K</b>Kosher certified</span></li><li class="aw-sep" aria-hidden="true">◆</li><li class="aw"><span class="aw-disc" style="--m:url(img/award-ascot-platinum-2026.webp);--gd:1.5s"><img src="img/award-ascot-platinum-2026.webp" alt="ASCOT Awards 2026 Platinum medal" width="260" height="260"></span><span class="aw-t"><b>ASCOT Awards</b>Platinum · 2026</span></li><li class="aw-sep" aria-hidden="true">◆</li><li class="aw"><span class="aw-disc" style="--m:url(img/award-sip-platinum-2026.webp);--gd:3s"><img src="img/award-sip-platinum-2026.webp" alt="SIP Awards 2026 Platinum medal" width="260" height="260"></span><span class="aw-t"><b>SIP Awards</b>Platinum · 2026</span></li><li class="aw-sep" aria-hidden="true">◆</li><li class="aw"><span class="aw-disc" style="--m:url(img/award-sip-gold-2026.webp);--gd:4.5s"><img src="img/award-sip-gold-2026.webp" alt="SIP Awards 2026 Gold medal" width="260" height="260"></span><span class="aw-t"><b>SIP Awards</b>Gold · 2026</span></li><li class="aw-sep" aria-hidden="true">◆</li></ul><ul class="aw-set" aria-hidden="true"><li class="aw"><span class="aw-disc kosher" style="--m:url(img/star-k-kosher.png);--gd:0s"><img src="img/star-k-kosher.png" alt="" width="320" height="320"></span><span class="aw-t"><b>Star-K</b>Kosher certified</span></li><li class="aw-sep" aria-hidden="true">◆</li><li class="aw"><span class="aw-disc" style="--m:url(img/award-ascot-platinum-2026.webp);--gd:1.5s"><img src="img/award-ascot-platinum-2026.webp" alt="" width="260" height="260"></span><span class="aw-t"><b>ASCOT Awards</b>Platinum · 2026</span></li><li class="aw-sep" aria-hidden="true">◆</li><li class="aw"><span class="aw-disc" style="--m:url(img/award-sip-platinum-2026.webp);--gd:3s"><img src="img/award-sip-platinum-2026.webp" alt="" width="260" height="260"></span><span class="aw-t"><b>SIP Awards</b>Platinum · 2026</span></li><li class="aw-sep" aria-hidden="true">◆</li><li class="aw"><span class="aw-disc" style="--m:url(img/award-sip-gold-2026.webp);--gd:4.5s"><img src="img/award-sip-gold-2026.webp" alt="" width="260" height="260"></span><span class="aw-t"><b>SIP Awards</b>Gold · 2026</span></li><li class="aw-sep" aria-hidden="true">◆</li></ul><ul class="aw-set" aria-hidden="true"><li class="aw"><span class="aw-disc kosher" style="--m:url(img/star-k-kosher.png);--gd:0s"><img src="img/star-k-kosher.png" alt="" width="320" height="320"></span><span class="aw-t"><b>Star-K</b>Kosher certified</span></li><li class="aw-sep" aria-hidden="true">◆</li><li class="aw"><span class="aw-disc" style="--m:url(img/award-ascot-platinum-2026.webp);--gd:1.5s"><img src="img/award-ascot-platinum-2026.webp" alt="" width="260" height="260"></span><span class="aw-t"><b>ASCOT Awards</b>Platinum · 2026</span></li><li class="aw-sep" aria-hidden="true">◆</li><li class="aw"><span class="aw-disc" style="--m:url(img/award-sip-platinum-2026.webp);--gd:3s"><img src="img/award-sip-platinum-2026.webp" alt="" width="260" height="260"></span><span class="aw-t"><b>SIP Awards</b>Platinum · 2026</span></li><li class="aw-sep" aria-hidden="true">◆</li><li class="aw"><span class="aw-disc" style="--m:url(img/award-sip-gold-2026.webp);--gd:4.5s"><img src="img/award-sip-gold-2026.webp" alt="" width="260" height="260"></span><span class="aw-t"><b>SIP Awards</b>Gold · 2026</span></li><li class="aw-sep" aria-hidden="true">◆</li></ul><ul class="aw-set" aria-hidden="true"><li class="aw"><span class="aw-disc kosher" style="--m:url(img/star-k-kosher.png);--gd:0s"><img src="img/star-k-kosher.png" alt="" width="320" height="320"></span><span class="aw-t"><b>Star-K</b>Kosher certified</span></li><li class="aw-sep" aria-hidden="true">◆</li><li class="aw"><span class="aw-disc" style="--m:url(img/award-ascot-platinum-2026.webp);--gd:1.5s"><img src="img/award-ascot-platinum-2026.webp" alt="" width="260" height="260"></span><span class="aw-t"><b>ASCOT Awards</b>Platinum · 2026</span></li><li class="aw-sep" aria-hidden="true">◆</li><li class="aw"><span class="aw-disc" style="--m:url(img/award-sip-platinum-2026.webp);--gd:3s"><img src="img/award-sip-platinum-2026.webp" alt="" width="260" height="260"></span><span class="aw-t"><b>SIP Awards</b>Platinum · 2026</span></li><li class="aw-sep" aria-hidden="true">◆</li><li class="aw"><span class="aw-disc" style="--m:url(img/award-sip-gold-2026.webp);--gd:4.5s"><img src="img/award-sip-gold-2026.webp" alt="" width="260" height="260"></span><span class="aw-t"><b>SIP Awards</b>Gold · 2026</span></li><li class="aw-sep" aria-hidden="true">◆</li></ul></div></div>
 </section>
+</div>
+<div class="turn-run" aria-hidden="true"></div>
+</div>
 
 <!-- THE HOUSE POUR -->
 <section class="sec pour pour--arch" id="recipes" aria-labelledby="pour-title">
@@ -832,36 +854,36 @@ html.rv-adding .rv button, html.rv-adding .rv label { cursor: pointer !important
     </div>
     <div class="cmp-grid" id="sisters">
       <article class="cmp s1" aria-labelledby="c1-name">
-        <a class="cmp-img" href="#shop-first" tabindex="-1" aria-hidden="true"><img src="img/bottle-first-sister.webp" alt="" width="538" height="1400" loading="lazy"></a>
+        <a class="cmp-img" href="shop/#first-sister" tabindex="-1" aria-hidden="true"><img src="img/bottle-first-sister.webp" alt="" width="538" height="1400" loading="lazy"></a>
         <span class="label kind">Limoncello Liqueur</span>
-        <h3 id="c1-name" class="script"><a href="#shop-first">The First Sister</a></h3>
+        <h3 id="c1-name" class="script"><a href="shop/#first-sister">The First Sister</a></h3>
         <p class="cmp-d">Loud. Zesty. Sunshine you can sip.</p>
         <ul class="cmp-list"><li>750 ml · Star-K kosher</li><li>$10 shipping</li></ul>
         <p class="cmp-price">$46</p>
         <button class="btn btn--ghost add" type="button" data-add="The First Sister" data-qty="1">Add to Bag</button>
-        <a class="tlink cmp-more" href="#shop-first">See the details</a>
+        <a class="tlink cmp-more" href="shop/#first-sister">See the details</a>
       </article>
       <article class="cmp cmp--set" aria-labelledby="c0-name">
         <span class="rays" aria-hidden="true"></span>
         <span class="cmp-badge">Ships free</span>
-        <a class="cmp-img" href="#shop-gift" tabindex="-1" aria-hidden="true"><img src="img/bottle-first-sister.webp" alt="" width="538" height="1400" loading="lazy"><img src="img/bottle-second-sister.webp?v=1217" alt="" width="547" height="1400" loading="lazy"></a>
+        <a class="cmp-img" href="shop/#gift-set" tabindex="-1" aria-hidden="true"><img src="img/bottle-first-sister.webp" alt="" width="538" height="1400" loading="lazy"><img src="img/bottle-second-sister.webp?v=1217" alt="" width="547" height="1400" loading="lazy"></a>
         <span class="label kind">Limoncello + Lavender</span>
-        <h3 id="c0-name" class="display"><a href="#shop-gift">The Signature Gift Set</a></h3>
+        <h3 id="c0-name" class="display"><a href="shop/#gift-set">The Signature Gift Set</a></h3>
         <p class="cmp-d">The full Aveli experience. No compromises.</p>
         <ul class="cmp-list"><li>2 × 750 ml · Star-K kosher</li><li class="ship">Free shipping</li></ul>
         <p class="cmp-price">$92</p>
         <button class="btn btn--solid add" type="button" data-add="The Signature Gift Set" data-qty="2">Add the Gift Set</button>
-        <a class="tlink cmp-more" href="#shop-gift">See the details</a>
+        <a class="tlink cmp-more" href="shop/#gift-set">See the details</a>
       </article>
       <article class="cmp s2" aria-labelledby="c2-name">
-        <a class="cmp-img" href="#shop-second" tabindex="-1" aria-hidden="true"><img src="img/bottle-second-sister.webp?v=1217" alt="" width="547" height="1400" loading="lazy"></a>
+        <a class="cmp-img" href="shop/#second-sister" tabindex="-1" aria-hidden="true"><img src="img/bottle-second-sister.webp?v=1217" alt="" width="547" height="1400" loading="lazy"></a>
         <span class="label kind">Lavender Liqueur</span>
-        <h3 id="c2-name" class="script"><a href="#shop-second">The Second Sister</a></h3>
+        <h3 id="c2-name" class="script"><a href="shop/#second-sister">The Second Sister</a></h3>
         <p class="cmp-d">Smooth. Floral. Dangerous.</p>
         <ul class="cmp-list"><li>750 ml · Star-K kosher</li><li>$10 shipping</li></ul>
         <p class="cmp-price">$46</p>
         <button class="btn btn--ghost add" type="button" data-add="The Second Sister" data-qty="1">Add to Bag</button>
-        <a class="tlink cmp-more" href="#shop-second">See the details</a>
+        <a class="tlink cmp-more" href="shop/#second-sister">See the details</a>
       </article>
     </div>
   </div>
@@ -898,7 +920,7 @@ html.rv-adding .rv button, html.rv-adding .rv label { cursor: pointer !important
         </div>
       </div>
     </div>
-    <div class="founder-cta"><a class="btn btn--solid btn--ring" href="#story-full">Read Our Story</a></div>
+    <div class="founder-cta"><a class="btn btn--solid btn--ring" href="our-story/">Read Our Story</a></div>
   </div>
 </section>
 
@@ -956,22 +978,22 @@ html.rv-adding .rv button, html.rv-adding .rv label { cursor: pointer !important
     <p class="foot-line">Two sisters. One recipe. Bottled by Sandriani Spirits, Florida.</p>
     <nav class="foot-nav" aria-label="Footer">
       <ul>
-        <li><a href="#shop-first">The First Sister</a></li>
-        <li><a href="#shop-second">The Second Sister</a></li>
+        <li><a href="shop/#first-sister">The First Sister</a></li>
+        <li><a href="shop/#second-sister">The Second Sister</a></li>
         <li><a href="#gift">Signature Gift Set</a></li>
       </ul>
       <span class="foot-arch" aria-hidden="true"><svg viewBox="0 0 40 30"><path d="M4 29 V14 A16 16 0 0 1 36 14 V29" fill="none" stroke="currentColor" stroke-width="1"/><path d="M10 29 V15 A10 10 0 0 1 30 15 V29" fill="none" stroke="currentColor" stroke-width="1"/></svg></span>
       <ul>
-        <li><a href="#story">Our Story</a></li>
+        <li><a href="our-story/">Our Story</a></li>
         <li><a href="#recipes">Recipes</a></li>
-        <li><a href="#find">Find Us</a></li>
-        <li><a href="#faq">FAQs</a></li>
+        <li><a href="find-us/">Find Us</a></li>
+        <li><a href="faqs/">FAQs</a></li>
       </ul>
     </nav>
     <ul class="foot-social">
       <li><a class="soc" href="https://instagram.com/clubaveli" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor"/></svg><span>Instagram <em>@clubaveli</em></span></a></li>
       <li><a class="soc" href="https://tiktok.com/@clubaveli" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 3v11.2a3.3 3.3 0 1 1-3.3-3.3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M14.5 3c.4 2.6 2.2 4.3 4.8 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>TikTok <em>@clubaveli</em></span></a></li>
-      <li><a href="#contact">Contact</a></li>
+      <li><a href="mailto:info@sandrianispirits.com">Contact</a></li>
       <li><a href="#join">Join the Club</a></li>
     </ul>
   </div>
@@ -996,15 +1018,18 @@ html.rv-adding .rv button, html.rv-adding .rv label { cursor: pointer !important
   // Sticky nav once the hero has gone
   var nav = document.querySelector('.nav');
   var hero = document.querySelector('.hero');
-  function stick() { nav.classList.toggle('is-stuck', window.scrollY > hero.offsetHeight * .85); }
+  var turnRun = document.querySelector('.turn-run');
+  function stick() { nav.classList.toggle('is-stuck', window.scrollY > hero.offsetHeight * .85 + (turnRun ? turnRun.offsetHeight : 0)); }
   window.addEventListener('scroll', stick, { passive: true }); stick();
 
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // Add to bag: count, pulse, toast with the free-shipping nudge
   var bag = document.querySelector('.bag'), bagN = document.querySelector('.bag-n'), toast = document.querySelector('.toast'), toastT = document.querySelector('.toast-t'), count = 0, tHide;
+  try { count = parseInt(sessionStorage.getItem('ca-bag') || '0', 10) || 0; } catch (e) {}
+  if (count) { bagN.textContent = count; bag.setAttribute('aria-label', 'Bag, ' + count + (count === 1 ? ' item' : ' items')); }
   function addToBag(name, qty, btn) {
-    count += qty; bagN.textContent = count; bag.setAttribute('aria-label', 'Bag, ' + count + (count === 1 ? ' item' : ' items'));
+    count += qty; try { sessionStorage.setItem('ca-bag', count); } catch (e) {} bagN.textContent = count; bag.setAttribute('aria-label', 'Bag, ' + count + (count === 1 ? ' item' : ' items'));
     bag.classList.remove('bump'); void bag.offsetWidth; bag.classList.add('bump');
     var note = count >= 2 ? 'Free shipping unlocked' : 'Add one more bottle and shipping is free';
     toastT.innerHTML = ''; toastT.appendChild(document.createTextNode(name + ' is in your bag'));
@@ -1101,7 +1126,7 @@ html.rv-adding .rv button, html.rv-adding .rv label { cursor: pointer !important
   intro
     .from('.hero .arch-fill', { clipPath: 'inset(100% 0 0 0)', duration: .75, ease: 'power3.inOut' }, 0)
     .to(heroDraw, { strokeDashoffset: 0, duration: 1.1, stagger: .12, ease: 'power2.inOut' }, .05)
-    .from('.hero .bottle-wrap', { yPercent: 12, autoAlpha: 0, duration: .7 }, .12)
+    .from('.hero .bottle-wrap:not(.bottle-wrap--two)', { yPercent: 12, autoAlpha: 0, duration: .7 }, .12)
     .to('.hero .w > span', { y: 0, duration: .65, stagger: .08 }, .18)
     .to('.hero .small', { opacity: 1, duration: .45 }, .3)
     .fromTo('.hero .seal, .hero .minimedals', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .5, stagger: .08 }, .35)
@@ -1110,8 +1135,30 @@ html.rv-adding .rv button, html.rv-adding .rv label { cursor: pointer !important
   }
 
   // Hero parallax as it leaves
-  gsap.to('.hero .arch', { yPercent: -8, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
-  gsap.to('.hero .left, .hero .right', { yPercent: -30, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  gsap.to('.hero .arch', { yPercent: -8, ease: 'none', scrollTrigger: { trigger: '.hero-turn', start: 'bottom bottom', end: 'bottom top', scrub: true } });
+
+  // Hero turn: Limoncello turns edge-on and opens as Lavanda
+  var stage = document.querySelector('.hero-stage'), arch = document.querySelector('.hero .arch');
+  function holdAt() {
+    // Taller than the screen (phones): hold with the bottle centred instead of the page top.
+    var vh = window.innerHeight, top = 0;
+    if (stage.offsetHeight > vh) {
+      var mid = arch.getBoundingClientRect().top - stage.getBoundingClientRect().top + arch.offsetHeight / 2;
+      top = Math.max(vh - stage.offsetHeight, Math.min(0, Math.round(vh / 2 - mid)));
+    }
+    stage.style.top = top + 'px';
+    return top;
+  }
+  holdAt();
+  ScrollTrigger.addEventListener('refreshInit', holdAt);
+  gsap.timeline({ scrollTrigger: { trigger: '.hero-turn', start: function () { return 'top ' + holdAt() + 'px'; }, end: function () { return '+=' + turnRun.offsetHeight * .85; }, scrub: .5, invalidateOnRefresh: true } })
+    .to('.hero .bottle-one-turn', { scaleX: .04, skewY: -4, duration: 1, ease: 'power2.in' }, .15)
+    .set('.hero .bottle-one-turn', { autoAlpha: 0 }, 1.15)
+    .fromTo('.hero .bottle-wrap--two', { autoAlpha: 0, scaleX: .04, skewY: 4 }, { autoAlpha: 1, duration: .001, immediateRender: false }, 1.15)
+    .to('.hero .bottle-wrap--two', { scaleX: 1, skewY: 0, duration: 1, ease: 'power2.out' }, 1.152)
+    .to('.hero .arch-fill--lav', { opacity: 1, duration: 1.2, ease: 'none' }, .55)
+    .to({}, { duration: .35 }, 2.15);
+  gsap.to('.hero .left, .hero .right', { yPercent: -30, ease: 'none', scrollTrigger: { trigger: '.hero-turn', start: 'bottom bottom', end: 'bottom top', scrub: true } });
 
   // Generic rise-in
   gsap.utils.toArray('[data-rise]').forEach(function (el, i) {
